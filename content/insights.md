@@ -26,3 +26,18 @@ the monthly pack treats these as things to test, not rules.
   pack because Buffer re-hosts the video; both fixed in tools/analyze.py (exact `averageTimeWatched`, join by channel + time).
 - Instagram: Psalm 23 Reel 100 reach, 6 likes, 1 comment, 0 saves; average watch 3.67 s. Both feed images: 0 reach.
 - Pinterest: 22 pins, all under 30 days old (too early). The Nov 10 pins hold 4–41 impressions each; 2 closeups, 0 saves.
+
+## 2026-12-01 health check (report: content/reports/2026-12-01.md)
+- No FINDINGS. analyze.py: every comparison below the 4-posts / 300-reach rule. No failures; nothing in the queue changed.
+- Observation: TikTok totals 264 reach over 2 videos; avg watch 2.47 s across both (2.06 s and 2.88 s, 30.5 s and 37.4 s long).
+  The sleep prayer's average moved 3.02 s → 2.88 s as Buffer refreshed; small revisions like this are normal.
+- Observation: Instagram 100 reach over 3 judgeable posts (all from the one Reel); both single images still 0 reach.
+  The Dec 1 Jeremiah 29:11 image (first `ig-feed-format` image-arm post) is under 3 days old.
+- Observation: Pinterest 283 impressions over 20 pins (197 a week earlier), 0 saves, 5 Buffer clicks (closeups).
+  The printable reading plan pin holds 81 of 283 (41 → 81 in a week). All pins under 30 days; judge from Dec 10 at the earliest.
+- Hypothesis (Pinterest): Bible-reading-plan pins draw more impressions than verse or prayer pins, and January resolution
+  searches should amplify it. One pin; the 2026-12 pack's printable-plan pin (Dec 18) and new-year reading pins test it.
+- Observation: waitlist 3 signups all time, all `coming-soon` (homepage), Nov 3–5, before any social post. 0 from guide pages.
+  UTM columns and the `landings` table are not in D1 yet, so no signup can be tied to a platform or post.
+- Experiments (no arm has a judgeable post yet): `tt-pace` 0/4 per arm, `ig-feed-format` image 0/4 (1 too early), carousel 0/4,
+  `tt-format` photo 0/4. The queued December and W49 posts fill most arms by early January.
