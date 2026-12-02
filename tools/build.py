@@ -159,6 +159,7 @@ def check(pack):
             errs.append(f'{tag}: pinterest needs title, board, alt')
         if p['channel'] == 'instagram' and p['media'] not in car_ids and p['media'].startswith('i') and not p.get('alt'):
             errs.append(f'{tag}: instagram image needs alt')
+        if p['channel'] == 'pinterest' and len(p['caption']) > 500: errs.append(f'{tag}: Pinterest descriptions max 500 characters (has {len(p["caption"])})')
         if p['caption'].count('!') > 1: errs.append(f'{tag}: too many exclamation points')
         if len(re.findall(r'#\w+', p['caption'])) > 5: errs.append(f'{tag}: more than 5 hashtags')
         for field in ('caption', 'alt', 'title'):
