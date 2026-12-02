@@ -1,0 +1,182 @@
+{
+ "pack": "2026-W50",
+ "template": 3,
+ "note": "Week of Dec 7–13, 2026 (second week of Advent). The December monthly pack already holds 2 posts per channel this week, and each queue holds 9 of Buffer Free's 10 at build time, so every channel has room for 1. TikTok: a photo-mode carousel (tt-format photo arm, 2 of 4 so far) on a prayer how-to TikTok hasn't covered; Instagram: the same carousel 2 days later (ig-feed-format carousel arm, tied 3–3 with images); Pinterest: a fresh pin for 'where to start reading the Bible' (last pinned Nov 10, a new angle and image) so it distributes before January reading-plan searches.",
+ "experiments": [
+  {
+   "name": "tt-pace",
+   "hypothesis": "A 1.5 s hook and quicker reveals (15–20 s videos) hold a bigger share of the video than the standard pace.",
+   "metric": "average watch % of length",
+   "arms": [
+    "standard",
+    "fast"
+   ],
+   "min_per_arm": 4
+  },
+  {
+   "name": "ig-feed-format",
+   "hypothesis": "Carousels earn more saves than single verse images.",
+   "metric": "saves per 100 reach",
+   "arms": [
+    "carousel",
+    "image"
+   ],
+   "min_per_arm": 4
+  },
+  {
+   "name": "tt-format",
+   "hypothesis": "Photo-mode carousels reach as many people as videos on a new account.",
+   "metric": "reach per post, saves per 100 reach (videos are the comparison group: TikTok posts of kind video)",
+   "arms": [
+    "video",
+    "photo"
+   ],
+   "min_per_arm": 4
+  }
+ ],
+ "videos": [],
+ "images": [
+  {
+   "id": "pin-where-to-start-mark",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Where to start reading the Bible",
+   "headline": "What book of the Bible should I read first?",
+   "headline_em": "read first?",
+   "leadin": "Start with Mark, the shortest Gospel. It begins:",
+   "quote": "The beginning of the Good News of Jesus Christ, the Son of God.",
+   "ref": "Mark 1:1",
+   "go_deeper": "Where to start reading the Bible",
+   "bg": 26000,
+   "verify": [
+    [
+     "MRK",
+     1,
+     1,
+     1
+    ]
+   ]
+  }
+ ],
+ "carousels": [
+  {
+   "id": "c-how-to-pray-acts",
+   "kicker": "How to pray",
+   "go_deeper": "How to pray: a simple guide for beginners",
+   "bg": 14000,
+   "slides": [
+    {
+     "kind": "cover",
+     "headline": "How do you actually pray?",
+     "headline_em": "pray?",
+     "sub": "A simple way to start, for beginners and anyone who feels stuck."
+    },
+    {
+     "kind": "text",
+     "n": 1,
+     "heading": "Just start talking to Him honestly.",
+     "body": [
+      "There’s no special language or posture required.",
+      "God isn’t looking for polished words; He’s looking for you."
+     ]
+    },
+    {
+     "kind": "text",
+     "n": 2,
+     "heading": "A simple pattern: ACTS",
+     "body": [
+      "Adoration: praise God for who He is.",
+      "Confession: admit what you’ve done wrong.",
+      "Thanksgiving: thank Him for His gifts.",
+      "Supplication: ask for what you and others need."
+     ]
+    },
+    {
+     "kind": "verse",
+     "n": 3,
+     "quote": "Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you.",
+     "ref": "Matthew 7:7",
+     "note": "Jesus’ invitation to ask, seek, and knock comes with a promise attached.",
+     "verify": [
+      [
+       "MAT",
+       7,
+       7,
+       7
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "n": 4,
+     "heading": "Start small.",
+     "body": [
+      "Two minutes a day is better than an hour once a month.",
+      "Pick a time and place: morning coffee, your commute, or before bed."
+     ]
+    },
+    {
+     "kind": "text",
+     "n": 5,
+     "heading": "When you don’t know what to say",
+     "body": [
+      "God, I don’t really know how to do this, but I want to know You. Help me."
+     ]
+    },
+    {
+     "kind": "end",
+     "close": "Try two honest minutes tonight."
+    }
+   ],
+   "link": "https://worshiproom.com/guides/how-to-pray",
+   "sizes": [
+    "ig",
+    "tt"
+   ]
+  }
+ ],
+ "posts": [
+  {
+   "id": "2026-W50-tt-01",
+   "channel": "tiktok",
+   "media": "c-how-to-pray-acts",
+   "when": "2026-12-10T19:30:00-06:00",
+   "when_label": "Thu Dec 10, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/how-to-pray",
+   "purpose": "save",
+   "experiment": {
+    "name": "tt-format",
+    "arm": "photo"
+   },
+   "caption": "How to pray when you don’t know where to start. Just start talking to God honestly. There’s no special language or posture required. A simple pattern many people use is ACTS: Adoration, Confession, Thanksgiving, and Supplication. And Jesus’ invitation comes with a promise attached: “Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you.” Matthew 7:7. Start small: two minutes a day is better than an hour once a month. The full beginner’s guide, from Worship Room: worshiproom.com/guides/how-to-pray #howtopray #prayer #bible #christiantiktok"
+  },
+  {
+   "id": "2026-W50-ig-01",
+   "channel": "instagram",
+   "media": "c-how-to-pray-acts",
+   "when": "2026-12-12T12:00:00-06:00",
+   "when_label": "Sat Dec 12, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/how-to-pray",
+   "purpose": "save",
+   "experiment": {
+    "name": "ig-feed-format",
+    "arm": "carousel"
+   },
+   "ig_type": "post",
+   "caption": "How do you actually pray? A simple way to start, for beginners and anyone who feels stuck.\n\nJust start talking to God honestly. There’s no special language or posture required. God isn’t looking for polished words; He’s looking for you.\n\nA simple pattern many people use is ACTS: Adoration (praise God for who He is), Confession (admit what you’ve done wrong), Thanksgiving (thank Him for His gifts), and Supplication (ask for what you and others need).\n\n“Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you.” Matthew 7:7\n\nWhen you don’t know what to say: God, I don’t really know how to do this, but I want to know You. Help me.\n\nSave this for the next time you sit down to pray. The full guide, from Worship Room: worshiproom.com/guides/how-to-pray\n\n#howtopray #prayer #christian"
+  },
+  {
+   "id": "2026-W50-pin-01",
+   "channel": "pinterest",
+   "media": "pin-where-to-start-mark",
+   "when": "2026-12-12T20:00:00-06:00",
+   "when_label": "Sat Dec 12, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
+   "purpose": "visit",
+   "title": "What Book of the Bible Should a Beginner Read First?",
+   "board": "Bible Study & Reading Plans",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: Where to start reading the Bible. Heading: What book of the Bible should I read first? On a parchment card: Start with Mark, the shortest Gospel. It begins: “The beginning of the Good News of Jesus Christ, the Son of God.” Mark 1:1. Footer: Go deeper: Where to start reading the Bible. Worship Room, worshiproom.com.",
+   "caption": "What book of the Bible should a beginner read first? The Gospel of Mark or the Gospel of John, because both tell the story of Jesus, who is at the center of the whole Bible. Mark is short and fast-paced (most people can read it in about two hours); John is more reflective. Mark opens: “The beginning of the Good News of Jesus Christ, the Son of God.” Mark 1:1. After that, read Genesis for the beginning of the story, Psalms for prayer, and Acts and Romans to see how the early church lived and believed. Worship Room’s guide has a simple 30-day starter plan (Mark, then John, plus a psalm a day) and tips for understanding what you read."
+  }
+ ]
+}

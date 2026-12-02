@@ -213,7 +213,7 @@ def carousel_alt(c, sl, n):
     bg = 'Parchment card on a purple galaxy background' if sl['kind'] in ('verse', 'text') else 'Purple galaxy background'
     parts = {'cover': lambda: f"{c['kicker']}: {sl['headline']} {sl.get('sub', '')} Swipe.",
              'verse': lambda: f"“{sl['quote']}” {sl['ref']}. {sl.get('note', '')}",
-             'text': lambda: f"{sl['heading']} {' '.join(sl['body'])}",
+             'text': lambda: f"{sl['heading']}{'' if sl['heading'].rstrip()[-1:] in '.?!:' else '.'} {' '.join(sl['body'])}",
              'end': lambda: f"Worship Room. {sl.get('close', '')} Go deeper: {c['go_deeper']}. worshiproom.com."}
     return re.sub(r'\s+', ' ', f"Slide {n} of {len(c['slides'])}. {bg}. {parts[sl['kind']]()}").strip()
 
