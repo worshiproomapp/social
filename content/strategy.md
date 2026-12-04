@@ -94,6 +94,11 @@ and single verse images while the format experiment runs.
 to the guide that answers it fully. Pins take weeks to months to distribute: judge a pin no earlier than 30 days, and prefer
 90-day reads. Fresh pins on the same guide (new image, new title angle) are how Pinterest wants repeat topics.
 
+**YouTube** (channel created 2026-12-03: "Worship Room App", @worshiproomapp; YouTube rejected the name "Worship Room").
+Profile, links and banner are set (banner source: `assets/brand/`). No posting yet: Buffer Free is full at 3 channels. When the
+owner upgrades Buffer before launch and connects YouTube, every TikTok video also goes out as a YouTube Short (same weekly
+pack, YouTube's own title and description, tracked link `utm_source=youtube` in the description).
+
 **Backlog:** five prayer pins (healing, how to pray, strength, grief, guidance) were scheduled in Chrome before Buffer and never
 published. Their topics go to the front of the Pinterest queue, re-rendered in the current look.
 
