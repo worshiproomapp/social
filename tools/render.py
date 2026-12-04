@@ -174,10 +174,10 @@ def timeline(spec):
     ev = [('kicker', -10, None), ('hook', -10, hk), ('hookline', 0.1, hk)]
     t = hk + 0.2
     ev.append(('leaf', t, None))
-    t += 0.7
+    t += 0.35  # no empty-paper beat: the first words land as the leaf settles (viewers decide in ~2-3 s)
     for pi, p in enumerate(spec['pages']):
         if pi == 0 and spec.get('leadin'):
-            ev.append(('lead', t, None)); t += 0.8
+            ev.append(('lead', t, None)); t += 0.45
         if p.get('label'):
             ev.append((f'p{pi}l', t, None)); t += 0.8
         for ci, c in enumerate(p['chunks']):

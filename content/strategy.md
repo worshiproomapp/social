@@ -122,11 +122,19 @@ Running from December 2026:
 | `tt-pace` | A 1.5s hook and quicker reveals (15–20s videos) hold a bigger share of the video than the standard pace | avg watch % of length | standard, fast | 4+ judgeable posts per arm |
 | `ig-feed-format` | Carousels earn more saves than single verse images | saves per 100 reach | carousel, image | 4+ judgeable posts per arm |
 | `tt-format` | Photo-mode carousels reach as many people as videos on a new account | reach per post, saves per 100 reach | video, photo | 4+ judgeable photo posts |
+| `comment-prompt` | Ending a TikTok/Instagram caption with one gentle, specific question (e.g. "Which line do you need most this week?") earns more comments than no question | comments per 100 reach | question, none | 4+ judgeable posts per arm, per platform |
 
 Experiments carry across packs until every arm has its minimum. The December monthly pack has 3 standard + 3 fast
 (`tt-pace`), 2 + 2 (`ig-feed-format`) and 2 photo posts (`tt-format`); the weekly packs keep assigning posts to every arm
 that is short, under the same experiment names so the posts pool, so most arms reach 4 in December. No winner is declared, and nothing in the playbook changes, until `tools/analyze.py`
 labels the comparison a FINDING. If January still falls short (for example, posts too new to judge), keep going in February.
+
+Craft change, 2026-12-03 (not an experiment; applies to every video from the W50 pack on): the first verse words now
+appear about 0.8 s sooner (no empty-paper beat after the hook). Watch-time comparisons should not pool videos rendered
+before and after this date without saying so.
+
+`comment-prompt` rules: the question is calm, specific to the post, and answerable in a few words; never fishing ("comment
+AMEN"), never about someone's crisis or private pain, never more than one question. Pinterest is excluded.
 
 ## What we know (FINDINGS only)
 
