@@ -1,6 +1,7 @@
 {
- "held": true,
+ "held": false,
  "holder": "setup-check",
  "since": "2026-12-08T03:50:53+00:00",
- "took_over_stale_lock_from": null
+ "took_over_stale_lock_from": null,
+ "released": "2026-12-08T03:50:56+00:00"
 }
