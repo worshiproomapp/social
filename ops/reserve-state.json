@@ -1,0 +1,5 @@
+{
+ "note": "When the reserve preview (previews/reserve/) went live with its current items. coverage.py only uses a reserve post for a publish time at least veto_days (5) after this, so the owner always had 5 days to see it.",
+ "visible_since": "2026-12-08T04:30:00+00:00",
+ "items_rendered": "2026-12-07"
+}

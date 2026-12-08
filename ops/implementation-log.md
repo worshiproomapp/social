@@ -1,0 +1,29 @@
+# Implementation log
+
+What changed in the social operation, when, and how it was verified. Newest first. Weekly runs append one line each.
+
+## 2026-12-07: Phase 1 of the optimization audit (approved by the owner the same day)
+
+Audit: "Worship Room social: optimization audit" (Claude doc, private to the owner). Approved: cadence 5/4/5, payoff-first
+format, Instagram renders, Pinterest video pins, evergreen reserve, safeguards, ledger, experiment rules, automated reviews.
+
+| Change | Files | Verified by |
+|---|---|---|
+| Cadence 5/4/5 per ISO week, per-channel caps, Instagram Reels-only (feed paused with revisit rule), transition weeks | `content/cadence.json`, `tools/build.py` | `build.py --check` on every existing pack and the reserve |
+| Experiment registry, one running experiment per channel, replication rule; `tt-system` + `ig-render` running | `content/experiments.json`, `tools/build.py` | check rejects not-running or wrong-channel arms |
+| Payoff-first renderer (tt, ig, pin); per-line key-phrase underline; size by verse length; phone-size QA | `tools/formats.py` | reserve renders, frames inspected at 270–360 px wide |
+| Evergreen reserve: 3 payoff Reels/TikToks + 3 image pins, standing preview | `content/reserve.json`, `media/reserve/`, `previews/reserve/`, `ops/reserve-state.json` | build + QA; preview published |
+| Duplicate-safe scheduling (identity = channel + asset; time+caption fallback; recorded ids never recreated) | `tools/reconcile.py` | `tests/test_safety.py` (interrupted run, lost answer, duplicates, pulled posts, time collision, rehosted media, stale manifest, real Buffer state) |
+| Cadence-aware gap guard + reserve plan honoring the 5-day review window and the 10-post cap | `tools/coverage.py` | tests on the real Dec 7 Buffer state |
+| One run at a time across machines (git-push lock, 3 h stale takeover) | `tools/lock.py` | test with two clones of a bare remote |
+| Ledger with measured_at / snapshot_at / age_days, missing kept missing | `tools/ledger.py`, `metrics/ledger.csv` | backfilled 87 rows from 3 snapshots; rerun adds 0 |
+| Analyzer: multi-measure video comparison, "watched % (not completion)", PRELIMINARY labels, Pin clicks = closeups | `tools/analyze.py` | report on `metrics/2026-12-07.json` |
+| Weekly task prompt rewritten to follow the runbook; Thursday recovery task created (repairs, not just reports) | scheduled tasks "weekly pack", "Thursday recovery" | connectors listed on both: Buffer, Code Remote (+ Cloudflare on recovery) |
+| Buffer tags for experiment arms and reserve | `content/buffer-tags.json` | created in Buffer |
+| Legacy December queue: deleted two Instagram feed posts (Dec 16 image, Dec 28 carousel; marked pulled) so weekly packs give those slots to Reels; queued December Reels tagged as the `ig-render` identical arm | `content/schedules/2026-12.json` | `list_posts` after deletion |
+| Format lab: cinematic Scripture, memorize, reading-plan preview prototypes | `tools/lab.py`, `content/playbook.md` | rendered and inspected; not in any pack yet |
+| Attribution patch revalidated against the live Worker, live D1 and current site files; deploy steps written | `proposals/site-attribution/` | patch dry-run clean; e2e 12/12 against wrangler dev with the patch + migration; migration additive and backward compatible |
+| Audio and font licenses checked | `content/playbook.md` "Audio" | GeneralUser GS License v2.0 (commercial music use allowed); fonts SIL OFL 1.1 |
+
+Not verifiable until it runs: the first Wednesday run under the new runbook (Dec 9) and the first Thursday recovery
+(Dec 10). Both are checked after they fire; findings are logged here.

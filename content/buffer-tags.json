@@ -1,0 +1,8 @@
+{
+ "note": "Buffer tag ids (organization 'My organization'). Pass the arm's tag in create_post tagIds; reserve posts get 'reserve'.",
+ "tt-system:current": "6b177a19633bd0885baa6e18",
+ "tt-system:payoff": "6b177a19ca111b1e87270c26",
+ "ig-render:identical": "6b177a1a633bd0885baa6e32",
+ "ig-render:ig-render": "6b177a1a633bd0885baa6e44",
+ "reserve": "6b177a1aca111b1e87270c79"
+}

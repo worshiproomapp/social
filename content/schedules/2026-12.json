@@ -54,7 +54,11 @@
   "url": "https://worshiproomapp.github.io/social/media/2026-12/v-hope-psalm-130-5-6.mp4",
   "thumbnail_ms": 3500,
   "seconds": 22.63,
-  "buffer_id": "6b05f29378379dac1406028b"
+  "buffer_id": "6b05f29378379dac1406028b",
+  "experiment": {
+   "name": "ig-render",
+   "arm": "identical"
+  }
  },
  {
   "id": "2026-12-pin-02",
@@ -278,7 +282,11 @@
   "url": "https://worshiproomapp.github.io/social/media/2026-12/v-anxiety-psalm-94-18-19.mp4",
   "thumbnail_ms": 2700,
   "seconds": 18.0,
-  "buffer_id": "6b05f2cc700a24460ebb6236"
+  "buffer_id": "6b05f2cc700a24460ebb6236",
+  "experiment": {
+   "name": "ig-render",
+   "arm": "identical"
+  }
  },
  {
   "id": "2026-12-tt-05",
@@ -338,7 +346,10 @@
   "tracked_link": "https://worshiproom.com/guides/bible-verses-about-strength?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-pack&utm_content=2026-12-ig-05&utm_term=bible-verses-about-strength",
   "kind": "image",
   "url": "https://worshiproomapp.github.io/social/media/2026-12/i-ig-psalm-46-1.png",
-  "buffer_id": "6b05f2e8700a24460ebb6edb"
+  "buffer_id": "6b05f2e8700a24460ebb6edb",
+  "pulled": true,
+  "pulled_at": "2026-12-07",
+  "pulled_reason": "Instagram feed posts paused (cadence.json); slot goes to a Reel in the weekly pack"
  },
  {
   "id": "2026-12-pin-06",
@@ -395,7 +406,11 @@
   "url": "https://worshiproomapp.github.io/social/media/2026-12/v-love-1-john-4-9.mp4",
   "thumbnail_ms": 2700,
   "seconds": 17.22,
-  "buffer_id": "6b05f2ea700a24460ebb6f76"
+  "buffer_id": "6b05f2ea700a24460ebb6f76",
+  "experiment": {
+   "name": "ig-render",
+   "arm": "identical"
+  }
  },
  {
   "id": "2026-12-pin-07",
@@ -470,7 +485,11 @@
   "url": "https://worshiproomapp.github.io/social/media/2026-12/v-christmas-luke-2-10-11.mp4",
   "thumbnail_ms": 3500,
   "seconds": 29.01,
-  "buffer_id": "6b05f31278379dac14063d8d"
+  "buffer_id": "6b05f31278379dac14063d8d",
+  "experiment": {
+   "name": "ig-render",
+   "arm": "identical"
+  }
  },
  {
   "id": "2026-12-tt-08",
@@ -559,6 +578,9 @@
     "alt": "Slide 6 of 6. Purple galaxy background. Worship Room. Start any day of the year. Go deeper: How to read the Bible in a year. worshiproom.com."
    }
   ],
-  "buffer_id": "6b05f314ad5aa59f729b95b8"
+  "buffer_id": "6b05f314ad5aa59f729b95b8",
+  "pulled": true,
+  "pulled_at": "2026-12-07",
+  "pulled_reason": "Instagram feed posts paused (cadence.json); slot goes to a Reel in the weekly pack"
  }
 ]

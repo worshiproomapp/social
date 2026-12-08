@@ -57,7 +57,7 @@ def rows(nodes, now):
         sent = dt.datetime.fromisoformat((n.get('sentAt') or n['dueAt']).replace('Z', '+00:00'))
         age = (now - sent).total_seconds() / 86400
         kind = p.get('kind') or ('video' if any(s.endswith('.mp4') for s in src) else ('carousel' if len(src) > 1 else 'image'))
-        denom = metric(n, 'impressions') if ch == 'pinterest' else metric(n, 'reach', 'views')
+        denom = metric(n, 'impressions') if ch == 'pinterest' else (metric(n, 'reach') or metric(n, 'views'))  # TikTok sometimes reports reach 0 with views > 0
         out.append(dict(id=p.get('id', n['id']), channel=ch, kind=kind, purpose=p.get('purpose', '?'), topic=p.get('guide', '?'),
                         arm=(p.get('experiment') or {}).get('arm'), exp=(p.get('experiment') or {}).get('name'),
                         sent=sent.date().isoformat(), age=round(age, 1), early=age < TOO_EARLY.get(ch, 3),
@@ -89,27 +89,38 @@ def compare(rs, key, num, label):
     ok = all(c >= MIN_POSTS and d >= MIN_DENOM for _, c, d in rates.values())
     vals = sorted((v for v, _, _ in rates.values() if v is not None), reverse=True)
     strong = ok and len(vals) >= 2 and vals[-1] > 0 and vals[0] / vals[-1] >= RATIO
-    tag = 'FINDING' if strong else 'HYPOTHESIS (sample too small or gap too narrow; keep testing)'
+    tag = 'PRELIMINARY FINDING (replicate before adopting)' if strong else 'HYPOTHESIS (sample too small or gap too narrow; keep testing)'
     return [f"- {label} by {key}: {tag}"] + lines
 
 
 def watch_compare(rs):
-    """Average watch as a share of video length, per arm (the tt-pace metric). Same FINDING rules."""
+    """Video arms on several measures at once. 'Watched %' is average watch time divided by video length: it is NOT a
+    completion rate (Buffer doesn't report one), and shorter videos raise it mechanically, so it never decides alone."""
     groups = defaultdict(list)
     for r in rs:
-        if r['arm'] and r['watch'] is not None and r['seconds']: groups[r['arm']].append(r['watch'] / r['seconds'])
+        if r['arm'] and r['kind'] == 'video': groups[r['arm']].append(r)
     if len(groups) < 2: return []
-    rates = {a: (sum(v) / len(v), len(v)) for a, v in groups.items()}
-    ok = all(n >= MIN_POSTS for _, n in rates.values())
-    vals = sorted((v for v, _ in rates.values()), reverse=True)
-    strong = ok and vals[-1] > 0 and vals[0] / vals[-1] >= RATIO
-    tag = 'FINDING' if strong else 'HYPOTHESIS (fewer than %d posts per arm or gap under %.1fx; no winner yet)' % (MIN_POSTS, RATIO)
-    return [f"- average watch % by arm: {tag}"] + [f"  - {a}: {n} posts, {v * 100:.0f}% of length on average" for a, (v, n) in sorted(rates.items())]
+    out, stats = [], {}
+    for a, items in sorted(groups.items()):
+        w = [r['watch'] for r in items if r['watch'] is not None]
+        pct = [r['watch'] / r['seconds'] for r in items if r['watch'] is not None and r['seconds']]
+        den = sum(r['denom'] for r in items)
+        stats[a] = dict(n=len(items), watch=sum(w) / len(w) if w else None, den=den,
+                        likes=rate(sum(r['likes'] for r in items), den), shares=rate(sum(r['shares'] for r in items), den),
+                        reach=den / len(items))
+        st = stats[a]
+        out.append(f"  - {a}: {st['n']} posts; avg watch {st['watch']:.2f} s" if st['watch'] is not None else f"  - {a}: {st['n']} posts; avg watch n/a")
+        out[-1] += (f"; watched {sum(pct) / len(pct) * 100:.0f}% of length on average (not completion)" if pct else '') + \
+                   f"; reach {st['reach']:.0f} per post; likes {fmt(sum(r['likes'] for r in items), den, 'likes')}; shares {fmt(sum(r['shares'] for r in items), den, 'shares')}"
+    ok = all(v['n'] >= MIN_POSTS and v['den'] >= MIN_DENOM for v in stats.values())
+    tag = 'comparison of creative systems (several variables changed at once): ' + ('enough posts for a PRELIMINARY read; replicate before adopting' if ok else
+          f'HYPOTHESIS ONLY (fewer than {MIN_POSTS} posts or {MIN_DENOM} reach per arm)')
+    return [f"- video arms: {tag}"] + out
 
 
 def report(rs):
     L = [f"# Performance report, {dt.date.today().isoformat()}", '',
-         f"Rules: findings need >= {MIN_POSTS} posts and >= {MIN_DENOM} reach/impressions per group and a >= {RATIO}x gap. "
+         f"Rules: a PRELIMINARY FINDING needs >= {MIN_POSTS} posts and >= {MIN_DENOM} reach/impressions per group and a >= {RATIO}x gap; it is adopted only after a replication agrees (content/experiments.json). "
          f"Too early: TikTok/Instagram < 3 days, Pinterest < 30 days.", '']
     for ch in ('tiktok', 'instagram', 'pinterest'):
         cr = [r for r in rs if r['channel'] == ch]
@@ -119,7 +130,7 @@ def report(rs):
         L += [f"## {ch.title()}: {len(cr)} posts ({len(ready)} old enough to judge)", '']
         for r in sorted(cr, key=lambda r: r['sent']):
             bits = [f"{r['denom']} {den}", f"saves {r['saves']}", f"shares {r['shares']}", f"comments {r['comments']}", f"likes {r['likes']}"]
-            if r['closeups'] is not None: bits.append(f"closeups {r['closeups']}")
+            if r['closeups'] is not None: bits.append(f"pin clicks {r['closeups']} (closeups, not site visits)")
             if r['clicks'] is not None: bits.append(f"outbound clicks {r['clicks']}")
             if r['follows'] is not None: bits.append(f"follows {r['follows']}")
             if r['watch'] is not None:
@@ -137,7 +148,7 @@ def report(rs):
             for exp in sorted({r['exp'] for r in ready if r['exp']}):
                 er = [r for r in ready if r['exp'] == exp]
                 L.append(f"- experiment {exp}: " + ', '.join(f"{a} {sum(r['arm'] == a for r in er)} judgeable posts" for a in sorted({r['arm'] for r in er})))
-                if exp.startswith('tt-pace') or ch == 'tiktok':
+                if ch in ('tiktok', 'instagram'):
                     L += watch_compare(er)
                 for num, label in (('saves', 'saves'), ('shares', 'shares')):
                     L += compare(er, 'arm', num, label)

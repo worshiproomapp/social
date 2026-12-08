@@ -20,6 +20,9 @@ GUIDE_URLS = {g['url'] for g in GUIDES}
 PREVIEW_BASE = 'https://worshiproomapp.github.io/social/previews/'
 PURPOSES = ('discover', 'save', 'visit')  # reach new people · be saved/shared · send someone to the guide
 CH = {'tiktok': 'tt', 'instagram': 'ig', 'pinterest': 'pin'}
+PLACE = {'tiktok': 'tt', 'instagram': 'ig', 'pinterest': 'pin'}   # payoff render per channel
+CADENCE = json.load(open(os.path.join(ROOT, 'content', 'cadence.json')))
+REGISTRY = json.load(open(os.path.join(ROOT, 'content', 'experiments.json')))
 
 
 def guide_slug(url):
@@ -68,7 +71,7 @@ def norm(s):
     return re.sub(r'[\s“”"]+', ' ', s).strip()
 
 
-MAX_PER_WEEK = 5      # per channel per ISO week: the most Buffer Free's 10-post queue holds with a 5-day review window
+MAX_PER_WEEK = {ch: c['per_week'] for ch, c in CADENCE['channels'].items()}  # per channel per ISO week (content/cadence.json)
 GUIDE_GAP_DAYS = 14   # the same guide on the same channel at most once per 14 days
 
 
@@ -76,19 +79,21 @@ def cadence_errors(pack):
     """Weekly volume and topic spacing, counting posts already committed in content/schedules/ from other packs."""
     import datetime as dt, glob as _glob
     me = pack.get('pack') or pack.get('month')
-    if str(me).startswith('YYYY'): return []  # the shape example has placeholder dates
+    if str(me).startswith('YYYY') or pack.get('reserve'): return []  # placeholder dates (shape example, standby reserve)
     posts = [(p['channel'], dt.datetime.fromisoformat(p['when']), guide_slug(p['link']), p.get('id', '?')) for p in pack['posts']]
     other = []
     for f in _glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
-        if os.path.basename(f)[:-5] == me: continue
+        if os.path.basename(f)[:-5] in (me, 'reserve'): continue
         for p in json.load(open(f)):
+            if p.get('pulled'): continue
             other.append((p['channel'], dt.datetime.fromisoformat(p['when']), p.get('guide') or guide_slug(p['link']), p.get('id', '?')))
     errs, allp = [], posts + other
     weeks = {}
     for ch, w, g, i in allp: weeks.setdefault((ch, w.isocalendar()[:2]), []).append(i)
     for ch, w, g, i in posts:
         n = len(weeks[(ch, w.isocalendar()[:2])])
-        if n > MAX_PER_WEEK: errs.append(f'{i}: {ch} has {n} posts in ISO week {w.isocalendar()[1]} (max {MAX_PER_WEEK})')
+        cap = MAX_PER_WEEK.get(ch, 5)
+        if n > cap: errs.append(f'{i}: {ch} has {n} posts in ISO week {w.isocalendar()[1]} (max {cap})')
         for ch2, w2, g2, i2 in allp:
             if i2 != i and ch2 == ch and g2 == g and abs((w2 - w).total_seconds()) < GUIDE_GAP_DAYS * 86400:
                 errs.append(f'{i}: {ch} already links {g} on {w2.date()} ({i2}); keep {GUIDE_GAP_DAYS}+ days between'); break
@@ -115,6 +120,27 @@ def check(pack):
             for k in ('kicker', 'headline', 'go_deeper'):
                 if not i.get(k): errs.append(f"{i['id']}: missing {k}")
             if i.get('headline_em') and i['headline_em'] not in i.get('headline', ''): errs.append(f"{i['id']}: headline_em not in headline")
+    used_places = {}
+    for p in pack['posts']: used_places.setdefault(p['media'], set()).add(p['channel'])
+    for v in pack.get('payoff', []):
+        s_ = src(v['verify']); srcs[v['id']] = s_
+        if norm(v['quote']) != norm(s_): errs.append(f"{v['id']}: quote != WEB\n   have: {v['quote']}\n   WEB:  {s_}")
+        if v.get('key') not in v['quote']: errs.append(f"{v['id']}: key must be an exact substring of quote")
+        if v.get('music') not in ('D', 'F', 'G'): errs.append(f"{v['id']}: music must be D, F or G")
+        if not 6 <= v.get('seconds', 9) <= 15: errs.append(f"{v['id']}: payoff videos run 6-15 s")
+        for k in ('kicker', 'head', 'go_deeper', 'ref'):
+            if not v.get(k): errs.append(f"{v['id']}: missing {k}")
+        for place in ('', 'ig'):
+            h, em = ((v.get(place) or {}).get('head'), (v.get(place) or {}).get('head_em')) if place else (v.get('head'), v.get('head_em'))
+            if h and em and em not in h: errs.append(f"{v['id']}: {place or 'head'}_em not in head")
+        if 'instagram' in used_places.get(v['id'], ()) and 'tiktok' in used_places.get(v['id'], ()):
+            ig = v.get('ig') or {}
+            if not (ig.get('head') and ig['head'] != v['head']):
+                errs.append(f"{v['id']}: used on TikTok and Instagram, so it needs its own Instagram headline (\"ig\": {{\"head\": ...}})")
+        if len(v['quote'].split()) > 40: errs.append(f"{v['id']}: quote over 40 words; payoff videos need a short passage")
+        blob = ' '.join([v['kicker'], v['head'], v['go_deeper']] + [str((v.get('ig') or {}).get(k, '')) for k in ('kicker', 'head')])
+        for rx, why, cs in BANNED:
+            if re.search(rx, blob, 0 if cs else re.I): errs.append(f"{v['id']}: on-screen text breaks rule: {why}")
     for c in pack.get('carousels', []):
         if not 3 <= len(c['slides']) <= 10: errs.append(f"{c['id']}: carousels need 3–10 slides")
         if c['slides'][0]['kind'] != 'cover' or c['slides'][-1]['kind'] != 'end': errs.append(f"{c['id']}: first slide is the cover, last is the end card")
@@ -136,11 +162,17 @@ def check(pack):
                 for b in unsourced(' '.join(p['chunks']), guide_text(v.get('link', ''))):
                     errs.append(f"{v['id']}: answer page not in the linked guide: “{b[:70]}”")
     allsrc = ' '.join(srcs.values())
-    files = {v['id'] for v in pack['videos']} | {i['id'] for i in pack['images']} | {c['id'] for c in pack.get('carousels', [])}
+    files = {v['id'] for v in pack['videos']} | {i['id'] for i in pack['images']} | {c['id'] for c in pack.get('carousels', [])} | {v['id'] for v in pack.get('payoff', [])}
+    payoff_ids = {v['id'] for v in pack.get('payoff', [])}
     car_ids = {c['id'] for c in pack.get('carousels', [])}
-    exps = {e['name']: e for e in pack.get('experiments', [])}
+    if pack.get('template', 1) >= 4:
+        exps = {e['name']: e for e in REGISTRY['experiments'] if e['status'] == 'running'}
+        running = [e['channel'] for e in exps.values()]
+        if len(running) != len(set(running)): errs.append('content/experiments.json: more than one running experiment on a channel')
+    else:
+        exps = {e['name']: e for e in pack.get('experiments', [])}
     for e in exps.values():
-        for k in ('hypothesis', 'metric', 'arms', 'min_per_arm'):
+        for k in (('hypothesis', 'metrics', 'arms', 'decision') if pack.get('template', 1) >= 4 else ('hypothesis', 'metric', 'arms', 'min_per_arm')):
             if not e.get(k): errs.append(f"experiment {e['name']}: missing {k}")
     ids = [p.get('id') for p in pack['posts']]
     if pack.get('template', 1) >= 3 and len(set(ids)) != len(ids): errs.append('post ids must be unique')
@@ -151,13 +183,18 @@ def check(pack):
             if not p.get('id'): errs.append(f'{tag}: missing id')
             if p.get('purpose') not in PURPOSES: errs.append(f'{tag}: purpose must be one of {PURPOSES}')
             x = p.get('experiment')
-            if x and (x.get('name') not in exps or x.get('arm') not in exps[x['name']]['arms']): errs.append(f'{tag}: unknown experiment/arm {x}')
+            if x and (x.get('name') not in exps or x.get('arm') not in exps[x['name']]['arms']): errs.append(f'{tag}: unknown or not-running experiment/arm {x}')
+            if x and pack.get('template', 1) >= 4 and exps.get(x.get('name'), {}).get('channel') != p['channel']:
+                errs.append(f'{tag}: experiment {x.get("name")} runs on {exps.get(x.get("name"), {}).get("channel")}, not {p["channel"]}')
+        if pack.get('template', 1) >= 4 and p['channel'] == 'instagram' and CADENCE['instagram_feed']['status'] == 'paused':
+            if p['media'] not in payoff_ids and p['media'] not in {v['id'] for v in pack['videos']}:
+                errs.append(f'{tag}: Instagram feed posts (images, carousels) are paused (content/cadence.json); use a Reel')
             if p['media'] in car_ids and p['channel'] == 'pinterest': errs.append(f'{tag}: Pinterest takes one image, not a carousel')
         if p['link'] not in GUIDE_URLS: errs.append(f'{tag}: link not a known guide: {p["link"]}')
         if 'Worship Room' not in p['caption']: errs.append(f'{tag}: caption must name "Worship Room"')
         if p['channel'] == 'pinterest' and not (p.get('title') and p.get('board') and p.get('alt')):
             errs.append(f'{tag}: pinterest needs title, board, alt')
-        if p['channel'] == 'instagram' and p['media'] not in car_ids and p['media'].startswith('i') and not p.get('alt'):
+        if p['channel'] == 'instagram' and p['media'] not in car_ids and p['media'] not in payoff_ids and p['media'].startswith('i') and not p.get('alt'):
             errs.append(f'{tag}: instagram image needs alt')
         if p['channel'] == 'pinterest' and len(p['caption']) > 500: errs.append(f'{tag}: Pinterest descriptions max 500 characters (has {len(p["caption"])})')
         if p['caption'].count('!') > 1: errs.append(f'{tag}: too many exclamation points')
@@ -195,6 +232,11 @@ def build(pack, month):
         render.render_images(page, pack['images'], out)
         render.render_videos(page, pack['videos'], out)
         render.render_carousels(page, pack.get('carousels', []), out)
+        import formats
+        places = {}
+        for p in pack['posts']: places.setdefault(p['media'], set()).add(PLACE[p['channel']])
+        for v in pack.get('payoff', []):
+            v['_renders'] = {pl: formats.render(page, v, pl, out, music) for pl in sorted(places.get(v['id'], ()))}
         b.close()
     sil = os.path.join(out, '_silent')
     for v in pack['videos']:
@@ -224,6 +266,7 @@ def schedule_and_preview(pack, month):
     pdir = os.path.join(ROOT, 'previews', month); os.makedirs(pdir, exist_ok=True)
     vids = {v['id']: v for v in pack['videos']}
     cars = {c['id']: c for c in pack.get('carousels', [])}
+    pays = {v['id']: v for v in pack.get('payoff', [])}
     sched = []
     for p in sorted(pack['posts'], key=lambda p: p['when']):
         base = MEDIA_BASE + month + '/'
@@ -231,7 +274,11 @@ def schedule_and_preview(pack, month):
         pid = p.get('id') or f"{month}-{CH[p['channel']]}-{p['when'][5:10]}"
         item['id'] = pid
         item['tracked_link'] = utm(p['link'], p['channel'], month, pid, item['guide'])
-        if p['media'] in vids:
+        if p['media'] in pays:
+            pl = PLACE[p['channel']]; r = (pays[p['media']].get('_renders') or {}).get(pl, {})
+            item.update(kind='video', format='payoff', placement=pl, url=f"{base}{p['media']}-{pl}.mp4",
+                        thumbnail_ms=r.get('thumbnail_ms', 2200), seconds=r.get('seconds', pays[p['media']].get('seconds', 9)))
+        elif p['media'] in vids:
             item.update(kind='video', url=base + p['media'] + '.mp4', thumbnail_ms=vids[p['media']].get('thumbnail_ms', 2000), seconds=vids[p['media']].get('seconds'))
         elif p['media'] in cars:
             c = cars[p['media']]; size = 'tt' if p['channel'] == 'tiktok' else 'ig'
@@ -242,6 +289,12 @@ def schedule_and_preview(pack, month):
         sched.append(item)
     json.dump(sched, open(os.path.join(bdir, 'schedule.json'), 'w'), indent=1, ensure_ascii=False)
     os.makedirs(os.path.join(ROOT, 'content', 'schedules'), exist_ok=True)  # committed: analyze.py joins metrics to it
+    prev = os.path.join(ROOT, 'content', 'schedules', month + '.json')
+    if os.path.exists(prev):  # a rebuild never forgets which posts already exist in Buffer (or were pulled)
+        old = {x['id']: x for x in json.load(open(prev))}
+        for it in sched:
+            for k in ('buffer_id', 'pulled', 'pulled_at'):
+                if old.get(it['id'], {}).get(k): it[k] = old[it['id']][k]
     json.dump(sched, open(os.path.join(ROOT, 'content', 'schedules', month + '.json'), 'w'), indent=1, ensure_ascii=False)
     e = lambda s: html.escape(s or '', quote=True)
     rel = '../../media/' + month + '/'
@@ -284,7 +337,7 @@ if __name__ == '__main__':
     errs = check(pack)
     if errs:
         print('CHECK FAILED:'); [print(' -', x) for x in errs]; sys.exit(1)
-    print('checks passed:', len(pack['videos']), 'videos,', len(pack['images']), 'images,', len(pack.get('carousels', [])), 'carousels,', len(pack['posts']), 'posts')
+    print('checks passed:', len(pack.get('payoff', [])), 'payoff videos,', len(pack['videos']), 'videos,', len(pack['images']), 'images,', len(pack.get('carousels', [])), 'carousels,', len(pack['posts']), 'posts')
     if '--check' in sys.argv: sys.exit(0)
     build(pack, month)
     schedule_and_preview(pack, month)

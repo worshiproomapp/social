@@ -1,0 +1,251 @@
+{
+ "pack": "reserve",
+ "template": 4,
+ "reserve": true,
+ "note": "Evergreen reserve: pre-rendered, pre-checked posts the gap guard may schedule when a week would otherwise fall short (a failed run, an empty pack). Visible here at least 5 days before any use, so the review window still applies: reply \"pull reserve #N\" to retire one. Never used twice in 8 weeks; replaced from the next pack after use.",
+ "payoff": [
+  {
+   "id": "r-psalm-23-1",
+   "kicker": "Psalm 23, line by line",
+   "head": "The whole psalm rests on its first sentence.",
+   "head_em": "first sentence.",
+   "ig": {
+    "kicker": "Read it slowly",
+    "head": "Six words to carry through today.",
+    "head_em": "through today."
+   },
+   "quote": "Yahweh is my shepherd; I shall lack nothing.",
+   "key": "I shall lack nothing.",
+   "ref": "Psalm 23:1",
+   "verify": [
+    [
+     "PSA",
+     23,
+     1,
+     1
+    ]
+   ],
+   "go_deeper": "Psalm 23 explained verse by verse",
+   "music": "D",
+   "seconds": 8
+  },
+  {
+   "id": "r-psalm-46-1",
+   "kicker": "When you’re running on empty",
+   "head": "A verse short enough for a sticky note.",
+   "head_em": "sticky note.",
+   "ig": {
+    "kicker": "Bible verses about strength",
+    "head": "Refuge and strength, for the next hour.",
+    "head_em": "the next hour."
+   },
+   "quote": "God is our refuge and strength, a very present help in trouble.",
+   "key": "a very present help in trouble.",
+   "ref": "Psalm 46:1",
+   "verify": [
+    [
+     "PSA",
+     46,
+     1,
+     1
+    ]
+   ],
+   "go_deeper": "Bible verses about strength",
+   "music": "G",
+   "seconds": 9
+  },
+  {
+   "id": "r-psalm-119-105",
+   "kicker": "Where to start reading the Bible",
+   "head": "You don’t need to understand everything at once.",
+   "head_em": "everything at once.",
+   "ig": {
+    "kicker": "Light for the next step",
+    "head": "Light for the next step is enough.",
+    "head_em": "is enough."
+   },
+   "quote": "Your word is a lamp to my feet, and a light for my path.",
+   "key": "a light for my path.",
+   "ref": "Psalm 119:105",
+   "verify": [
+    [
+     "PSA",
+     119,
+     105,
+     105
+    ]
+   ],
+   "go_deeper": "Where to start reading the Bible",
+   "music": "G",
+   "seconds": 9
+  }
+ ],
+ "videos": [],
+ "images": [
+  {
+   "id": "pin-r-psalm-23-1",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Psalm 23 meaning",
+   "headline": "What does “The Lord is my shepherd” mean?",
+   "headline_em": "my shepherd” mean?",
+   "leadin": "Nothing essential is missing:",
+   "quote": "Yahweh is my shepherd; I shall lack nothing.",
+   "ref": "Psalm 23:1",
+   "verify": [
+    [
+     "PSA",
+     23,
+     1,
+     1
+    ]
+   ],
+   "go_deeper": "Psalm 23 explained verse by verse",
+   "bg": 14000
+  },
+  {
+   "id": "pin-r-psalm-46-1",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Bible verses about strength",
+   "headline": "A Bible verse for when you’re running on empty.",
+   "headline_em": "running on empty.",
+   "leadin": "A place to hide and the power to stand:",
+   "quote": "God is our refuge and strength, a very present help in trouble.",
+   "ref": "Psalm 46:1",
+   "verify": [
+    [
+     "PSA",
+     46,
+     1,
+     1
+    ]
+   ],
+   "go_deeper": "Bible verses about strength",
+   "bg": 26000
+  },
+  {
+   "id": "pin-r-psalm-119-105",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Where to start reading the Bible",
+   "headline": "Where should I start reading the Bible?",
+   "headline_em": "start reading",
+   "leadin": "Light for the next step is enough:",
+   "quote": "Your word is a lamp to my feet, and a light for my path.",
+   "ref": "Psalm 119:105",
+   "verify": [
+    [
+     "PSA",
+     119,
+     105,
+     105
+    ]
+   ],
+   "go_deeper": "Where to start reading the Bible",
+   "bg": 38000
+  }
+ ],
+ "carousels": [],
+ "posts": [
+  {
+   "id": "reserve-tt-01",
+   "channel": "tiktok",
+   "media": "r-psalm-23-1",
+   "when": "2099-01-01T19:30:00-06:00",
+   "when_label": "standby",
+   "link": "https://worshiproom.com/guides/psalm-23-meaning",
+   "purpose": "discover",
+   "caption": "What does Psalm 23:1 mean? “Yahweh is my shepherd; I shall lack nothing.” David was a shepherd before he was a king, so he knew what sheep need: food, water, rest, protection, and someone to lead them. With this Shepherd, nothing essential is missing. Psalm 23 explained verse by verse, from Worship Room: worshiproom.com/guides/psalm-23-meaning #psalm23 #bibleverse #christian"
+  },
+  {
+   "id": "reserve-ig-01",
+   "channel": "instagram",
+   "media": "r-psalm-23-1",
+   "when": "2099-01-01T19:30:00-06:00",
+   "when_label": "standby",
+   "link": "https://worshiproom.com/guides/psalm-23-meaning",
+   "purpose": "discover",
+   "caption": "What does Psalm 23:1 mean? “Yahweh is my shepherd; I shall lack nothing.” David was a shepherd before he was a king, so he knew what sheep need: food, water, rest, protection, and someone to lead them. With this Shepherd, nothing essential is missing. Psalm 23 explained verse by verse, from Worship Room: worshiproom.com/guides/psalm-23-meaning #psalm23 #bibleverse #christian"
+  },
+  {
+   "id": "reserve-pin-01",
+   "channel": "pinterest",
+   "media": "pin-r-psalm-23-1",
+   "when": "2099-01-01T20:00:00-06:00",
+   "when_label": "standby",
+   "link": "https://worshiproom.com/guides/psalm-23-meaning",
+   "purpose": "visit",
+   "title": "What does Psalm 23:1 mean? “The Lord is my shepherd” explained",
+   "board": "Bible Verses for Hard Days",
+   "alt": "Purple galaxy background. Heading: What does “The Lord is my shepherd” mean? A parchment card reads: Nothing essential is missing: “Yahweh is my shepherd; I shall lack nothing.” Psalm 23:1. Footer: Go deeper: Psalm 23 explained verse by verse. Worship Room, worshiproom.com.",
+   "caption": "What does Psalm 23:1 mean? “Yahweh is my shepherd; I shall lack nothing.” David was a shepherd before he was a king, so he knew what sheep need: food, water, rest, protection, and someone to lead them. With this Shepherd, nothing essential is missing. Psalm 23 explained verse by verse, from Worship Room: worshiproom.com/guides/psalm-23-meaning"
+  },
+  {
+   "id": "reserve-tt-02",
+   "channel": "tiktok",
+   "media": "r-psalm-46-1",
+   "when": "2099-01-02T19:30:00-06:00",
+   "when_label": "standby",
+   "link": "https://worshiproom.com/guides/bible-verses-about-strength",
+   "purpose": "discover",
+   "caption": "A Bible verse for when you’re running on empty: “God is our refuge and strength, a very present help in trouble.” Psalm 46:1. Refuge and strength: a place to hide and the power to stand. Start small. One verse in the morning is enough. More verses about strength, from Worship Room: worshiproom.com/guides/bible-verses-about-strength #bibleverse #strength #faith"
+  },
+  {
+   "id": "reserve-ig-02",
+   "channel": "instagram",
+   "media": "r-psalm-46-1",
+   "when": "2099-01-02T19:30:00-06:00",
+   "when_label": "standby",
+   "link": "https://worshiproom.com/guides/bible-verses-about-strength",
+   "purpose": "discover",
+   "caption": "A Bible verse for when you’re running on empty: “God is our refuge and strength, a very present help in trouble.” Psalm 46:1. Refuge and strength: a place to hide and the power to stand. Start small. One verse in the morning is enough. More verses about strength, from Worship Room: worshiproom.com/guides/bible-verses-about-strength #bibleverse #strength #faith"
+  },
+  {
+   "id": "reserve-pin-02",
+   "channel": "pinterest",
+   "media": "pin-r-psalm-46-1",
+   "when": "2099-01-02T20:00:00-06:00",
+   "when_label": "standby",
+   "link": "https://worshiproom.com/guides/bible-verses-about-strength",
+   "purpose": "visit",
+   "title": "Bible verse for strength when you’re running on empty: Psalm 46:1",
+   "board": "Bible Verses for Hard Days",
+   "alt": "Purple galaxy background. Heading: A Bible verse for when you’re running on empty. A parchment card reads: A place to hide and the power to stand: “God is our refuge and strength, a very present help in trouble.” Psalm 46:1. Footer: Go deeper: Bible verses about strength. Worship Room, worshiproom.com.",
+   "caption": "A Bible verse for when you're running on empty: “God is our refuge and strength, a very present help in trouble.” Psalm 46:1. Refuge and strength: a place to hide and the power to stand. Start small. One verse in the morning is enough. More verses about strength, from Worship Room: worshiproom.com/guides/bible-verses-about-strength"
+  },
+  {
+   "id": "reserve-tt-03",
+   "channel": "tiktok",
+   "media": "r-psalm-119-105",
+   "when": "2099-01-03T19:30:00-06:00",
+   "when_label": "standby",
+   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
+   "purpose": "discover",
+   "caption": "Where should I start reading the Bible? “Your word is a lamp to my feet, and a light for my path.” Psalm 119:105. You don’t need to understand everything at once. Light for the next step is enough. A simple place to start, from Worship Room: worshiproom.com/guides/where-to-start-reading-the-bible #bible #biblereading #christian"
+  },
+  {
+   "id": "reserve-ig-03",
+   "channel": "instagram",
+   "media": "r-psalm-119-105",
+   "when": "2099-01-03T19:30:00-06:00",
+   "when_label": "standby",
+   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
+   "purpose": "discover",
+   "caption": "Where should I start reading the Bible? “Your word is a lamp to my feet, and a light for my path.” Psalm 119:105. You don’t need to understand everything at once. Light for the next step is enough. A simple place to start, from Worship Room: worshiproom.com/guides/where-to-start-reading-the-bible #bible #biblereading #christian"
+  },
+  {
+   "id": "reserve-pin-03",
+   "channel": "pinterest",
+   "media": "pin-r-psalm-119-105",
+   "when": "2099-01-03T20:00:00-06:00",
+   "when_label": "standby",
+   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
+   "purpose": "visit",
+   "title": "Where to start reading the Bible (a simple first step)",
+   "board": "Bible Study & Reading Plans",
+   "alt": "Purple galaxy background. Heading: Where should I start reading the Bible? A parchment card reads: Light for the next step is enough: “Your word is a lamp to my feet, and a light for my path.” Psalm 119:105. Footer: Go deeper: Where to start reading the Bible. Worship Room, worshiproom.com.",
+   "caption": "Where should I start reading the Bible? “Your word is a lamp to my feet, and a light for my path.” Psalm 119:105. You don't need to understand everything at once. Light for the next step is enough. A simple place to start, from Worship Room: worshiproom.com/guides/where-to-start-reading-the-bible"
+  }
+ ]
+}

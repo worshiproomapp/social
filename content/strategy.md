@@ -1,7 +1,7 @@
 # Worship Room social strategy
 
-Owner of this file: the monthly pack task (it reads it before writing a pack) and the twice-monthly health check (it updates
-"What we know" only when `tools/analyze.py` labels something a FINDING). Last full review: 2026-11-19.
+Owner of this file: the weekly pack task (it reads it before writing a pack; its first-Wednesday monthly review updates it)
+and the twice-monthly health check. "What we know" changes only on an analyzer finding that has been replicated. Last full review: 2026-12-07.
 
 ## The job of social before launch
 
@@ -60,39 +60,33 @@ Possible upgrade (needs the owner's approval; a one-time website change): a `wor
 tile per guide topic, each carrying `utm_content=bio-<guide slug>`, and captions that end "Link in bio: <guide name>". That
 measures which topic sent the person (self-selected by the tile they tap), not which post.
 
-## Website attribution (drafted, owner approval needed)
+## Website attribution (approved in principle 2026-12-07; waiting on the owner's deploy)
 
-`proposals/site-attribution/` in this repo (optional; applies to the coming-soon site): cookieless first-touch capture of the UTM fields in sessionStorage,
-sent with the signup and stored in new D1 columns, plus the privacy policy sentence that has to change with it.
-Not deployed. Until it is, platform-level traffic comes from Cloudflare's referrer report (pinterest.com,
-tiktok.com, instagram.com / l.instagram.com) and guide-level signups from `npm run list:count` / D1 `source`.
+`proposals/site-attribution/` (a copy also sits in `~/worshiproom-coming-soon/proposals/attribution/`, byte-identical):
+cookieless first-touch capture of the UTM fields in sessionStorage, stored with the signup in new nullable D1 columns, an
+aggregate daily landing count, and the privacy-policy sentence that ships with it. Revalidated 2026-12-07 against the live
+Worker (same code as `~/worshiproom-coming-soon/src/worker.js`), the live D1 schema (only migration 0001 applied, 3 rows)
+and the current site files: the patch applies cleanly, the migration is additive and backward compatible (old code still
+inserts), and the end-to-end test passed 12/12. Deploy steps: `proposals/site-attribution/DEPLOY.md`. Until it is live,
+platform-level traffic comes from Cloudflare's referrer report and guide-level signups from D1 `source`.
 
-## Cadence (from 2026-11-25)
+## Cadence and formats (approved 2026-12-07; numbers in `content/cadence.json`)
 
-Weekly packs, 5 posts per channel per week: the most Buffer Free's 10-post queue allows with a 5-day review window
-(see the runbook). The research behind it:
-- TikTok: Buffer's study of 11.4M posts found going from 1 to 2–5 posts a week gives the steepest per-post gain; more raises
-  the ceiling (more chances at an outlier) rather than the average.
-- Instagram: Buffer's study of 2M posts found 3–5 posts a week more than doubles follower growth versus 1–2, with diminishing
-  returns above that.
-- Pinterest: current guidance (Tailwind) is 3–5 fresh pins a week for new accounts; fresh images beat re-saves, and pins to the
-  same page shouldn't go out the same day.
-Quality outranks the count: a weak week ships fewer posts. December ramps up (about 4 a week) while the monthly December
-pack drains from the queue; January onward runs at 5.
+TikTok 5, Instagram 4, Pinterest 5 per week, each a ceiling (quality first). Why (Dec 7 audit, `content/reports/` and the
+audit doc): every TikTok got its own ~90–140 view test regardless of volume, so each TikTok post is an independent sample
+(Buffer's 11.4M-post study: steepest per-post gain at 2–5 a week); Instagram feed posts reached 1–2 people with no
+followers while Reels reach non-followers, so Instagram runs 4 Reels; Pinterest wants fresh pins weekly.
 
-## Formats and platforms
+**TikTok:** payoff-first videos (verse readable on frame 0, 8–12 s, loops); 1 current-system video a week while
+`tt-system` runs. Photo carousels paused (`tt-format` paused).
 
-**TikTok** (up to 5 a week): the hook decides everything. Test batch: average watch 2.2s and 3.0s on 30.5s and 37.4s videos (two posts:
-a hypothesis, not a finding). Frame 0 shows a plain question people search, in big type. Videos stay 15–30s. Two of the eight are
-photo-mode carousels (1080×1920, swipeable). Default 7:30 PM, sleep and night topics 9:00 PM.
+**Instagram:** Reels only, each an Instagram render with its own headline (never the TikTok file). Feed images and
+carousels are PAUSED, not abandoned: revisit when the account has 300+ followers, or two consecutive Reels reach 500+
+people, or on 2027-03-01, with an `ig-carousel-revisit` test (cadence.json).
 
-**Instagram** (up to 5 a week): ~3 Reels (reused TikTok videos, 2+ days later) for reach; ~2 save-worthy feed posts:
-carousels (1080×1350, 5–7 slides: a question, Scripture with a line of context from our guide, a practical step, the end card)
-and single verse images while the format experiment runs.
-
-**Pinterest** (up to 5 fresh pins a week, each to a different guide): Pinterest is a search engine. The title is the search query; the description answers it; the pin links
-to the guide that answers it fully. Pins take weeks to months to distribute: judge a pin no earlier than 30 days, and prefer
-90-day reads. Fresh pins on the same guide (new image, new title angle) are how Pinterest wants repeat topics.
+**Pinterest:** fresh image pins; video pins after one is proven to publish through the Buffer MCP (then `pin-video`).
+Through January weight toward Bible in a year, printable plans and where to start (the printable-plan pin carried 119 of
+359 November impressions). Buffer's Pinterest "clicks" are Pin clicks (closeups), not site visits: never report them as visits.
 
 **YouTube** (channel created 2026-12-03: "Worship Room App", @worshiproomapp; YouTube rejected the name "Worship Room").
 Profile, links and banner are set (banner source: `assets/brand/`). No posting yet: Buffer Free is full at 3 channels. When the
@@ -112,29 +106,15 @@ published. Their topics go to the front of the Pinterest queue, re-rendered in t
 
 ## Experiments
 
-One variable at a time. Each has a hypothesis, a metric with its denominator, arms, and a minimum posts per arm (usually 4).
-An experiment can run across two packs. Results are FINDINGS only when `tools/analyze.py` says so.
+The registry is `content/experiments.json` (one RUNNING experiment per channel; the build enforces it). Rules: 4+ posts and
+300+ reach per arm and a 1.5x gap make a PRELIMINARY finding; it is adopted only when a replication (a second, later set)
+agrees. Video comparisons use several measures together (average watch seconds, watched % of length, reach, likes and
+shares per reach): watched % is not a completion rate, and shorter videos raise it mechanically, so it never decides alone.
+`tt-system` compares two creative systems (several variables at once); a win says which system, not why; follow-up tests
+isolate one variable each (opening frame, length, end card, loop).
 
-Running from December 2026:
-
-| Name | Hypothesis | Metric | Arms | Judged at |
-|---|---|---|---|---|
-| `tt-pace` | A 1.5s hook and quicker reveals (15–20s videos) hold a bigger share of the video than the standard pace | avg watch % of length | standard, fast | 4+ judgeable posts per arm |
-| `ig-feed-format` | Carousels earn more saves than single verse images | saves per 100 reach | carousel, image | 4+ judgeable posts per arm |
-| `tt-format` | Photo-mode carousels reach as many people as videos on a new account | reach per post, saves per 100 reach | video, photo | 4+ judgeable photo posts |
-| `comment-prompt` | Ending a TikTok/Instagram caption with one gentle, specific question (e.g. "Which line do you need most this week?") earns more comments than no question | comments per 100 reach | question, none | 4+ judgeable posts per arm, per platform |
-
-Experiments carry across packs until every arm has its minimum. The December monthly pack has 3 standard + 3 fast
-(`tt-pace`), 2 + 2 (`ig-feed-format`) and 2 photo posts (`tt-format`); the weekly packs keep assigning posts to every arm
-that is short, under the same experiment names so the posts pool, so most arms reach 4 in December. No winner is declared, and nothing in the playbook changes, until `tools/analyze.py`
-labels the comparison a FINDING. If January still falls short (for example, posts too new to judge), keep going in February.
-
-Craft change, 2026-12-03 (not an experiment; applies to every video from the W50 pack on): the first verse words now
-appear about 0.8 s sooner (no empty-paper beat after the hook). Watch-time comparisons should not pool videos rendered
-before and after this date without saying so.
-
-`comment-prompt` rules: the question is calm, specific to the post, and answerable in a few words; never fishing ("comment
-AMEN"), never about someone's crisis or private pain, never more than one question. Pinterest is excluded.
+Running: `tt-system` (TikTok), `ig-render` (Instagram). Planned: `pin-video` (after the first video pin is proven),
+`sendable` (Instagram, after `ig-render`). Paused: `tt-format`, `comment-prompt`. Retired: `tt-pace`, `ig-feed-format`.
 
 ## What we know (FINDINGS only)
 

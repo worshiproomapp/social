@@ -1,0 +1,29 @@
+{
+ "note": "The registry. At most ONE running experiment per channel at a time (audiences on different platforms don't interact, so one per channel keeps every post's arm unconfounded within its channel). A pack may only assign posts to running experiments. Results from 4 posts per arm, 300 reach and a 1.5x gap are PRELIMINARY: a winner is adopted only after a replication (a second, later set of 4 per arm) agrees.",
+ "rules": {"min_per_arm": 4, "min_denominator": 300, "min_ratio": 1.5, "replication_required": true},
+ "experiments": [
+  {"name": "tt-system", "channel": "tiktok", "status": "running", "since": "2026-12-14",
+   "kind": "creative-system comparison",
+   "hypothesis": "The payoff-first system (verse readable on frame 0, 8-12 s, one underline motion, no end card, loops) earns more attention than the current system (hook, card reveal, 19-37 s, end card).",
+   "caveat": "Changes five variables at once (opening frame, length, motion, end card, loop). A win says the system is better, not why. Follow-ups isolate one variable each.",
+   "arms": ["current", "payoff"],
+   "metrics": ["average watch seconds", "average watched % of length (NOT completion rate)", "views/reach", "likes per 100 reach", "shares per 100 reach"],
+   "decision": "payoff wins only if it is not worse on average watch seconds AND better by 1.5x on at least one of reach or likes+shares per 100 reach. Shorter videos raise watched % mechanically, so watched % alone never decides.",
+   "allocation": "Each weekly pack: 1 current-system video, the other TikTok videos payoff, until each arm has 4 judgeable posts made after 2026-12-14; legacy December videos are reported separately (time-confounded)."},
+  {"name": "ig-render", "channel": "instagram", "status": "running", "since": "2026-12-07",
+   "hypothesis": "A Reel rendered for Instagram (own composition and file) reaches more people than the identical file posted on TikTok first.",
+   "arms": ["identical", "ig-render"], "metrics": ["reach", "likes per 100 reach", "shares per 100 reach", "average watch seconds"],
+   "decision": "ig-render adopted if reach is 1.5x or more over 4+ posts per arm and replicated.",
+   "allocation": "identical arm = the queued December Reels (Dec 3, 13, 21, 25: same files as their TikToks); every new Reel is ig-render. Caveat: the arms are in different weeks."},
+  {"name": "pin-video", "channel": "pinterest", "status": "planned", "starts_after": "one video pin has published through the Buffer MCP and shows on Pinterest",
+   "hypothesis": "Video pins (2:3, 8-12 s) earn more impressions and saves than image pins on the same guides.",
+   "arms": ["image", "video"], "metrics": ["impressions at 30+ days", "saves per 1,000 impressions", "clicks (Buffer's Pin clicks = closeups, not site visits)"],
+   "decision": "Judge at 30+ days of age; 4 per arm; replicate."},
+  {"name": "sendable", "channel": "instagram", "status": "planned", "starts_after": "ig-render has a preliminary result",
+   "hypothesis": "Framing a Reel for someone else ('For someone who is grieving') earns more shares per reach.", "arms": ["standard", "sendable"], "metrics": ["shares per 100 reach", "reach"]},
+  {"name": "tt-format", "channel": "tiktok", "status": "paused", "since": "2026-12-07", "why": "One TikTok experiment at a time; tt-system first. Photo arm has 2 posts; resumes after tt-system.", "arms": ["video", "photo"]},
+  {"name": "comment-prompt", "channel": "tiktok", "status": "paused", "since": "2026-12-07", "why": "2 comments in 37 posts: no measurable signal; one experiment per channel.", "arms": ["question", "none"]},
+  {"name": "tt-pace", "channel": "tiktok", "status": "retired", "since": "2026-12-07", "why": "Folded into tt-system.", "arms": ["standard", "fast"]},
+  {"name": "ig-feed-format", "channel": "instagram", "status": "retired", "since": "2026-12-07", "why": "Both arms reached about 1 person; feed posts are paused (content/cadence.json).", "arms": ["carousel", "image"]}
+ ]
+}

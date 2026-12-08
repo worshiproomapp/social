@@ -22,37 +22,47 @@ and Buffer fetches it from there. Use American spelling in everything.
 - `tools/build.py --check` verifies every video and image passage against the WEB text and every quoted string of 6+ words in captions, alt text, and titles. A pack never ships with a failing check.
 - Keep the WEB wording even where it reads unusually (for example "Yahweh").
 
-## Cadence: a weekly pack, as much as Buffer Free holds
+## Cadence (approved 2026-12-07; the numbers live in `content/cadence.json`)
 
 Buffer Free allows 10 queued posts per channel at any time. Packs are built every Wednesday for the Monday–Sunday week that
-starts 5 days later (the owner's review window: he can reply "pull #N"). At build time the queue holds the rest of the current
-week plus the new week, about 12 days, so the ceiling is **5 posts per channel per week** (~8–9 queued). `tools/build.py --check`
-enforces 5 per channel per ISO week, counting posts already committed in `content/schedules/`, and the same guide on the same
-channel at most once per 14 days. Before scheduling, count each channel's queued posts with `list_posts` (status scheduled);
-never exceed 10. If the cap is tight (for example while an older monthly pack is still draining), schedule fewer posts, never more.
+starts 5 days later (the owner's review window: he can reply "pull #N"). Targets per ISO week, each a ceiling, not a quota:
 
-| Channel | Target per week | Format | Default time (America/Chicago) |
+| Channel | Per week | Formats | Default time (America/Chicago) |
 |---|---|---|---|
-| TikTok | 5 | ~4 vertical videos 1080×1920, 15–30 s + ~1 photo-mode carousel (1080×1920) | 7:30 PM (sleep/night topics 9:00 PM) |
-| Instagram | 5 | ~3 Reels (reused TikTok videos, 2+ days after their TikTok date) + ~2 feed posts: carousels and single images 1080×1350 | 12:00 PM |
-| Pinterest | 5 | fresh pins 1000×1500 (single image), each to a different guide | 8:00 PM |
+| TikTok | 5 | payoff-first videos (8–12 s); 1 current-system video a week while `tt-system` runs | 7:30 PM (sleep/night topics 9:00 PM) |
+| Instagram | 4 | Reels only, each its own Instagram render (`ig` placement, its own headline). Feed images and carousels are PAUSED (see `instagram_feed` in cadence.json for when to revisit) | 12:00 PM |
+| Pinterest | 5 | fresh image pins 1000×1500, each to a different guide; video pins (`pin` placement) once one has been proven to publish | 8:00 PM |
 
-Spread posts across the week (no two on the same channel on the same day). 5 is a ceiling, not a quota: a pack that can't
-meet the quality bar ships fewer posts. Never pad with filler, near-duplicates, or a recycled image with a new caption
-(a fresh pin for a guide pinned 14+ days ago needs a new image, angle and title).
+`tools/build.py --check` enforces the per-channel weekly caps (counting posts already committed in `content/schedules/`), the
+14-day guide gap per channel, Instagram Reels-only, and that experiment posts belong to a RUNNING experiment on their own
+channel (`content/experiments.json`: at most one running experiment per channel). A pack that ships fewer posts than the
+target on purpose (quality bar) says why in `"short": {"<channel>": "<why>"}`; the gap guard then leaves that week alone.
+Never pad with filler, near-duplicates, or a recycled image with a new caption.
 
-Naming: the pack id is the ISO week of its posts, e.g. `2026-W50`: `content/packs/2026-W50.json` (`"pack": "2026-W50"`),
-`media/2026-W50/`, `previews/2026-W50/`, `content/schedules/2026-W50.json`, post ids `2026-W50-tt-01`.
-Older monthly packs (`2026-11`, `2026-12`) keep their names.
+Naming: the pack id is the ISO week of its posts, e.g. `2026-W51`: `content/packs/2026-W51.json` (`"pack": "2026-W51"`,
+`"template": 4`), `media/2026-W51/`, `previews/2026-W51/`, `content/schedules/2026-W51.json`, post ids `2026-W51-tt-01`.
+Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts count toward each week's target.
 
 ## Strategy and measurement (read before writing a pack)
 
 - `content/strategy.md`: purposes, funnel, UTM scheme, platform playbook, content pillars, running experiments, decision rules.
-- `content/insights.md`: dated observations and hypotheses with denominators. Only `tools/analyze.py` FINDINGS change strategy.
+- `content/insights.md`: dated observations and hypotheses with denominators. Only `tools/analyze.py` FINDINGS change strategy,
+  and a PRELIMINARY finding is adopted only after a replication agrees (`content/experiments.json` rules).
+- `content/playbook.md`: the creative system: the signature series, the format families and their status, QA at phone size.
+- `content/experiments.json`: the experiment registry (running / planned / paused / retired) with decision rules.
+- `metrics/ledger.csv`: every metric observation with its measurement time and the post's age then (`tools/ledger.py`).
+- `ops/implementation-log.md`: what changed in the operation, when, and how it was verified.
 - `content/guides-text/<slug>.txt`: the text of each guide. Context lines, answers and carousel text must come from here.
 - `content/schedules/<pack>.json` (written by the build, committed): post ids, purposes, experiments and media URLs, used by `tools/analyze.py`.
 
-## Writing the pack (`content/packs/<pack>.json`; copy the shape of `content/examples/template-v3.json`)
+## Writing the pack (`content/packs/<pack>.json`; template 4 = template 3 + `payoff`; see `content/reserve.json` for a real template-4 pack)
+
+- Payoff-first videos (`payoff`, the default video from 2026-12-14; renderer `tools/formats.py`): `id`, `kicker`, `head` + `head_em`,
+  `quote` (exact WEB) + `key` (the phrase that gets the hand-drawn underline; an exact substring of quote), `ref`, `verify`,
+  `go_deeper`, `music` (D/F/G), `seconds` (8–12), and `ig` {`kicker`, `head`, `head_em`} when the same spec also runs on
+  Instagram (required: the Instagram render must differ). The quote is readable on frame 0; keep it to ~35 words or fewer.
+  A post's channel picks the render: TikTok → `<id>-tt.mp4`, Instagram → `<id>-ig.mp4`, Pinterest → `<id>-pin.mp4` (2:3).
+- Experiments: posts carry `experiment` {name, arm} for the RUNNING experiment on their channel only (registry, not the pack).
 
 - Template 3 (set `"template": 3`): every post has a unique `id` (`<pack>-<tt|ig|pin>-<nn>`, it becomes `utm_content`), a `purpose`
   (`discover`, `save` or `visit`) and, when it is part of a test, an `experiment` `{name, arm}` declared in the pack's `experiments`
@@ -70,20 +80,66 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names.
 - Captions: open with the question people actually search ("What does the Bible say about…?", "What to pray when…"), include the passage text, one or two sentences of reflection, "from Worship Room:" plus the guide path, and 3–4 relevant hashtags. Pinterest gets a keyword title (the search query), a description, alt text, and a board: "Prayers", "Bible Verses for Hard Days", or "Bible Study & Reading Plans".
 - Alt text describes the image literally: background, heading, the full quote with reference, the footer, "Worship Room, worshiproom.com."
 
-## Weekly run (what the scheduled task does)
+## Weekly run (what the Wednesday scheduled task does)
 
-1. Attach and clone this repo (push access), `pip install --break-system-packages --no-deps tinysoundfont`, and confirm `ffmpeg`, Playwright, and Chrome/Chromium are available.
-2. Buffer: `get_account` → organization; `list_channels`; `get_channel` on Pinterest for board IDs; `list_posts` (scheduled) for queue counts; `list_posts` with `includeMetrics` (status sent) for the last ~8 weeks, saved to `metrics/<date>.json`, then `python3 tools/analyze.py metrics/<date>.json --out content/reports/<date>.md`. Apply FINDINGS; treat everything else as a hypothesis to test, not a rule.
-3. Write `content/packs/<pack>.json`, then `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
-4. `python3 tools/build.py content/packs/<pack>.json` renders `media/<pack>/`, `previews/<pack>/index.html`, `content/schedules/<pack>.json` and `build/<pack>/schedule.json`.
-5. Look at the output yourself before anyone else does: Read every PNG, and pull 3–4 frames from every video with ffmpeg. Fix wrapping, crowding, or anything off-brand, then rebuild.
-6. Commit `media/<pack>/`, `previews/<pack>/`, `content/schedules/<pack>.json`, the pack JSON and any report, then push to main. Pages updates within a minute or two.
-7. The preview is `https://worshiproomapp.github.io/social/previews/<pack>/` (noindex, and robots.txt disallows the site).
-8. Schedule every post from `build/<pack>/schedule.json` with Buffer `create_post` (mode customScheduled, schedulingType automatic):
-   - TikTok: text = caption; video asset with `thumbnailOffset` = `thumbnail_ms`. Photo carousel: the `images` list in order, each with its `alt` as `altText`.
-   - Instagram Reel: `metadata.instagram = {type: "reel", shouldShareToFeed: true}`. Feed image: `{type: "post", shouldShareToFeed: true}` with image `altText`. Carousel: `{type: "post"}` with every slide image in order, each with its `altText`.
-   - Pinterest: `metadata.pinterest = {boardServiceId, title, url: tracked_link}`; text = caption; image `altText`.
-   - If Buffer rejects a media URL right after the push, wait two minutes (Pages deploy) and retry once.
-9. End with the short summary the scheduled task prompt describes (its push notification delivers it): preview link, counts per channel, first post date (5+ days out), experiments, and how to pull a post ("reply 'pull #N'").
+Everything here is idempotent: rerunning any step after a failure is safe. Never call `create_post` outside step 8's loop.
 
-Older packs' media must stay in `media/` until every post that uses it has published.
+1. Attach and clone this repo (push access), `pip install --break-system-packages --no-deps tinysoundfont`, confirm `ffmpeg`,
+   Playwright and Chromium. Run `python3 tests/test_safety.py` (must pass).
+2. `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run (the Thursday recovery) holds it: stop and report nothing.
+3. Buffer: `get_account`; `list_channels`; `list_posts` status scheduled AND status sent since last Monday, saved together to
+   `ops/buffer-<date>.json` (not committed; it holds captions only, no personal data). `list_posts` with `includeMetrics`
+   (status sent, last ~8 weeks) → `metrics/<date>.json`; `python3 tools/ledger.py metrics/<date>.json`;
+   `python3 tools/analyze.py metrics/<date>.json --out content/reports/<date>.md`.
+   First Wednesday of a month: also write `content/reports/<YYYY-MM>-review.md` (what ran, what was decided, what's next,
+   external research: see "Research" below) and update `content/strategy.md` only from analyzer findings.
+4. Write `content/packs/<pack>.json`, filling each channel to its target minus what legacy packs already hold that week
+   (`python3 tools/coverage.py ops/buffer-<date>.json` shows the counts). Then `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
+5. `python3 tools/build.py content/packs/<pack>.json` renders `media/<pack>/`, `previews/<pack>/`, `content/schedules/<pack>.json`, `build/<pack>/schedule.json`.
+6. QA (content/playbook.md "QA"): Read every PNG; pull frames at 0 s, 1.5 s, the midpoint and the last frame of every video
+   and look at them scaled to 360 px wide (phone size). Fix and rebuild anything off.
+7. Commit media, previews, schedule, pack, ledger and reports; push; wait 2 minutes for Pages (the sandbox can't reach
+   github.io or the Pages API; Buffer's own fetch in step 8 is the check, with its retry).
+8. Schedule, duplicate-safe. Loop:
+   a. `list_posts` (scheduled + sent since last Monday) → `ops/buffer-now.json`;
+      `python3 tools/reconcile.py build/<pack>/schedule.json ops/buffer-now.json --record content/schedules/<pack>.json`.
+   b. Exit 3 (duplicates): delete only the listed extra Buffer ids (they match an asset already scheduled), then go to a.
+   c. For the FIRST id in `to_create`: check the channel's queue is under 10, then `create_post` (mode customScheduled,
+      schedulingType automatic; field mapping below). Whatever the answer (success, error, timeout), go back to a. Never
+      retry a create without re-running a first: a create whose answer was lost shows up there as matched.
+   d. Stop when `to_create` is empty. `held` posts (a Buffer id that disappeared, e.g. pulled) are never recreated.
+   Field mapping: TikTok text = caption, video asset with `thumbnailOffset` = `thumbnail_ms` (carousel: `images` in order with
+   `altText`). Instagram Reel: `metadata.instagram = {type: "reel", shouldShareToFeed: true}`. Pinterest:
+   `metadata.pinterest = {boardServiceId, title, url: tracked_link}`, text = caption, image `altText` (video pin: video asset).
+   Tags: pass `tagIds` from `content/buffer-tags.json` for the post's experiment arm (`<name>:<arm>`), and `reserve` for reserve posts.
+   If Buffer rejects a media URL, wait two minutes and loop again (max 3 times), then leave it in `to_create` and report it.
+9. Gap guard: `python3 tools/coverage.py ops/buffer-now.json --plan`. Append every proposed item (they are complete schedule
+   items with ids like `reserve-tt-01@2026-12-17`) to `content/schedules/reserve-used.json`, commit and push, then schedule
+   them with the same loop as step 8, using `content/schedules/reserve-used.json` as the schedule file (media is already
+   live under `media/reserve/`). The next pack renders a replacement for each reserve item used (same 3 per channel).
+10. Commit, push, `python3 tools/lock.py release weekly-<pack>`.
+11. Final message (the push notification): only if something needs the owner (a blocker, auth, cost, privacy) or a post was
+    held/failed. Otherwise a 3-line summary: preview link, counts per channel, first post date. Append one line to
+    `ops/implementation-log.md` ("<date> weekly run: <pack>, n/n/n scheduled, reserve used: none").
+
+## Thursday recovery (the second scheduled task)
+
+Thursday 1:17 PM CT. Read-only unless something is wrong; it repairs instead of only reporting:
+1. Clone, `tools/lock.py acquire recovery-<date>` (exit 2 = a run is active: stop).
+2. `list_posts` → `python3 tools/coverage.py ... --plan` for this week and next.
+3. If next week's pack exists in the repo but isn't fully scheduled: run Weekly run step 8 for it, scheduling only posts dated
+   at least 5 days from now (earlier ones are dropped from the pack with `"short"` noted; the review window is never skipped).
+4. If no pack exists for next week (the Wednesday run failed): run Weekly run steps 3–8 for posts dated 5+ days out.
+5. Then step 9 (gap guard) fills any remaining shortfall from the reserve, which is always reviewable at
+   `previews/reserve/` at least 5 days before use.
+6. Release the lock. Notify only if it repaired something (one line: what failed, what it did) or could not repair it.
+
+## Research (an ongoing duty)
+
+Monthly review: look for new creative examples from Christian, devotional, prayer, Bible and adjacent wellness brands (their
+websites, press, case studies, ad libraries, YouTube, any public page that loads), platform capability changes (Buffer, TikTok,
+Instagram, Pinterest), seasonal topics for the next 6 weeks, and search opportunities. Log findings in `content/insights.md`
+as observations with their source and evidence level (verified / reported / anecdote / hypothesis). Develop original ideas;
+never copy assets, identities or wording.
+
+Older packs' media must stay in `media/` until every post that uses it has published. `media/reserve/` stays permanently.

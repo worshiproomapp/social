@@ -1,0 +1,44 @@
+{
+ "note": "Approved 2026-12-07. Targets are per channel per ISO week (Mon-Sun, America/Chicago). A target is a ceiling, not a quota: a pack may ship fewer and must say why in its \"short\" field. Read by build.py (caps), coverage.py (gap guard, watchdog) and the weekly run. Weeks before effective_from are the transition from the December monthly pack and are reported, not filled.",
+ "timezone": "America/Chicago",
+ "effective_from": "2026-12-14",
+ "veto_days": 5,
+ "buffer_queue_cap": 10,
+ "channels": {
+  "tiktok": {
+   "per_week": 5,
+   "time": "19:30",
+   "night_time": "21:00",
+   "formats": [
+    "payoff",
+    "video",
+    "carousel"
+   ],
+   "max_gap_days": 3
+  },
+  "instagram": {
+   "per_week": 4,
+   "time": "12:00",
+   "formats": [
+    "payoff",
+    "video"
+   ],
+   "max_gap_days": 3
+  },
+  "pinterest": {
+   "per_week": 5,
+   "time": "20:00",
+   "formats": [
+    "image",
+    "payoff"
+   ],
+   "max_gap_days": 3
+  }
+ },
+ "instagram_feed": {
+  "status": "paused",
+  "since": "2026-12-07",
+  "why": "5 feed posts (images and carousels) reached 1-2 people each with almost no followers; feed posts mostly reach followers.",
+  "revisit_when": "Instagram has 300+ followers, OR two consecutive Reels each reach 500+ people, OR 2027-03-01 (whichever comes first). Then run ig-carousel-revisit: 4 carousels vs 4 Reels on the same topics, judged on reach and saves per 100 reach."
+ }
+}

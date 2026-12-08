@@ -106,7 +106,8 @@ def image_html(spec):
     bg = _b64(A('bg', f"galaxy-{kind}-{spec.get('bg', 26000)}.jpg"), 'image/jpeg')
     pad = 84 if kind == 'ig' else 78
     head = spec.get('headline_size', 76 if kind == 'ig' else 80)
-    vs = spec.get('size', 40 if kind == 'ig' else 52)
+    nw = len(spec['quote'].split())  # short verses fill the leaf instead of floating in it
+    vs = spec.get('size', (40 if kind == 'ig' else 52) * (1.3 if nw <= 10 else 1.15 if nw <= 20 else 1.0))
     css = BASE_CSS.replace('TEX', tex())
     return f"""<!doctype html><html><head><meta charset=utf-8><style>{fonts_css()}{css}
 :root{{--w:{W}px;--h:{H}px}}
