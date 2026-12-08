@@ -116,6 +116,17 @@ isolate one variable each (opening frame, length, end card, loop).
 Running: `tt-system` (TikTok), `ig-render` (Instagram). Planned: `pin-video` (after the first video pin is proven),
 `sendable` (Instagram, after `ig-render`). Paused: `tt-format`, `comment-prompt`. Retired: `tt-pace`, `ig-feed-format`.
 
+## Roadmap and gates (the weekly run advances these on its own when a gate is met; log each step in ops/implementation-log.md)
+
+| Phase | Work | Gate to start | Gate to finish |
+|---|---|---|---|
+| 1 Basics | cadence 5/4/5, payoff-first, Instagram renders, reserve, safeguards, ledger | done 2026-12-07 | two weekly packs ship with no gap and no duplicates |
+| 2a Video-pin capability test | the W52 pack (built Dec 16) includes exactly ONE payoff pin video (`pin` render) on a guide not pinned in 14 days | Phase 1 finished or Dec 16, whichever is later | it shows `sent` with no error and impressions > 0 within 7 days; then set `pin-video` to running (1–2 video pins a week). If it errors, log why and keep image pins |
+| 2b January reading season | Bible in a year / printable plan / where to start weighted on Pinterest Dec 21 – Jan 17; the reading-plan preview format (`tools/lab.py` plan → port to formats.py) enters TikTok as one post a week, labeled as a new-format trial, not an experiment arm | Dec 16 pack | through Jan 17 |
+| 2c Next experiments | when `tt-system` has a preliminary result: replicate it (4 more per arm); then start a single-variable follow-up (e.g. end card vs none) or `tt-format`. When `ig-render` has a result: `sendable` | analyzer output | replication agrees |
+| 3 Scale | apply replicated findings; Lent from Feb 10 and Easter Mar 28, 2027 with existing guides; lab formats one at a time as experiment arms | at least one replicated finding | spring |
+| 4 Pre-launch | Buffer upgrade is the owner's decision (YouTube Shorts, first comments, larger queue); launch-week plan | owner approves the cost | launch |
+
 ## What we know (FINDINGS only)
 
 None yet. Six test posts and 20 early pins are below every threshold. See `content/insights.md` for observations and hypotheses.
