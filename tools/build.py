@@ -141,6 +141,22 @@ def check(pack):
         blob = ' '.join([v['kicker'], v['head'], v['go_deeper']] + [str((v.get('ig') or {}).get(k, '')) for k in ('kicker', 'head')])
         for rx, why, cs in BANNED:
             if re.search(rx, blob, 0 if cs else re.I): errs.append(f"{v['id']}: on-screen text breaks rule: {why}")
+    for v in pack.get('lab', []):
+        if v.get('family') not in ('cinematic', 'memorize', 'plan'): errs.append(f"{v['id']}: unknown lab family"); continue
+        if v.get('music') not in ('D', 'F', 'G'): errs.append(f"{v['id']}: music must be D, F or G")
+        if v['family'] in ('cinematic', 'memorize'):
+            s_ = src(v['verify']); srcs[v['id']] = s_
+            if norm(v['quote']) != norm(s_): errs.append(f"{v['id']}: quote != WEB\n   have: {v['quote']}\n   WEB:  {s_}")
+        if v['family'] == 'cinematic' and v.get('key') not in v['quote']: errs.append(f"{v['id']}: key must be a substring of quote")
+        if v['family'] == 'plan':
+            gt = re.sub(r'\s+', '', guide_text(v.get('link', '')))
+            for d, reading in v['days']:
+                for part in re.split(r'\s*[·;]\s*', reading):
+                    if re.sub(r'\s+', '', part) not in gt: errs.append(f"{v['id']}: day {d} reading '{part}' not in the linked guide")
+        if any(p['channel'] == 'pinterest' and p['media'] == v['id'] for p in pack['posts']): errs.append(f"{v['id']}: lab formats are vertical; not for Pinterest")
+        blob = ' '.join(str(v.get(k, '')) for k in ('kicker', 'head', 'tip', 'go_deeper'))
+        for rx, why, cs in BANNED:
+            if re.search(rx, blob, 0 if cs else re.I): errs.append(f"{v['id']}: on-screen text breaks rule: {why}")
     for c in pack.get('carousels', []):
         if not 3 <= len(c['slides']) <= 10: errs.append(f"{c['id']}: carousels need 3–10 slides")
         if c['slides'][0]['kind'] != 'cover' or c['slides'][-1]['kind'] != 'end': errs.append(f"{c['id']}: first slide is the cover, last is the end card")
@@ -162,8 +178,8 @@ def check(pack):
                 for b in unsourced(' '.join(p['chunks']), guide_text(v.get('link', ''))):
                     errs.append(f"{v['id']}: answer page not in the linked guide: “{b[:70]}”")
     allsrc = ' '.join(srcs.values())
-    files = {v['id'] for v in pack['videos']} | {i['id'] for i in pack['images']} | {c['id'] for c in pack.get('carousels', [])} | {v['id'] for v in pack.get('payoff', [])}
-    payoff_ids = {v['id'] for v in pack.get('payoff', [])}
+    files = {v['id'] for v in pack['videos']} | {i['id'] for i in pack['images']} | {c['id'] for c in pack.get('carousels', [])} | {v['id'] for v in pack.get('payoff', []) + pack.get('lab', [])}
+    payoff_ids = {v['id'] for v in pack.get('payoff', []) + pack.get('lab', [])}
     car_ids = {c['id'] for c in pack.get('carousels', [])}
     if pack.get('template', 1) >= 4:
         exps = {e['name']: e for e in REGISTRY['experiments'] if e['status'] == 'running'}
@@ -237,6 +253,10 @@ def build(pack, month):
         for p in pack['posts']: places.setdefault(p['media'], set()).add(PLACE[p['channel']])
         for v in pack.get('payoff', []):
             v['_renders'] = {pl: formats.render(page, v, pl, out, music) for pl in sorted(places.get(v['id'], ()))}
+        import lab
+        for v in pack.get('lab', []):  # new-format trials (tools/lab.py families); vertical 1080x1920 only
+            v['_renders'] = {pl: formats.render(page, v, pl, out, music, html_fn=lambda spec, place: lab.FAMILIES[spec['family']](spec))
+                             for pl in sorted(places.get(v['id'], ()))}
         b.close()
     sil = os.path.join(out, '_silent')
     for v in pack['videos']:
@@ -266,7 +286,7 @@ def schedule_and_preview(pack, month):
     pdir = os.path.join(ROOT, 'previews', month); os.makedirs(pdir, exist_ok=True)
     vids = {v['id']: v for v in pack['videos']}
     cars = {c['id']: c for c in pack.get('carousels', [])}
-    pays = {v['id']: v for v in pack.get('payoff', [])}
+    pays = {v['id']: v for v in pack.get('payoff', []) + pack.get('lab', [])}
     sched = []
     for p in sorted(pack['posts'], key=lambda p: p['when']):
         base = MEDIA_BASE + month + '/'

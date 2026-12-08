@@ -103,6 +103,5 @@ if __name__ == '__main__':
     with sync_playwright() as p:
         b = R.launch(p); pg = b.new_page()
         for s in specs:
-            F.html = lambda spec, place, s=s: FAMILIES[s['family']](spec)  # reuse formats.render's frame + mux pipeline
-            F.render(pg, s, 'tt', out, music)
+            F.render(pg, s, 'tt', out, music, html_fn=lambda spec, place: FAMILIES[spec['family']](spec))
         b.close()

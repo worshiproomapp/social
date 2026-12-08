@@ -106,13 +106,13 @@ Promise.all(['40px WRLora','italic 40px WRLora','600 20px WRInter','700 40px WRC
 </script></body></html>"""
 
 
-def render(page, spec, place, out, music_mod):
+def render(page, spec, place, out, music_mod, html_fn=None):
     """Writes out/<id>-<place>.mp4; returns {'seconds', 'thumbnail_ms', 'underline_lines'}."""
     W, H = SIZES[place]
     total = spec.get('seconds', 9)
     name = f"{spec['id']}-{place}"
     hp = os.path.join(tempfile.gettempdir(), f'_{name}.html')
-    open(hp, 'w').write(html(spec, place))
+    open(hp, 'w').write((html_fn or html)(spec, place))
     page.set_viewport_size({'width': W, 'height': H})
     page.goto('file://' + hp)
     page.wait_for_function('window.UL_READY === true || window.UL_LINES === 0', timeout=15000)  # underlines measured after fonts load
