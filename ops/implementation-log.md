@@ -27,3 +27,5 @@ format, Instagram renders, Pinterest video pins, evergreen reserve, safeguards, 
 
 Not verifiable until it runs: the first Wednesday run under the new runbook (Dec 9) and the first Thursday recovery
 (Dec 10). Both are checked after they fire; findings are logged here.
+
+2026-12-09 weekly run: 2026-W51, 3/4/3 scheduled (TikTok/Instagram/Pinterest; week totals 5/4/5 with the December pack), reserve used: none. Renderer fixes from phone-size QA: payoff verse steps down until the footer stays in the safe zone (Isaiah 9:6 overflowed to y≈1860 on the Reel), long "Go deeper" lines shrink before the wordmark passes the margin, image wordmark never wraps (`tools/formats.py`, `tools/render.py`; verified on re-rendered frames, short verses unchanged at full size). Buffer `upload_asset` now asks for an extra connector permission; `create_post` with media by URL still works, so nothing was blocked.
