@@ -1,6 +1,7 @@
 {
- "held": true,
+ "held": false,
  "holder": "weekly-2026-W51",
  "since": "2026-12-09T19:42:04+00:00",
- "took_over_stale_lock_from": null
+ "took_over_stale_lock_from": null,
+ "released": "2026-12-09T20:14:30+00:00"
 }
