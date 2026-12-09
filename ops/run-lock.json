@@ -1,7 +1,6 @@
 {
- "held": false,
- "holder": "setup-check",
- "since": "2026-12-08T03:50:53+00:00",
- "took_over_stale_lock_from": null,
- "released": "2026-12-08T03:50:56+00:00"
+ "held": true,
+ "holder": "weekly-2026-W51",
+ "since": "2026-12-09T19:42:04+00:00",
+ "took_over_stale_lock_from": null
 }
