@@ -127,7 +127,7 @@ body{{background:#08051a url({bg}) center/cover no-repeat}}
 .ref{{font-size:17px;margin-top:26px}}
 .foot{{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}}
 .deeper{{font-size:23px;line-height:1.4}}
-.wordmark{{font-size:{58 if kind=='ig' else 60}px}}
+.wordmark{{font-size:{58 if kind=='ig' else 60}px;white-space:nowrap;flex-shrink:0}}
 #emw{{position:relative}}
 #emw svg{{position:absolute;left:-4%;bottom:-.2em;width:108%;height:.42em}}
 </style></head><body><div class=shade></div><div class=grain></div>

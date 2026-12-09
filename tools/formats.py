@@ -80,8 +80,24 @@ const e=document.getElementById('emw');
 if(e) e.insertAdjacentHTML('beforeend',`{R.svg(R.STROKE_UNDER,'ink--night','id=hl')}`);
 // one underline per rendered line of the key phrase, measured in the leaf's own (unrotated) coordinates
 let ULS=[];
+function fit(){{
+// a long verse must not push the footer out of the safe zone: step the verse size down until the layout fits its box
+const w=document.getElementById('wrap'), ft=document.querySelector('.foot'), v=document.querySelector('.verse'); let f=parseFloat(getComputedStyle(v).fontSize);
+const over=()=>ft.getBoundingClientRect().bottom>w.getBoundingClientRect().bottom+1;
+while(over() && f>40){{f-=2; v.style.fontSize=f+'px';}}
+window.VERSE_PX=f;
+// a long "Go deeper" guide name must not push the wordmark past the side margin: wordmark down to 52 px, then the line to 34 px
+const dp=document.querySelector('.deeper'), wm=document.querySelector('.wordmark');
+let d=parseFloat(getComputedStyle(dp).fontSize), m=parseFloat(getComputedStyle(wm).fontSize);
+const wide=()=>ft.scrollWidth>ft.clientWidth+1;
+while(wide() && m>56){{m-=2; wm.style.fontSize=m+'px';}}
+while(wide() && d>34){{d-=1; dp.style.fontSize=d+'px';}}
+while(wide() && m>52){{m-=2; wm.style.fontSize=m+'px';}}
+window.FOOT_PX=[d,m,ft.scrollWidth,ft.clientWidth];
+}}
 function measure(){{
 document.getElementById('lw').style.transform='none';
+fit();
 const leafEl=document.getElementById('leaf'), lb=leafEl.getBoundingClientRect(), fs=parseFloat(getComputedStyle(document.querySelector('.verse')).fontSize);
 const rects=[...document.getElementById('key').getClientRects()].filter(r=>r.width>fs*0.9);
 ULS=rects.map((r,i)=>{{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');

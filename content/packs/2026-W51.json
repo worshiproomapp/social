@@ -1,0 +1,350 @@
+{
+ "pack": "2026-W51",
+ "template": 4,
+ "note": "Week of Dec 14–20, 2026 (third week of Advent; Dec 20 is the fourth Sunday). The December monthly pack already holds TikTok 2 (Dec 15, 18), Instagram 0 and Pinterest 2 (Dec 15, 17) this week, so this pack adds TikTok 3, Instagram 4, Pinterest 3 to reach 5/4/5. TikTok: 1 current-system video (tt-system current arm: a prayer for strength) and 2 payoff-first videos; Instagram: 4 Reels, each its own Instagram render (ig-render arm); Pinterest: 3 fresh image pins on guides not pinned in 14+ days (prayer for anxiety has never had a pin through Buffer). No passage used in the previous 6 weeks. Seasonal: Isaiah 9:6 on the fourth Sunday of Advent; grief and heavy hearts at the holidays kept gentle. No roadmap gate is due this week (video-pin test and January reading season start with the Dec 16 pack).",
+ "payoff": [
+  {
+   "id": "p-peace-isaiah-9-6",
+   "kicker": "Bible verses about peace",
+   "head": "Peace has a name.",
+   "head_em": "a name.",
+   "ig": {
+    "kicker": "The fourth Sunday of Advent",
+    "head": "One of His names is Prince of Peace.",
+    "head_em": "Prince of Peace."
+   },
+   "quote": "For a child is born to us. A son is given to us; and the government will be on his shoulders. His name will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.",
+   "key": "Prince of Peace.",
+   "ref": "Isaiah 9:6",
+   "verify": [
+    [
+     "ISA",
+     9,
+     6,
+     6
+    ]
+   ],
+   "go_deeper": "Bible verses about peace",
+   "music": "D",
+   "seconds": 11
+  },
+  {
+   "id": "p-healing-psalm-147-3",
+   "kicker": "Bible verses about healing",
+   "head": "For a heart that’s been broken.",
+   "head_em": "been broken.",
+   "ig": {
+    "kicker": "Verses for emotional healing",
+    "head": "He bends down to broken hearts.",
+    "head_em": "broken hearts."
+   },
+   "quote": "He heals the broken in heart, and binds up their wounds.",
+   "key": "binds up their wounds.",
+   "ref": "Psalm 147:3",
+   "verify": [
+    [
+     "PSA",
+     147,
+     3,
+     3
+    ]
+   ],
+   "go_deeper": "Bible verses about healing",
+   "music": "F",
+   "seconds": 8
+  },
+  {
+   "id": "p-strength-isaiah-40-29",
+   "kicker": "Bible verses about strength",
+   "head": "A verse for the end of your strength.",
+   "head_em": "your strength.",
+   "quote": "He gives power to the weak. He increases the strength of him who has no might.",
+   "key": "He gives power to the weak.",
+   "ref": "Isaiah 40:29",
+   "verify": [
+    [
+     "ISA",
+     40,
+     29,
+     29
+    ]
+   ],
+   "go_deeper": "Bible verses about strength",
+   "music": "G",
+   "seconds": 8
+  },
+  {
+   "id": "p-rest-matthew-11-28",
+   "kicker": "For the weary",
+   "head": "Rest starts with three words.",
+   "head_em": "three words.",
+   "quote": "Come to me, all you who labor and are heavily burdened, and I will give you rest.",
+   "key": "Come to me,",
+   "ref": "Matthew 11:28",
+   "verify": [
+    [
+     "MAT",
+     11,
+     28,
+     28
+    ]
+   ],
+   "go_deeper": "What to pray when you can’t sleep",
+   "music": "F",
+   "seconds": 9
+  }
+ ],
+ "videos": [
+  {
+   "id": "v-strength-psalm-28-7",
+   "kicker": "A prayer for strength",
+   "hook": "Running out of strength?",
+   "hook_em": "strength?",
+   "leadin": "A verse to pray when you’re worn out:",
+   "pages": [
+    {
+     "chunks": [
+      "Yahweh is my strength",
+      "and my shield.",
+      "My heart has trusted",
+      "in him,",
+      "and I am helped.",
+      "Therefore my heart",
+      "greatly rejoices.",
+      "With my song",
+      "I will thank him."
+     ],
+     "open": true,
+     "close": true,
+     "ref": "Psalm 28:7"
+    },
+    {
+     "label": "A prayer for strength",
+     "style": "prayer",
+     "chunks": [
+      "Lord, I’m worn out.",
+      "You are my strength",
+      "and my shield.",
+      "Renew me for today."
+     ]
+    }
+   ],
+   "go_deeper": "A prayer for strength in hard times",
+   "music": "D",
+   "verify": [
+    [
+     "PSA",
+     28,
+     7,
+     7
+    ]
+   ],
+   "link": "https://worshiproom.com/guides/prayer-for-strength"
+  }
+ ],
+ "images": [
+  {
+   "id": "pin-anxiety-1-peter-5-6-7",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "A prayer for anxiety",
+   "headline": "A short prayer for anxiety you can pray right now.",
+   "headline_em": "pray right now.",
+   "leadin": "Hand each worry over, one at a time:",
+   "quote": "Humble yourselves therefore under the mighty hand of God, that he may exalt you in due time, casting all your worries on him, because he cares for you.",
+   "ref": "1 Peter 5:6–7",
+   "verify": [
+    [
+     "1PE",
+     5,
+     6,
+     7
+    ]
+   ],
+   "go_deeper": "A prayer for anxiety",
+   "bg": 14000
+  },
+  {
+   "id": "pin-encouraging-zephaniah-3-17",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Encouraging Bible verses",
+   "headline": "A Bible verse for a discouraging week.",
+   "headline_em": "discouraging week.",
+   "leadin": "God doesn’t merely tolerate you. He sings over you:",
+   "quote": "Yahweh, your God, is among you, a mighty one who will save. He will rejoice over you with joy. He will calm you in his love. He will rejoice over you with singing.",
+   "ref": "Zephaniah 3:17",
+   "verify": [
+    [
+     "ZEP",
+     3,
+     17,
+     17
+    ]
+   ],
+   "go_deeper": "Encouraging Bible verses for hard days",
+   "bg": 26000
+  },
+  {
+   "id": "pin-grief-matthew-5-4",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Bible verses about grief",
+   "headline": "Comforting Bible verses for grief during the holidays.",
+   "headline_em": "during the holidays.",
+   "leadin": "Holidays can bring grief back. That’s normal.",
+   "quote": "Blessed are those who mourn, for they shall be comforted.",
+   "ref": "Matthew 5:4",
+   "verify": [
+    [
+     "MAT",
+     5,
+     4,
+     4
+    ]
+   ],
+   "go_deeper": "Bible verses about grief and loss",
+   "bg": 38000
+  }
+ ],
+ "carousels": [],
+ "posts": [
+  {
+   "id": "2026-W51-ig-01",
+   "channel": "instagram",
+   "media": "p-strength-isaiah-40-29",
+   "when": "2026-12-14T12:00:00-06:00",
+   "when_label": "Mon Dec 14, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-strength",
+   "purpose": "discover",
+   "experiment": {
+    "name": "ig-render",
+    "arm": "ig-render"
+   },
+   "caption": "What does the Bible say about strength when you’re worn out? Isaiah 40:29: “He gives power to the weak. He increases the strength of him who has no might.”\n\nEven the young and strong run out. The promise isn’t that you’ll never be tired, but that God renews those who wait for Him.\n\nRest is part of strength, not the opposite of it. More Bible verses about strength, from Worship Room: worshiproom.com/guides/bible-verses-about-strength\n\n#bibleverse #strength #isaiah40 #faith"
+  },
+  {
+   "id": "2026-W51-tt-01",
+   "channel": "tiktok",
+   "media": "v-strength-psalm-28-7",
+   "when": "2026-12-14T19:30:00-06:00",
+   "when_label": "Mon Dec 14, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/prayer-for-strength",
+   "purpose": "discover",
+   "experiment": {
+    "name": "tt-system",
+    "arm": "current"
+   },
+   "caption": "What to pray when you’re worn out. Psalm 28:7: “Yahweh is my strength and my shield. My heart has trusted in him, and I am helped. Therefore my heart greatly rejoices. With my song I will thank him.” Sometimes the strongest thing you can do is rest, ask for help, or say no. A short prayer: Lord, I’m worn out. You are my strength and my shield. Renew me for today. Amen. More prayers for strength in hard times, from Worship Room: worshiproom.com/guides/prayer-for-strength #prayerforstrength #prayer #bibleverse #christiantiktok"
+  },
+  {
+   "id": "2026-W51-pin-01",
+   "channel": "pinterest",
+   "media": "pin-anxiety-1-peter-5-6-7",
+   "when": "2026-12-14T20:00:00-06:00",
+   "when_label": "Mon Dec 14, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/prayer-for-anxiety",
+   "purpose": "visit",
+   "title": "A Short Prayer for Anxiety You Can Pray Right Now",
+   "board": "Prayers",
+   "alt": "Prayer pin on a deep purple, starry galaxy background. Label: A prayer for anxiety. Heading: A short prayer for anxiety you can pray right now. On a parchment card: Hand each worry over, one at a time: “Humble yourselves therefore under the mighty hand of God, that he may exalt you in due time, casting all your worries on him, because he cares for you.” 1 Peter 5:6–7. Footer: Go deeper: A prayer for anxiety. Worship Room, worshiproom.com.",
+   "caption": "What to pray when you’re anxious: Father, my mind is racing and my heart is heavy. I’m giving You what I can’t carry. Guard my heart and mind with Your peace, and help me take the next small step with You. Amen. Scripture to pray: “casting all your worries on him, because he cares for you.” 1 Peter 5:7. More short prayers for anxious moments, and a simple way to bring worry to God, from Worship Room."
+  },
+  {
+   "id": "2026-W51-ig-02",
+   "channel": "instagram",
+   "media": "p-healing-psalm-147-3",
+   "when": "2026-12-16T12:00:00-06:00",
+   "when_label": "Wed Dec 16, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-healing",
+   "purpose": "save",
+   "experiment": {
+    "name": "ig-render",
+    "arm": "ig-render"
+   },
+   "caption": "What does the Bible say about emotional healing? Psalm 147:3: “He heals the broken in heart, and binds up their wounds.”\n\nThe same God who names the stars (verse 4) bends down to bind up broken hearts. When your spirit feels crushed, God doesn’t keep His distance. He comes near.\n\nIf this season feels heavy, save this for the hard days. More Bible verses about healing, from Worship Room: worshiproom.com/guides/bible-verses-about-healing\n\n#bibleverse #healing #psalm147 #faith"
+  },
+  {
+   "id": "2026-W51-pin-02",
+   "channel": "pinterest",
+   "media": "pin-encouraging-zephaniah-3-17",
+   "when": "2026-12-16T20:00:00-06:00",
+   "when_label": "Wed Dec 16, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/encouraging-bible-verses",
+   "purpose": "visit",
+   "title": "Encouraging Bible Verse for a Hard Week (Zephaniah 3:17)",
+   "board": "Bible Verses for Hard Days",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: Encouraging Bible verses. Heading: A Bible verse for a discouraging week. On a parchment card: God doesn’t merely tolerate you. He sings over you: “Yahweh, your God, is among you, a mighty one who will save. He will rejoice over you with joy. He will calm you in his love. He will rejoice over you with singing.” Zephaniah 3:17. Footer: Go deeper: Encouraging Bible verses for hard days. Worship Room, worshiproom.com.",
+   "caption": "What is an encouraging Bible verse for a hard week? “Yahweh, your God, is among you, a mighty one who will save. He will rejoice over you with joy. He will calm you in his love. He will rejoice over you with singing.” Zephaniah 3:17. God doesn’t merely tolerate you. He sings over you. It’s a gentle verse to send someone in a hard week, too. More short encouraging verses, each with a one-line reflection, from Worship Room."
+  },
+  {
+   "id": "2026-W51-tt-02",
+   "channel": "tiktok",
+   "media": "p-healing-psalm-147-3",
+   "when": "2026-12-17T19:30:00-06:00",
+   "when_label": "Thu Dec 17, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-healing",
+   "purpose": "discover",
+   "experiment": {
+    "name": "tt-system",
+    "arm": "payoff"
+   },
+   "caption": "What does the Bible say about a broken heart? Psalm 147:3: “He heals the broken in heart, and binds up their wounds.” The same God who names the stars (verse 4) bends down to bind up broken hearts. Healing for a broken heart takes time. God binds wounds like a careful physician. More Bible verses about healing, from Worship Room: worshiproom.com/guides/bible-verses-about-healing #bibleverse #healing #brokenheart #christiantiktok"
+  },
+  {
+   "id": "2026-W51-ig-03",
+   "channel": "instagram",
+   "media": "p-rest-matthew-11-28",
+   "when": "2026-12-18T12:00:00-06:00",
+   "when_label": "Fri Dec 18, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/what-to-pray-when-you-cant-sleep",
+   "purpose": "save",
+   "experiment": {
+    "name": "ig-render",
+    "arm": "ig-render"
+   },
+   "caption": "What to pray when you’re too tired to pray. Matthew 11:28: “Come to me, all you who labor and are heavily burdened, and I will give you rest.”\n\nYou don’t need many words. Pray short and simple, and hand it to Him one worry at a time.\n\nA short prayer for tonight: Lord, I’m tired. Thank You that You never are. Watch over me and everyone I love while I sleep. Amen.\n\nMore short prayers and verses for nights you can’t sleep, from Worship Room: worshiproom.com/guides/what-to-pray-when-you-cant-sleep\n\n#prayer #rest #matthew11 #christian"
+  },
+  {
+   "id": "2026-W51-pin-03",
+   "channel": "pinterest",
+   "media": "pin-grief-matthew-5-4",
+   "when": "2026-12-19T20:00:00-06:00",
+   "when_label": "Sat Dec 19, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-grief",
+   "purpose": "visit",
+   "title": "Comforting Bible Verses for Grief During the Holidays",
+   "board": "Bible Verses for Hard Days",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: Bible verses about grief. Heading: Comforting Bible verses for grief during the holidays. On a parchment card: Holidays can bring grief back. That’s normal. “Blessed are those who mourn, for they shall be comforted.” Matthew 5:4. Footer: Go deeper: Bible verses about grief and loss. Worship Room, worshiproom.com.",
+   "caption": "What does the Bible say about grief during the holidays? “Blessed are those who mourn, for they shall be comforted.” Matthew 5:4. Jesus calls mourners blessed, not because grief is good, but because comfort is promised. Grief doesn’t follow a schedule. Holidays and anniversaries can bring it back. That’s normal. Gentle verses for grief and the loss of a loved one, with a prayer for comfort, from Worship Room."
+  },
+  {
+   "id": "2026-W51-ig-04",
+   "channel": "instagram",
+   "media": "p-peace-isaiah-9-6",
+   "when": "2026-12-20T12:00:00-06:00",
+   "when_label": "Sun Dec 20, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-peace",
+   "purpose": "discover",
+   "experiment": {
+    "name": "ig-render",
+    "arm": "ig-render"
+   },
+   "caption": "What does Prince of Peace mean? Isaiah 9:6: “For a child is born to us. A son is given to us; and the government will be on his shoulders.” The verse goes on to give Him four names, and the last is Prince of Peace.\n\nPeace isn’t just something He gives; it’s who He is. A verse for the fourth Sunday of Advent.\n\nMore Bible verses about peace, from Worship Room: worshiproom.com/guides/bible-verses-about-peace\n\n#advent #christmas #princeofpeace #bibleverse"
+  },
+  {
+   "id": "2026-W51-tt-03",
+   "channel": "tiktok",
+   "media": "p-peace-isaiah-9-6",
+   "when": "2026-12-20T19:30:00-06:00",
+   "when_label": "Sun Dec 20, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-peace",
+   "purpose": "discover",
+   "experiment": {
+    "name": "tt-system",
+    "arm": "payoff"
+   },
+   "caption": "What does Prince of Peace mean? Isaiah 9:6: “For a child is born to us. A son is given to us; and the government will be on his shoulders.” The verse goes on to give Him four names, and the last is Prince of Peace. Peace isn’t just something He gives; it’s who He is. A verse for the fourth Sunday of Advent. More Bible verses about peace, from Worship Room: worshiproom.com/guides/bible-verses-about-peace #advent #christmas #princeofpeace #christiantiktok"
+  }
+ ]
+}
