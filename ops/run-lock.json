@@ -1,6 +1,7 @@
 {
- "held": true,
+ "held": false,
  "holder": "recovery-2026-12-10",
  "since": "2026-12-10T19:19:29+00:00",
- "took_over_stale_lock_from": null
+ "took_over_stale_lock_from": null,
+ "released": "2026-12-10T19:20:02+00:00"
 }
