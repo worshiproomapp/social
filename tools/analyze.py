@@ -118,6 +118,54 @@ def watch_compare(rs):
     return [f"- video arms: {tag}"] + out
 
 
+SYSTEM_RULES = {  # registered decision rules for creative-system comparisons (content/experiments.json "decision")
+    'tt-system': dict(control='current', treatment='payoff'),
+}
+
+
+def _med(v):
+    v = sorted(v); n = len(v)
+    return None if not n else (v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2)
+
+
+def system_decision(er, exp):
+    """Apply a registered system rule: the treatment wins only if its average watch seconds are not worse than the
+    control's AND it is >= RATIO better on reach per post or on (likes + shares) per 100 reached. Shows raw counts,
+    medians, ranges, pooled rates and the ratio with the treatment's biggest post removed. Never invents a multiplier
+    from a zero baseline or from fewer than 3 interactions."""
+    rule = SYSTEM_RULES.get(exp)
+    if not rule: return []
+    A = {k: [r for r in er if r['arm'] == rule[k] and r['kind'] == 'video'] for k in ('control', 'treatment')}
+    L = [f"- decision rule for {exp} ({rule['treatment']} vs {rule['control']}): treatment must hold average watch seconds AND be {RATIO}x on reach per post or (likes+shares) per 100 reached"]
+    def stats(items):
+        den = sum(r['denom'] for r in items); inter = sum((r['likes'] or 0) + (r['shares'] or 0) for r in items)
+        w = [r['watch'] for r in items if r['watch'] is not None]; reach = [r['denom'] for r in items]
+        return dict(n=len(items), den=den, inter=inter, watch=(sum(w) / len(w)) if w else None, wmed=_med(w), wr=(min(w), max(w)) if w else None,
+                    rpp=den / len(items) if items else None, rmed=_med(reach), rr=(min(reach), max(reach)) if reach else None, ipr=rate(inter, den))
+    S = {k: stats(v) for k, v in A.items()}
+    for k in ('control', 'treatment'):
+        s = S[k]
+        if not s['n']: L.append(f"  - {rule[k]}: no judgeable posts yet"); continue
+        L.append(f"  - {rule[k]}: {s['n']} posts, {s['den']} reach; reach per post {s['rpp']:.0f} (median {s['rmed']:.0f}, range {s['rr'][0]}-{s['rr'][1]}); "
+                 + (f"avg watch {s['watch']:.2f} s (median {s['wmed']:.2f}, range {s['wr'][0]:.2f}-{s['wr'][1]:.2f}); " if s['watch'] is not None else 'avg watch n/a; ')
+                 + f"likes+shares {s['inter']} / {s['den']} = {s['ipr'] if s['ipr'] is not None else 'n/a'} per 100")
+    c, t = S['control'], S['treatment']
+    eligible = all(x['n'] >= MIN_POSTS and x['den'] >= MIN_DENOM for x in (c, t))
+    if not eligible:
+        L.append(f"  - verdict: INSUFFICIENT EVIDENCE (needs {MIN_POSTS}+ posts and {MIN_DENOM}+ reach per arm)"); return L
+    holds = c['watch'] is not None and t['watch'] is not None and t['watch'] >= c['watch']
+    reach_ratio = t['rpp'] / c['rpp'] if c['rpp'] else None
+    inter_ratio = (t['ipr'] / c['ipr']) if (c['ipr'] and c['inter'] >= 3 and t['inter'] >= 3) else None
+    wins = holds and ((reach_ratio or 0) >= RATIO or (inter_ratio or 0) >= RATIO)
+    big = max(A['treatment'], key=lambda r: r['denom']); rest = [r for r in A['treatment'] if r is not big]
+    loo = (sum(r['denom'] for r in rest) / len(rest)) / c['rpp'] if rest and c['rpp'] else None
+    L.append(f"  - ratios: reach per post {reach_ratio:.2f}x; (likes+shares) per 100 " + (f"{inter_ratio:.2f}x" if inter_ratio else 'not computed (zero baseline or under 3 interactions)')
+             + (f"; reach ratio without the treatment's biggest post {loo:.2f}x" if loo else ''))
+    L.append('  - verdict: ' + ('PRELIMINARY FINDING for ' + rule['treatment'] + ' (replicate before adopting)' if wins else
+                               'NO WIN for ' + rule['treatment'] + (' (watch time fell)' if not holds else f' (gap under {RATIO}x)')))
+    return L
+
+
 def report(rs):
     L = [f"# Performance report, {dt.date.today().isoformat()}", '',
          f"Rules: a PRELIMINARY FINDING needs >= {MIN_POSTS} posts and >= {MIN_DENOM} reach/impressions per group and a >= {RATIO}x gap; it is adopted only after a replication agrees (content/experiments.json). "
@@ -150,6 +198,7 @@ def report(rs):
                 L.append(f"- experiment {exp}: " + ', '.join(f"{a} {sum(r['arm'] == a for r in er)} judgeable posts" for a in sorted({r['arm'] for r in er})))
                 if ch in ('tiktok', 'instagram'):
                     L += watch_compare(er)
+                    L += system_decision(er, exp)
                 for num, label in (('saves', 'saves'), ('shares', 'shares')):
                     L += compare(er, 'arm', num, label)
             L.append('')
