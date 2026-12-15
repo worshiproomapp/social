@@ -39,6 +39,15 @@ channel (`content/experiments.json`: at most one running experiment per channel)
 target on purpose (quality bar) says why in `"short": {"<channel>": "<why>"}`; the gap guard then leaves that week alone.
 Never pad with filler, near-duplicates, or a recycled image with a new caption.
 
+The review window is checked, not assumed: `tools/build.py --check` rejects any post not yet in Buffer that would publish less
+than 5 full days (plus an hour for the preview) after the check runs. A Wednesday build therefore can't use Monday 12:00 for a
+Reel: use Tuesday, or Monday after 3:00 PM.
+
+The Room (`lamplight-2`, owner's decision 2026-12-15) is a limited challenger, never the default. It enters a pack only as the
+lamplight arm of a RUNNING experiment (`pin-paper`, `ig-room`, `tt-room`), and the check rejects it anywhere else. How to make
+and check it: `content/lamplight.md`. Any permanent switch, new channel, higher frequency or account redesign is the owner's own
+separate decision.
+
 Naming: the pack id is the ISO week of its posts, e.g. `2026-W51`: `content/packs/2026-W51.json` (`"pack": "2026-W51"`,
 `"template": 4`), `media/2026-W51/`, `previews/2026-W51/`, `content/schedules/2026-W51.json`, post ids `2026-W51-tt-01`.
 Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts count toward each week's target.
@@ -63,6 +72,9 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
   Instagram (required: the Instagram render must differ). The quote is readable on frame 0; keep it to ~35 words or fewer.
   A post's channel picks the render: TikTok → `<id>-tt.mp4`, Instagram → `<id>-ig.mp4`, Pinterest → `<id>-pin.mp4` (2:3).
 - Experiments: posts carry `experiment` {name, arm} for the RUNNING experiment on their channel only (registry, not the pack).
+- The Room specs (`lamplight`, a list in a template-4 pack; field shape, source records and claims in `content/lamplight.md`): a
+  post's `media` is the spec id; the post repeats the spec's checked caption, alt, title and board; renders are
+  `<id>-tt.mp4`, `<id>-ig.mp4` or `<id>-pin.png` with `thumbnail_ms` 0 and `creative_version` `lamplight-2`.
 - Optional (2026-12-14, internal only): `desired_response`, the one response the post is written to earn (`finish`, `replay`, `like`,
   `save`, `send`, `answer`, `answer-privately`, `follow`, `visit`), and `series` (a recurring series name). `purpose` stays required.
   The build stamps every schedule item with `creative_version` (e.g. `payoff-1`, `current-1`, `image-1`) so we can recover what each viewer saw.
@@ -88,7 +100,7 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
 Everything here is idempotent: rerunning any step after a failure is safe. Never call `create_post` outside step 8's loop.
 
 1. Attach and clone this repo (push access), `pip install --break-system-packages --no-deps tinysoundfont`, confirm `ffmpeg`,
-   Playwright and Chromium. Run `python3 tests/test_safety.py` (must pass).
+   Playwright and Chromium. Run `python3 tests/test_safety.py` and `python3 tests/test_lamplight.py` (both must pass).
 2. `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run (the Thursday recovery) holds it: stop and report nothing.
 3. Buffer: `get_account`; `list_channels`; `list_posts` status scheduled AND status sent since last Monday, saved together to
    `ops/buffer-<date>.json` (not committed; it holds captions only, no personal data). `list_posts` with `includeMetrics`
@@ -98,11 +110,18 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    external research: see "Research" below) and update `content/strategy.md` only from analyzer findings.
 4. Apply the next due step of `content/strategy.md` "Roadmap and gates" (e.g. the one video-pin test once Phase 1 is
    finished). Lab formats (`tools/lab.py`) stay out of live packs until they enter as an experiment arm (`content/playbook.md`).
+   The Room (roadmap 2d): for each planned experiment with `lamplight_arms` on a channel, read its `starts_after`. If every
+   condition holds today (check each one and write the evidence in the log line), set its `status` to `running` with
+   `since` = today, then fill that week exactly as its `cohorts` say. Slot by slot, balance topic, occasion, passage length,
+   weekday and time, split the favorable dates across arms, and never give every New Year resource to one arm. Write the
+   lamplight specs per `content/lamplight.md`. If any condition fails, build the current look and log why. Never start a test
+   that a prior read hasn't released (one running experiment per channel). Never move a challenger earlier than its window.
    Write `content/packs/<pack>.json`, filling each channel to its target minus what legacy packs already hold that week
    (`python3 tools/coverage.py ops/buffer-<date>.json` shows the counts). Then `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
 5. `python3 tools/build.py content/packs/<pack>.json` renders `media/<pack>/`, `previews/<pack>/`, `content/schedules/<pack>.json`, `build/<pack>/schedule.json`.
 6. QA (content/playbook.md "QA"): Read every PNG; pull frames at 0 s, 1.5 s, the midpoint and the last frame of every video
-   and look at them scaled to 360 px wide (phone size). Fix and rebuild anything off.
+   and look at them scaled to 360 px wide (phone size). Fix and rebuild anything off. For lamplight renders, also run
+   `python3 tools/lamplight/qa.py media/<pack> /tmp/qa` and look at every sheet (`content/lamplight.md` "QA").
 7. Commit media, previews, schedule, pack, ledger and reports; push; wait 2 minutes for Pages (the sandbox can't reach
    github.io or the Pages API; Buffer's own fetch in step 8 is the check, with its retry).
 8. Schedule, duplicate-safe. Loop:
@@ -113,6 +132,9 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
       schedulingType automatic; field mapping below). Whatever the answer (success, error, timeout), go back to a. Never
       retry a create without re-running a first: a create whose answer was lost shows up there as matched.
    d. Stop when `to_create` is empty. `held` posts (a Buffer id that disappeared, e.g. pulled) are never recreated.
+   Media: the Buffer connector attaches media by asset id. Call `upload_asset` with the post's GitHub Pages media URL, wait
+   until it is ready (`list_assets`), then pass the id. An upload creates no post and may be repeated safely. Buffer may
+   re-host the file, so `tools/reconcile.py` also matches a post by due minute plus caption opening.
    Field mapping: TikTok text = caption, video asset with `thumbnailOffset` = `thumbnail_ms` (carousel: `images` in order with
    `altText`). Instagram Reel: `metadata.instagram = {type: "reel", shouldShareToFeed: true}`. Pinterest:
    `metadata.pinterest = {boardServiceId, title, url: tracked_link}`, text = caption, image `altText` (video pin: video asset).

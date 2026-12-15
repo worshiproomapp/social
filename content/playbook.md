@@ -38,6 +38,13 @@ standalone "trial". A new family enters packs only as an experiment arm on its c
 concludes, and only once its prototype has passed QA below. Order of trial: plan preview (January, Pinterest + TikTok),
 memorize (TikTok), cinematic (Instagram), then the ideas.
 
+### The Room (`lamplight-2`): an experiment arm only
+
+An arched window onto an original illustrated landscape, a detail from the moment on the sill, and the words for the moment on the
+wall: the moment line, the whole prayer or line, one line of Scripture to keep. Light-paper pins show the whole useful thing. Built
+by `tools/lamplight/`; specs, sources and QA in `content/lamplight.md`. It appears only in a RUNNING experiment's lamplight arm
+(`pin-paper`, `ig-room`, `tt-room`); `tools/build.py --check` rejects it anywhere else. The private pilot stays private.
+
 ## QA at phone size (every render, every pack)
 
 For each video pull frames at 0 s, 1.5 s, the midpoint and the last frame; for each image the full PNG. Look at them scaled

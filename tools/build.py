@@ -104,6 +104,56 @@ def cadence_errors(pack):
     return sorted(set(errs))
 
 
+REVIEW_DAYS = CADENCE.get('veto_days', 5)
+
+
+def review_window_errors(pack):
+    """The owner's review window: a post not yet in Buffer must publish at least veto_days full days (plus an hour for the
+    preview to go live) after this check runs. Posts already scheduled, pulled, or in the past are not re-judged."""
+    import datetime as dt
+    me = pack.get('pack') or pack.get('month')
+    if str(me).startswith('YYYY') or pack.get('reserve'): return []
+    now = dt.datetime.fromisoformat(os.environ['BUILD_NOW']) if os.environ.get('BUILD_NOW') else dt.datetime.now(dt.timezone.utc)
+    own = os.path.join(ROOT, 'content', 'schedules', f'{me}.json')
+    known = {x['id'] for x in json.load(open(own)) if x.get('buffer_id') or x.get('pulled')} if os.path.exists(own) else set()
+    errs = []
+    for p in pack['posts']:
+        w = dt.datetime.fromisoformat(p['when'])
+        if p.get('id') in known or w < now: continue
+        if w < now + dt.timedelta(days=REVIEW_DAYS, hours=1):
+            errs.append(f"{p.get('id')}: {p['when']} is inside the {REVIEW_DAYS}-day review window (earliest {(now + dt.timedelta(days=REVIEW_DAYS, hours=1)).isoformat(timespec='minutes')}); move it later")
+    return errs
+
+
+def lamplight_errors(pack, exps_running):
+    """The Room (lamplight-2) is opt-in: its media may appear only in a RUNNING experiment's lamplight arm on its own channel,
+    every spec passes the structured source check and the read-time budget, and the post carries the spec's own copy."""
+    LL = {s['id']: s for s in pack.get('lamplight', [])}
+    if not LL: return []
+    import lamplight.sources as LS, lamplight.readtime as LRT
+    errs = []
+    for s in LL.values():
+        if s.get('place') not in ('tt', 'ig', 'pin'): errs.append(f"{s['id']}: lamplight place must be tt, ig or pin"); continue
+        if s.get('template') not in LS.TEXT_FIELDS: errs.append(f"{s['id']}: unknown lamplight template {s.get('template')}"); continue
+        for ok, code, where, d in LS.check(s):
+            if not ok: errs.append(f"{s['id']}: source check {code} at {where}: {d}")
+        if not LRT.fits(s): errs.append(f"{s['id']}: read time {LRT.needed(s):.1f} s exceeds its {s.get('seconds')} s; cut words or lengthen")
+    lam_arms = {name: set(e.get('lamplight_arms', [])) for name, e in exps_running.items()}
+    for p in pack['posts']:
+        x = p.get('experiment') or {}; tag = p.get('id', p['media'])
+        if p['media'] in LL:
+            s = LL[p['media']]
+            if PLACE[p['channel']] != s.get('place'): errs.append(f"{tag}: lamplight spec {s['id']} is for {s.get('place')}, not {p['channel']}")
+            if x.get('name') not in lam_arms or x.get('arm') not in lam_arms[x['name']]:
+                errs.append(f"{tag}: lamplight media may appear only in a RUNNING experiment's lamplight arm (got {x or 'no experiment'})")
+            for k in ('caption', 'alt', 'title', 'board'):
+                if s.get(k) and p.get(k) != s[k]: errs.append(f"{tag}: post {k} must equal its lamplight spec's checked {k}")
+            if p.get('creative_version') and p['creative_version'] != 'lamplight-2': errs.append(f"{tag}: creative_version must be lamplight-2")
+        elif x.get('name') in lam_arms and x.get('arm') in lam_arms[x['name']]:
+            errs.append(f"{tag}: arm {x['arm']} of {x['name']} is the lamplight arm but its media is not a lamplight spec")
+    return errs
+
+
 def check(pack):
     errs = []
     srcs = {}
@@ -181,9 +231,12 @@ def check(pack):
             if p.get('style') == 'answer':
                 for b in unsourced(' '.join(p['chunks']), guide_text(v.get('link', ''))):
                     errs.append(f"{v['id']}: answer page not in the linked guide: “{b[:70]}”")
+    for s_ in pack.get('lamplight', []):
+        if s_.get('verify'): srcs[s_['id']] = passage(*s_['verify'])
     allsrc = ' '.join(srcs.values())
     files = {v['id'] for v in pack['videos']} | {i['id'] for i in pack['images']} | {c['id'] for c in pack.get('carousels', [])} | {v['id'] for v in pack.get('payoff', []) + pack.get('lab', [])}
-    payoff_ids = {v['id'] for v in pack.get('payoff', []) + pack.get('lab', [])}
+    files |= {s_['id'] for s_ in pack.get('lamplight', [])}
+    payoff_ids = {v['id'] for v in pack.get('payoff', []) + pack.get('lab', [])} | {s_['id'] for s_ in pack.get('lamplight', []) if s_.get('place') in ('tt', 'ig')}
     car_ids = {c['id'] for c in pack.get('carousels', [])}
     if pack.get('template', 1) >= 4:
         exps = {e['name']: e for e in REGISTRY['experiments'] if e['status'] == 'running'}
@@ -242,6 +295,10 @@ def check(pack):
         for rx, why, cs in BANNED:
             if re.search(rx, blob, 0 if cs else re.I): errs.append(f"{i['id']}: on-screen text breaks rule: {why}")
     errs += cadence_errors(pack)
+    errs += review_window_errors(pack)
+    running_now = {e['name']: e for e in REGISTRY['experiments'] if e['status'] == 'running'}
+    errs += lamplight_errors(pack, running_now)
+    if pack.get('lamplight') and pack.get('template', 1) < 4: errs.append('lamplight specs need a template-4 pack')
     return errs
 
 
@@ -263,6 +320,13 @@ def build(pack, month):
         for v in pack.get('lab', []):  # new-format trials (tools/lab.py families); vertical 1080x1920 only
             v['_renders'] = {pl: formats.render(page, v, pl, out, music, html_fn=lambda spec, place: lab.FAMILIES[spec['family']](spec))
                              for pl in sorted(places.get(v['id'], ()))}
+        if pack.get('lamplight'):
+            from lamplight.render import render_post
+            for s_ in pack['lamplight']:
+                pl = s_['place']
+                if pl in places.get(s_['id'], ()):
+                    r = render_post(s_, pl, out, page); s_['_render'] = r
+                    if r['errors']: raise SystemExit(f"lamplight render failed for {s_['id']}: {r['errors']}")
         b.close()
     sil = os.path.join(out, '_silent')
     for v in pack['videos']:
@@ -300,7 +364,13 @@ def schedule_and_preview(pack, month):
         pid = p.get('id') or f"{month}-{CH[p['channel']]}-{p['when'][5:10]}"
         item['id'] = pid
         item['tracked_link'] = utm(p['link'], p['channel'], month, pid, item['guide'])
-        if p['media'] in pays:
+        lls = {x['id']: x for x in pack.get('lamplight', [])}
+        if p['media'] in lls:
+            sp = lls[p['media']]; pl = sp['place']
+            if pl == 'pin': item.update(kind='image', format='lamplight', placement=pl, url=f"{base}{p['media']}-pin.png")
+            else: item.update(kind='video', format='lamplight', placement=pl, url=f"{base}{p['media']}-{pl}.mp4", thumbnail_ms=0, seconds=sp.get('seconds'))
+            item['creative_version'] = 'lamplight-2'
+        elif p['media'] in pays:
             pl = PLACE[p['channel']]; r = (pays[p['media']].get('_renders') or {}).get(pl, {})
             item.update(kind='video', format='payoff', placement=pl, url=f"{base}{p['media']}-{pl}.mp4",
                         thumbnail_ms=r.get('thumbnail_ms', 2200), seconds=r.get('seconds', pays[p['media']].get('seconds', 9)))
