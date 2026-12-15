@@ -21,6 +21,12 @@ def ts(x):
 LIVE = ('tiktok', 'instagram', 'pinterest')
 
 
+def _vs(ref):
+    from illustrated.checks import ref_to_verify
+    v = ref_to_verify(ref) if isinstance(ref, str) else ref
+    return [(v[0], v[1], n) for n in range(v[2], v[3] + 1)] if v else []
+
+
 def network_enabled(channel):
     """The three live channels, or a future network marked enabled in content/networks.json (all false today)."""
     if channel in LIVE: return True
@@ -29,8 +35,11 @@ def network_enabled(channel):
     return bool(cfg['networks'].get(channel, {}).get('enabled'))
 
 
-def pick(store, channel, when, history, allowed, blocked=(), topics=None, care_ok=False, passage=None, today=None):
-    if not channel or not allowed or history is None or not network_enabled(channel): return None
+def pick(store, channel, when, history, allowed=None, blocked=(), topics=None, care_ok=False, passage=None, today=None, draft=False):
+    """Production by default: only paintings the shared eligibility rule allows at this instant (approved, auto or care
+    rotation, in season, right weekday). `allowed` can only narrow that set. Never picks a manual or excluded painting."""
+    from illustrated.eligibility import eligible
+    if not channel or history is None or not network_enabled(channel) or allowed is not None and not allowed: return None
     try: day = ts(when)
     except (TypeError, ValueError): return None
     if not all(h.get('channel') and h.get('when') for h in history): return None
@@ -39,16 +48,14 @@ def pick(store, channel, when, history, allowed, blocked=(), topics=None, care_o
         gap = abs(day - ts(h['when'])) / 86400; local = h['channel'] == channel
         if local and gap < GUIDE_DAYS and h.get('guide'): guides.add(h['guide'])
         if local and gap < FAMILY_DAYS and h.get('family'): music.add(h['family'])
-        if passage and h.get('passage') == passage and gap < PASSAGE_DAYS: return None
+        if passage and h.get('passage') and set(map(tuple, _vs(passage))) & set(map(tuple, _vs(h['passage']))) and gap < PASSAGE_DAYS: return None
         a = h.get('art_id')
         if not a: continue
         used[a] += 1; same[a] += local; last[a] = min(last.get(a, 9999), gap)
         if gap < (ART_DAYS if local else CROSS_DAYS): forbid.add(a)
-    date = when[:10]
     def ok(s):
-        if s['id'] not in allowed or s['id'] in forbid: return False
-        if s.get('occasion') and not (s.get('window') and s['window'][0] <= date <= s['window'][1]): return False
-        if s.get('care') and not care_ok: return False
+        if (allowed is not None and s['id'] not in allowed) or s['id'] in forbid: return False
+        if not eligible(store, s['id'], when, channel, care_ok=care_ok, manual=False, draft=draft)[0]: return False
         if s['guide'] in guides or (topics is not None and s['guide'] not in topics): return False
         if channel != 'pinterest' and s.get('family') in music: return False
         return True

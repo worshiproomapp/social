@@ -1,17 +1,255 @@
 {
  "note": "The registry. At most ONE running experiment per channel at a time (audiences on different platforms don't interact, so one per channel keeps every post's arm unconfounded within its channel). A pack may only assign posts to running experiments. Results from 4 posts per arm, 300 reach and a 1.5x gap are PRELIMINARY: a winner is adopted only after a replication (a second, later set of 4 per arm) agrees. Planned experiments never accept posts (tools/build.py rejects any post assigned to a non-running experiment, and lamplight media outside a running lamplight arm).",
- "rules": {"min_per_arm": 4, "min_denominator": 300, "min_ratio": 1.5, "replication_required": true},
+ "rules": {
+  "min_per_arm": 4,
+  "min_denominator": 300,
+  "min_ratio": 1.5,
+  "replication_required": true
+ },
  "experiments": [
-  {"name": "tt-system", "channel": "tiktok", "status": "running", "since": "2026-12-14", "kind": "creative-system comparison", "hypothesis": "The payoff-first system (verse readable on frame 0, 8-12 s, one underline motion, no end card, loops) earns more attention than the current system (hook, card reveal, 19-37 s, end card).", "caveat": "Changes five variables at once (opening frame, length, motion, end card, loop). A win says the system is better, not why. Follow-ups isolate one variable each.", "arms": ["current", "payoff"], "metrics": ["average watch seconds", "average watched % of length (NOT completion rate)", "views/reach", "likes per 100 reach", "shares per 100 reach"], "decision": "payoff wins only if it is not worse on average watch seconds AND better by 1.5x on at least one of reach or likes+shares per 100 reach. Shorter videos raise watched % mechanically, so watched % alone never decides.", "allocation": "Each weekly pack: 1 current-system video, the other TikTok videos payoff, until each arm has 4 judgeable posts made after 2026-12-14; legacy December videos are reported separately (time-confounded)."},
-  {"name": "ig-render", "channel": "instagram", "status": "running", "since": "2026-12-07", "hypothesis": "A Reel rendered for Instagram (own composition and file) reaches more people than the identical file posted on TikTok first.", "arms": ["identical", "ig-render"], "metrics": ["reach", "likes per 100 reach", "shares per 100 reach", "average watch seconds"], "decision": "ig-render adopted if reach is 1.5x or more over 4+ posts per arm and replicated.", "allocation": "identical arm = the queued December Reels (Dec 3, 13, 21, 25: same files as their TikToks); every new Reel is ig-render. Caveat: the arms are in different weeks."},
-  {"name": "pin-video", "channel": "pinterest", "status": "planned", "starts_after": "one capability probe in a W02 slot (built 2027-01-06), excluded from both pin-paper arms: pass = the connector accepts it, then it publishes, then it shows impressions > 0, each recorded separately; a pending or ambiguous answer is reconciled before any retry; an eligible image pin is the fallback.", "hypothesis": "Video pins (2:3, 8-12 s) earn more impressions and saves than image pins on the same guides.", "arms": ["image", "video"], "metrics": ["impressions at 30+ days", "saves per 1,000 impressions", "clicks (Buffer's Pin clicks = closeups, not site visits)"], "decision": "Judge at 30+ days of age; 4 per arm; replicate."},
-  {"name": "pin-paper", "channel": "pinterest", "status": "planned", "registered": "2026-12-17", "family": "lamplight-2", "starts_after": "earliest the W53 pack (built 2026-12-23): integration tests pass, W51 and W52 weekly runs logged clean in ops/implementation-log.md, and the Pinterest delivery check (sent pins have no errors; last pin's page is public) re-run at build. The run that starts it sets status running with since = its date and logs it.", "hypothesis": "A light-paper pin that shows the whole useful thing (a plan's rows, a whole prayer, the steps) earns more saves per impression than the current galaxy verse-card pin.", "arms": ["galaxy", "paper"], "control": "galaxy (current approved image pin, creative_version image-1)", "lamplight_arms": ["paper"], "cohorts": "W53: 3 paper + 2 galaxy. W01: 2 paper + 3 galaxy. (W02 is between cohorts; the video-pin capability probe uses one W02 slot and belongs to neither arm.)", "metrics": ["saves per 1,000 impressions (primary)", "impressions per pin at 30 days (delivery, reported separately)", "pin clicks (closeups) per 1,000 impressions"], "calculation": "per arm: sum(saves) / sum(impressions) x 1000, each pin read at the ledger observation closest to 30 days of age and no later than 37; delivery: median and range of impressions per pin at that age.", "zero_handling": "an arm under 300 impressions: INSUFFICIENT. Both arms at 0 saves: INCONCLUSIVE on response. Control 0 saves and paper 3+: reported as '3+ vs 0', no ratio.", "decision": "PRELIMINARY paper win only if: 4+ pins and 300+ impressions per arm; saves per 1,000 at least 1.5x control with 3+ paper saves; impressions per pin at least 0.67x control. Adoption needs the replication to agree.", "early_checkpoint": "2027-01-17 (day 14 of W53): if the W53 pins together have under 30 impressions, flag a delivery investigation; no creative verdict, maturity rules unchanged.", "review": "2027-02-09", "max_extension": "two more cohorts (W04, W05); extended read by 2027-03-09", "replication": "a distinct later cohort of 4 + 4 (W06-W07); read about 2027-03-23", "fallback": "insufficient at the maximum extension: keep galaxy as the default, record INSUFFICIENT, run the delivery investigation.", "rules": "Same-week arms; topic, occasion, passage length, weekday and time balanced as far as possible; favorable slots (Dec 31, Jan 1) split across arms; repeat protections kept; no duplicate reposts; ages are actual publication ages at the metrics refresh. Every read reports raw totals with denominators, post-level medians and ranges, pooled rates, and the result without each arm's biggest post; a zero baseline, missing metric or single outlier makes the comparison inconclusive (no invented ratios). A win supports The Room as a whole system; the contribution of illustration, copy, pacing or music stays open."},
-  {"name": "ig-room", "channel": "instagram", "status": "planned", "registered": "2026-12-17", "family": "lamplight-2", "starts_after": "ig-render formally closed at its 2026-12-28 review (INSUFFICIENT EVIDENCE is an acceptable close); earliest the W01 pack (built 2026-12-30).", "hypothesis": "A Reel in The Room system (the moment, the whole prayer or line, one place it lives) reaches more people than the current approved Reel.", "arms": ["control", "room"], "control": "the current approved Reel (payoff Instagram render, creative_version payoff-1)", "lamplight_arms": ["room"], "cohorts": "W01: 2 room + 2 control. W02: 2 + 2. Same weeks for both arms (removes ig-render's different-week bias).", "metrics": ["reach per Reel at 3-7 days (primary: median and pooled)", "shares per 100 reach", "saves per 100 reach", "average watch seconds", "private sends: not reported by Buffer (unavailable)"], "calculation": "per arm: median of reach per Reel and sum(reach)/n, each Reel read at 3-7 days of age; shares and saves as sum(x)/sum(reach) x 100.", "zero_handling": "an arm under 300 summed reach: INSUFFICIENT; any rate whose denominator is under 300: reported as counts only.", "decision": "PRELIMINARY room win only if: 4+ Reels and 300+ reach per arm; median and pooled reach at least 1.5x control, still true without each arm's biggest Reel; average watch seconds no more than 20% lower. Adoption needs the replication to agree.", "review": "2027-01-20", "max_extension": "W03-W04 (2 + 2 each); read 2027-02-03", "replication": "W05-W06; read 2027-02-17", "fallback": "insufficient: keep control.", "rules": "Same-week arms; topic, occasion, passage length, weekday and time balanced as far as possible; favorable slots (Dec 31, Jan 1) split across arms; repeat protections kept; no duplicate reposts; ages are actual publication ages at the metrics refresh. Every read reports raw totals with denominators, post-level medians and ranges, pooled rates, and the result without each arm's biggest post; a zero baseline, missing metric or single outlier makes the comparison inconclusive (no invented ratios). A win supports The Room as a whole system; the contribution of illustration, copy, pacing or music stays open."},
-  {"name": "tt-room", "channel": "tiktok", "status": "planned", "registered": "2026-12-17", "family": "lamplight-2", "starts_after": "tt-system formally closed (any required replication or extension resolved). Its 2027-01-08 read lands after the W02 build, so nothing is pre-scheduled; earliest normal window the W03 pack (built 2027-01-13, Jan 18-24), else the week after tt-system closes.", "hypothesis": "A TikTok in The Room system earns more attention than the TikTok default at the time it starts.", "arms": ["control", "room"], "control": "whatever this registry names as the TikTok default when tt-system closes (payoff if adopted, otherwise current)", "lamplight_arms": ["room"], "cohorts": "up to 3 room + 2 control per week until 4+ per arm.", "metrics": ["average watch seconds (safeguard)", "reach per post", "likes + shares per 100 reach", "follows per 1,000 reach where measurable"], "calculation": "the tt-system rule unchanged: per-arm medians and pooled values at 3+ days of age.", "zero_handling": "an arm under 300 summed reach: INSUFFICIENT; no ratio when the control interaction count is under 3.", "decision": "room wins only if it is not worse on average watch seconds AND 1.5x better on reach per post or on (likes+shares) per 100 reach; 4+ posts and 300+ reach per arm; replication required.", "review": "set when it starts (3 days after the 4th post of the smaller arm)", "max_extension": "two more weeks", "replication": "a distinct later cohort of 4 per arm", "fallback": "insufficient: keep the default.", "rules": "Same-week arms; topic, occasion, passage length, weekday and time balanced as far as possible; favorable slots (Dec 31, Jan 1) split across arms; repeat protections kept; no duplicate reposts; ages are actual publication ages at the metrics refresh. Every read reports raw totals with denominators, post-level medians and ranges, pooled rates, and the result without each arm's biggest post; a zero baseline, missing metric or single outlier makes the comparison inconclusive (no invented ratios). A win supports The Room as a whole system; the contribution of illustration, copy, pacing or music stays open."},
-  {"name": "sendable", "channel": "instagram", "status": "planned", "starts_after": "ig-render has a preliminary result", "hypothesis": "Framing a Reel for someone else ('For someone who is grieving') earns more shares per reach.", "arms": ["standard", "sendable"], "metrics": ["shares per 100 reach", "reach"]},
-  {"name": "tt-format", "channel": "tiktok", "status": "paused", "since": "2026-12-07", "why": "One TikTok experiment at a time; tt-system first. Photo arm has 2 posts; resumes after tt-system.", "arms": ["video", "photo"]},
-  {"name": "comment-prompt", "channel": "tiktok", "status": "paused", "since": "2026-12-07", "why": "2 comments in 37 posts: no measurable signal; one experiment per channel.", "arms": ["question", "none"]},
-  {"name": "tt-pace", "channel": "tiktok", "status": "retired", "since": "2026-12-07", "why": "Folded into tt-system.", "arms": ["standard", "fast"]},
-  {"name": "ig-feed-format", "channel": "instagram", "status": "retired", "since": "2026-12-07", "why": "Both arms reached about 1 person; feed posts are paused (content/cadence.json).", "arms": ["carousel", "image"]}
+  {
+   "name": "tt-system",
+   "channel": "tiktok",
+   "status": "running",
+   "since": "2026-12-14",
+   "kind": "creative-system comparison",
+   "hypothesis": "The payoff-first system (verse readable on frame 0, 8-12 s, one underline motion, no end card, loops) earns more attention than the current system (hook, card reveal, 19-37 s, end card).",
+   "caveat": "Changes five variables at once (opening frame, length, motion, end card, loop). A win says the system is better, not why. Follow-ups isolate one variable each.",
+   "arms": [
+    "current",
+    "payoff"
+   ],
+   "metrics": [
+    "average watch seconds",
+    "average watched % of length (NOT completion rate)",
+    "views/reach",
+    "likes per 100 reach",
+    "shares per 100 reach"
+   ],
+   "decision": "payoff wins only if it is not worse on average watch seconds AND better by 1.5x on at least one of reach or likes+shares per 100 reach. Shorter videos raise watched % mechanically, so watched % alone never decides.",
+   "allocation": "Each weekly pack: 1 current-system video, the other TikTok videos payoff, until each arm has 4 judgeable posts made after 2026-12-14; legacy December videos are reported separately (time-confounded)."
+  },
+  {
+   "name": "ig-render",
+   "channel": "instagram",
+   "status": "running",
+   "since": "2026-12-07",
+   "hypothesis": "A Reel rendered for Instagram (own composition and file) reaches more people than the identical file posted on TikTok first.",
+   "arms": [
+    "identical",
+    "ig-render"
+   ],
+   "metrics": [
+    "reach",
+    "likes per 100 reach",
+    "shares per 100 reach",
+    "average watch seconds"
+   ],
+   "decision": "ig-render adopted if reach is 1.5x or more over 4+ posts per arm and replicated.",
+   "allocation": "identical arm = the queued December Reels (Dec 3, 13, 21, 25: same files as their TikToks); every new Reel is ig-render. Caveat: the arms are in different weeks."
+  },
+  {
+   "name": "pin-video",
+   "channel": "pinterest",
+   "status": "planned",
+   "starts_after": "one capability probe in a W02 slot (built 2027-01-06), excluded from both pin-paper arms: pass = the connector accepts it, then it publishes, then it shows impressions > 0, each recorded separately; a pending or ambiguous answer is reconciled before any retry; an eligible image pin is the fallback.",
+   "hypothesis": "Video pins (2:3, 8-12 s) earn more impressions and saves than image pins on the same guides.",
+   "arms": [
+    "image",
+    "video"
+   ],
+   "metrics": [
+    "impressions at 30+ days",
+    "saves per 1,000 impressions",
+    "clicks (Buffer's Pin clicks = closeups, not site visits)"
+   ],
+   "decision": "Judge at 30+ days of age; 4 per arm; replicate."
+  },
+  {
+   "name": "pin-paper",
+   "channel": "pinterest",
+   "status": "planned",
+   "registered": "2026-12-17",
+   "family": "lamplight-2",
+   "starts_after": "earliest the W53 pack (built 2026-12-23): integration tests pass, W51 and W52 weekly runs logged clean in ops/implementation-log.md, and the Pinterest delivery check (sent pins have no errors; last pin's page is public) re-run at build. The run that starts it sets status running with since = its date and logs it.",
+   "hypothesis": "A light-paper pin that shows the whole useful thing (a plan's rows, a whole prayer, the steps) earns more saves per impression than the current galaxy verse-card pin.",
+   "arms": [
+    "galaxy",
+    "paper"
+   ],
+   "control": "galaxy (current approved image pin, creative_version image-1)",
+   "lamplight_arms": [
+    "paper"
+   ],
+   "cohorts": "W53: 3 paper + 2 galaxy. W01: 2 paper + 3 galaxy. (W02 is between cohorts; the video-pin capability probe uses one W02 slot and belongs to neither arm.)",
+   "metrics": [
+    "saves per 1,000 impressions (primary)",
+    "impressions per pin at 30 days (delivery, reported separately)",
+    "pin clicks (closeups) per 1,000 impressions"
+   ],
+   "calculation": "per arm: sum(saves) / sum(impressions) x 1000, each pin read at the ledger observation closest to 30 days of age and no later than 37; delivery: median and range of impressions per pin at that age.",
+   "zero_handling": "an arm under 300 impressions: INSUFFICIENT. Both arms at 0 saves: INCONCLUSIVE on response. Control 0 saves and paper 3+: reported as '3+ vs 0', no ratio.",
+   "decision": "PRELIMINARY paper win only if: 4+ pins and 300+ impressions per arm; saves per 1,000 at least 1.5x control with 3+ paper saves; impressions per pin at least 0.67x control. Adoption needs the replication to agree.",
+   "early_checkpoint": "2027-01-17 (day 14 of W53): if the W53 pins together have under 30 impressions, flag a delivery investigation; no creative verdict, maturity rules unchanged.",
+   "review": "2027-02-09",
+   "max_extension": "two more cohorts (W04, W05); extended read by 2027-03-09",
+   "replication": "a distinct later cohort of 4 + 4 (W06-W07); read about 2027-03-23",
+   "fallback": "insufficient at the maximum extension: keep galaxy as the default, record INSUFFICIENT, run the delivery investigation.",
+   "rules": "Same-week arms; topic, occasion, passage length, weekday and time balanced as far as possible; favorable slots (Dec 31, Jan 1) split across arms; repeat protections kept; no duplicate reposts; ages are actual publication ages at the metrics refresh. Every read reports raw totals with denominators, post-level medians and ranges, pooled rates, and the result without each arm's biggest post; a zero baseline, missing metric or single outlier makes the comparison inconclusive (no invented ratios). A win supports The Room as a whole system; the contribution of illustration, copy, pacing or music stays open."
+  },
+  {
+   "name": "ig-room",
+   "channel": "instagram",
+   "status": "planned",
+   "registered": "2026-12-17",
+   "family": "lamplight-2",
+   "starts_after": "ig-render formally closed at its 2026-12-28 review (INSUFFICIENT EVIDENCE is an acceptable close); earliest the W01 pack (built 2026-12-30).",
+   "hypothesis": "A Reel in The Room system (the moment, the whole prayer or line, one place it lives) reaches more people than the current approved Reel.",
+   "arms": [
+    "control",
+    "room"
+   ],
+   "control": "the current approved Reel (payoff Instagram render, creative_version payoff-1)",
+   "lamplight_arms": [
+    "room"
+   ],
+   "cohorts": "W01: 2 room + 2 control. W02: 2 + 2. Same weeks for both arms (removes ig-render's different-week bias).",
+   "metrics": [
+    "reach per Reel at 3-7 days (primary: median and pooled)",
+    "shares per 100 reach",
+    "saves per 100 reach",
+    "average watch seconds",
+    "private sends: not reported by Buffer (unavailable)"
+   ],
+   "calculation": "per arm: median of reach per Reel and sum(reach)/n, each Reel read at 3-7 days of age; shares and saves as sum(x)/sum(reach) x 100.",
+   "zero_handling": "an arm under 300 summed reach: INSUFFICIENT; any rate whose denominator is under 300: reported as counts only.",
+   "decision": "PRELIMINARY room win only if: 4+ Reels and 300+ reach per arm; median and pooled reach at least 1.5x control, still true without each arm's biggest Reel; average watch seconds no more than 20% lower. Adoption needs the replication to agree.",
+   "review": "2027-01-20",
+   "max_extension": "W03-W04 (2 + 2 each); read 2027-02-03",
+   "replication": "W05-W06; read 2027-02-17",
+   "fallback": "insufficient: keep control.",
+   "rules": "Same-week arms; topic, occasion, passage length, weekday and time balanced as far as possible; favorable slots (Dec 31, Jan 1) split across arms; repeat protections kept; no duplicate reposts; ages are actual publication ages at the metrics refresh. Every read reports raw totals with denominators, post-level medians and ranges, pooled rates, and the result without each arm's biggest post; a zero baseline, missing metric or single outlier makes the comparison inconclusive (no invented ratios). A win supports The Room as a whole system; the contribution of illustration, copy, pacing or music stays open."
+  },
+  {
+   "name": "tt-room",
+   "channel": "tiktok",
+   "status": "planned",
+   "registered": "2026-12-17",
+   "family": "lamplight-2",
+   "starts_after": "tt-system formally closed (any required replication or extension resolved). Its 2027-01-08 read lands after the W02 build, so nothing is pre-scheduled; earliest normal window the W03 pack (built 2027-01-13, Jan 18-24), else the week after tt-system closes.",
+   "hypothesis": "A TikTok in The Room system earns more attention than the TikTok default at the time it starts.",
+   "arms": [
+    "control",
+    "room"
+   ],
+   "control": "whatever this registry names as the TikTok default when tt-system closes (payoff if adopted, otherwise current)",
+   "lamplight_arms": [
+    "room"
+   ],
+   "cohorts": "up to 3 room + 2 control per week until 4+ per arm.",
+   "metrics": [
+    "average watch seconds (safeguard)",
+    "reach per post",
+    "likes + shares per 100 reach",
+    "follows per 1,000 reach where measurable"
+   ],
+   "calculation": "the tt-system rule unchanged: per-arm medians and pooled values at 3+ days of age.",
+   "zero_handling": "an arm under 300 summed reach: INSUFFICIENT; no ratio when the control interaction count is under 3.",
+   "decision": "room wins only if it is not worse on average watch seconds AND 1.5x better on reach per post or on (likes+shares) per 100 reach; 4+ posts and 300+ reach per arm; replication required.",
+   "review": "set when it starts (3 days after the 4th post of the smaller arm)",
+   "max_extension": "two more weeks",
+   "replication": "a distinct later cohort of 4 per arm",
+   "fallback": "insufficient: keep the default.",
+   "rules": "Same-week arms; topic, occasion, passage length, weekday and time balanced as far as possible; favorable slots (Dec 31, Jan 1) split across arms; repeat protections kept; no duplicate reposts; ages are actual publication ages at the metrics refresh. Every read reports raw totals with denominators, post-level medians and ranges, pooled rates, and the result without each arm's biggest post; a zero baseline, missing metric or single outlier makes the comparison inconclusive (no invented ratios). A win supports The Room as a whole system; the contribution of illustration, copy, pacing or music stays open."
+  },
+  {
+   "name": "sendable",
+   "channel": "instagram",
+   "status": "planned",
+   "starts_after": "ig-render has a preliminary result",
+   "hypothesis": "Framing a Reel for someone else ('For someone who is grieving') earns more shares per reach.",
+   "arms": [
+    "standard",
+    "sendable"
+   ],
+   "metrics": [
+    "shares per 100 reach",
+    "reach"
+   ]
+  },
+  {
+   "name": "tt-format",
+   "channel": "tiktok",
+   "status": "paused",
+   "since": "2026-12-07",
+   "why": "One TikTok experiment at a time; tt-system first. Photo arm has 2 posts; resumes after tt-system.",
+   "arms": [
+    "video",
+    "photo"
+   ]
+  },
+  {
+   "name": "comment-prompt",
+   "channel": "tiktok",
+   "status": "paused",
+   "since": "2026-12-07",
+   "why": "2 comments in 37 posts: no measurable signal; one experiment per channel.",
+   "arms": [
+    "question",
+    "none"
+   ]
+  },
+  {
+   "name": "tt-pace",
+   "channel": "tiktok",
+   "status": "retired",
+   "since": "2026-12-07",
+   "why": "Folded into tt-system.",
+   "arms": [
+    "standard",
+    "fast"
+   ]
+  },
+  {
+   "name": "ig-feed-format",
+   "channel": "instagram",
+   "status": "retired",
+   "since": "2026-12-07",
+   "why": "Both arms reached about 1 person; feed posts are paused (content/cadence.json).",
+   "arms": [
+    "carousel",
+    "image"
+   ]
+  },
+  {
+   "name": "ig-painted",
+   "channel": "instagram",
+   "status": "planned",
+   "registered": "(set when the owner approves)",
+   "family": "illustrated-1",
+   "starts_after": "ig-room formally closed at its 2027-01-20 review (INSUFFICIENT EVIDENCE is an acceptable close), the illustrated switch on, the private art store verified, and every painting used owner-approved; earliest the W04 pack (built 2027-01-20, Jan 25-31). If ig-room has not closed before that build, the W05 pack (built 2027-01-27).",
+   "hypothesis": "A Reel built on an approved Worship Room painting, with new words written for Instagram, reaches more people and holds them as long as the current approved Reel.",
+   "arms": [
+    "control",
+    "painted"
+   ],
+   "control": "the current approved Reel (payoff Instagram render, creative_version payoff-1)",
+   "illustrated_arms": [
+    "painted"
+   ],
+   "cohorts": "4 weeks, 2 painted + 2 control a week, weekday-balanced: W04 and W06 painted Tue+Thu, control Wed+Sat; W05 and W07 control Tue+Fri, painted Wed+Sat. All at 12:00 PM CT. Never Monday (the Wednesday build's 5-day review window).",
+   "metrics": [
+    "reach per Reel at 3-7 days (primary: median and pooled)",
+    "average watch seconds (retention guardrail)",
+    "saves per 100 reach",
+    "shares per 100 reach",
+    "comments (count, and every comment read for sentiment about AI)",
+    "follows attributed to the Reel, where Buffer reports them (often blank for Reels)"
+   ],
+   "calculation": "per arm: median of reach per Reel and sum(reach)/n, each Reel read once at 3-7 days of age; saves and shares as sum(x)/sum(reach) x 100; weekly pairs (painted vs control in the same week, in date order) for a sign count.",
+   "zero_handling": "an arm under 300 summed reach: INSUFFICIENT; any rate whose denominator is under 300: reported as counts only; zero-vs-zero is never a difference.",
+   "decision": "PRELIMINARY painted win only if: 6+ Reels and 300+ summed reach per arm; median AND pooled reach at least 1.5x control, still true without each arm's biggest Reel; painted ahead in at least 6 of 8 weekly pairs (7 of 8 counts as strong); average watch seconds no more than 20% lower than control. WORSE if control wins by the same bar. Otherwise NO CLEAR DIFFERENCE or INSUFFICIENT. A win is PRELIMINARY: adoption needs a replication (TikTok after tt-room, or 4 more Instagram weeks). Stop at once and tell the owner if a comment or message objects to AI imagery, a platform flags or limits a painted Reel, or the AI label fails to appear on the first painted Reel.",
+   "review": "2027-03-01 (7 days after the last Reel, Sat 2027-02-20)"
+  }
  ]
 }

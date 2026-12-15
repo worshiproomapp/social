@@ -4,36 +4,40 @@ and duplicate-safe scheduling with illustrated items. A synthetic fixture store;
 
     python3 tests/test_illustrated.py
 """
-import copy, hashlib, json, os, shutil, sys, tempfile, unittest
+import copy, datetime as dt, hashlib, json, os, shutil, sys, tempfile, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 os.environ['BUILD_NOW'] = '2027-01-06T19:45:00+00:00'   # a Wednesday build, 13:45 CT
 import build as B
 import reconcile as RC
-from illustrated import store as IS, checks as IC, select as SEL, draft as DR
+from illustrated import store as IS, checks as IC, select as SEL, draft as DR, eligibility as IE, timeline as IT
 
 GUIDE = 'what-to-pray-when-you-cant-sleep'
 CREDIT = 'Dawn chorus by the National Park Service / Jennifer Jerrett, Yellowstone National Park.'
 
 
-def make_store(tmp, approved=('Lamp',)):
-    os.makedirs(os.path.join(tmp, 'masters')); os.makedirs(os.path.join(tmp, 'audio'))
-    os.makedirs(os.path.join(tmp, 'catalog')); os.makedirs(os.path.join(tmp, 'register'))
-    scenes = [dict(id='Lamp', layout='landscape', alt='A lamp by a window.', motion={'style': 'lamp', 'focus': [100, 100, 40, 40]},
-                   track='Piano', credit=None, occasion=None, guide=GUIDE, family='Lamp', care=False),
-              dict(id='Dawn', layout='portrait', alt='A path at dawn.', motion={'style': 'sun', 'focus': [180, 130, 100, 70]},
-                   track='Harp and dawn chorus', credit=CREDIT, occasion=None, guide='prayer-for-guidance', family='Dawn', care=False),
-              dict(id='Crib', layout='landscape', alt='A nursery.', motion={'style': 'lamp', 'focus': [100, 100, 40, 40]},
-                   track='Music box', credit=None, occasion=None, guide='bible-verses-about-hope', family='Crib', care=True),
-              dict(id='Star', layout='landscape', alt='A nativity.', motion={'style': 'stars', 'focus': [100, 100, 40, 40]},
-                   track='Bells', credit=None, occasion='Christmas', guide='bible-verses-about-hope', family='Star', care=False, window=['2027-12-01', '2027-12-26'])]
+def make_store(tmp, approved=('Lamp', 'Dawn', 'Crib', 'Star', 'Toast', 'Kite', 'Bell', 'Baby')):
+    for d in ('masters', 'audio', 'catalog', 'register'): os.makedirs(os.path.join(tmp, d))
+    S = lambda i, **kw: dict(dict(id=i, layout='landscape', alt=f'A painting called {i}.', motion={'style': 'lamp', 'focus': [100, 100, 40, 40]},
+                                  track=i, credit=None, occasion=None, guide=GUIDE, family=f'f-{i}', care=False), **kw)
+    scenes = [S('Lamp'), S('Dawn', layout='portrait', credit=CREDIT, guide='prayer-for-guidance'),
+              S('Crib', care=True, guide='bible-verses-about-hope'), S('Star', occasion='Christmas Eve', guide='bible-verses-about-hope'),
+              S('Toast', occasion='Tuesday', guide='how-to-start-a-prayer-journal'), S('Kite', occasion='Summer for Pin', guide='bible-verses-about-hope'),
+              S('Bell', family='f-Lamp', guide='bible-verses-about-peace'),
+              S('Baby', guide='bible-verses-about-strength'), S('Held', guide='bible-verses-about-peace'), S('Fresh', guide='bible-verses-about-peace')]
+    rot = {'Crib': {'mode': 'care'}, 'Star': {'mode': 'auto', 'season': {'rule': 'fixed', 'from': '12-18', 'to': '12-26'}},
+           'Toast': {'mode': 'auto', 'weekdays': ['Tue']},
+           'Kite': {'mode': 'auto', 'season': {'rule': 'fixed', 'from': '06-01', 'to': '08-31'},
+                    'season_by_channel': {'pinterest': {'rule': 'fixed', 'from': '05-01', 'to': '08-15'}}},
+           'Baby': {'mode': 'manual', 'care': True}}
     reg = []
     for s in scenes:
         a, m = s['id'].encode() * 50, (s['id'] + '-audio').encode() * 50
         open(os.path.join(tmp, 'masters', s['id'] + '.png'), 'wb').write(a)
         open(os.path.join(tmp, 'audio', s['id'] + '.flac'), 'wb').write(m)
         reg.append(dict(id=s['id'], sha256=hashlib.sha256(a).hexdigest(), soundtrack={'sha256': hashlib.sha256(m).hexdigest()},
-                        review={'claude': 'pass' if s['id'] in approved else 'pending', 'owner': 'approved' if s['id'] in approved else 'pending'}))
+                        rotation=rot.get(s['id'], {'mode': 'auto'}),
+                        review={'claude': 'hold' if s['id'] == 'Held' else 'pass', 'owner': 'approved' if s['id'] in approved else 'pending'}))
     json.dump(scenes, open(os.path.join(tmp, 'catalog', 'scenes.json'), 'w'))
     json.dump(reg, open(os.path.join(tmp, 'register', 'provenance.json'), 'w'))
     return IS.open_store(tmp)
@@ -50,7 +54,7 @@ def spec(**kw):
              posts=dict(tt=dict(caption=cap, alt='A lamp by a window. Words: Can’t sleep tonight? Worship Room.'),
                         ig=dict(caption='Rest is allowed tonight. A short prayer, from Worship Room: ' f'worshiproom.com/guides/{GUIDE} #prayer',
                                 alt='A lamp by a window, framed. Words: Rest is allowed tonight. Worship Room.'),
-                        pin=dict(caption='A short prayer for nights when sleep will not come.', alt='A lamp by a window. A prayer. Worship Room.',
+                        pin=dict(caption='A short prayer for nights when sleep will not come. Illustration made with AI.', alt='A lamp by a window. A prayer. Worship Room.',
                                  title='A prayer for when you can’t sleep', board='Prayers')))
     s.update(kw); return s
 
@@ -102,7 +106,7 @@ class Switch(Base):
 
     def test_unapproved_painting_is_refused(self):
         self.turn_on()
-        e = B.illustrated_errors(self.pack(spec(art_id='Dawn', track='Lamp')), self.RUNNING)
+        e = B.illustrated_errors(self.pack(spec(art_id='Fresh', track='Lamp')), self.RUNNING)
         self.assertTrue(any('not approved' in x for x in e), e)
 
     def test_outside_an_experiment_arm_is_refused(self):
@@ -157,13 +161,21 @@ class Copy(Base):
         for p in ('tt', 'ig'): s['posts'][p]['caption'] += '\n\n' + CREDIT
         self.assertEqual(self.e(s), [])
 
+    def test_pinterest_carries_the_disclosure_line(self):
+        s = spec(); s['posts']['pin']['caption'] = 'A short prayer for nights when sleep will not come.'
+        self.assertTrue(any('disclosure line' in x for x in self.e(s)))
+
+    def test_caption_verses_count(self):
+        s = spec(); s['posts']['ig']['caption'] += ' “Wait for Yahweh.” Psalm 27:14'
+        self.assertIn(['PSA', 27, 14, 14], IC.spec_verses(s, 'ig'))
+
     def test_brand_rules_apply(self):
         s = spec(); s['posts']['tt']['caption'] += ' Free app!'
         self.assertTrue(any('breaks rule' in x for x in self.e(s)))
 
     def test_care_painting_needs_care_review(self):
         s = spec(art_id='Crib', track='Lamp')
-        self.assertTrue(any('care painting' in x for x in self.e(s)))
+        self.assertTrue(any('care' in x for x in self.e(s)))
         s['care_reviewed'] = True; self.assertEqual(self.e(s), [])
 
     def test_unclearned_source_flag_holds(self):
@@ -180,32 +192,186 @@ class Copy(Base):
         self.assertEqual(self.e(s, history=h, when='2027-03-01T19:30:00-06:00'), [])
 
 
-class Spacing(Base):
-    def test_same_painting_across_channels_within_5_days(self):
-        errs = []; IC.check_when(errs, 't', spec(), '2027-01-19', [dict(channel='instagram', when='2027-01-17', art_id='Lamp')], 'tiktok')
-        self.assertTrue(errs)
+class Eligibility(Base):
+    """One rule for the selector and the build: approval, holds, manual/care modes, seasons and weekdays in Central time."""
+    def ok(self, art, when, ch='tiktok', **kw): return IE.eligible(self.st, art, when, ch, **kw)[0]
 
-    def test_same_painting_same_channel_within_35_days(self):
-        errs = []; IC.check_when(errs, 't', spec(), '2027-01-19', [dict(channel='tiktok', when='2027-01-01', art_id='Lamp')], 'tiktok')
-        self.assertTrue(errs)
-        errs = []; IC.check_when(errs, 't', spec(), '2027-01-19', [dict(channel='instagram', when='2027-01-01', art_id='Lamp')], 'tiktok')
-        self.assertEqual(errs, [])
+    def test_held_and_unapproved_never_eligible_in_production(self):
+        self.assertFalse(self.ok('Held', '2027-01-19T19:30:00-06:00'))
+        self.assertFalse(self.ok('Fresh', '2027-01-19T19:30:00-06:00'))
+        self.assertTrue(self.ok('Fresh', '2027-01-19T19:30:00-06:00', draft=True))   # private preview only
+        self.assertFalse(self.ok('Held', '2027-01-19T19:30:00-06:00', draft=True))   # a hold binds even drafts
 
-    def test_pick_respects_rules_and_fails_closed(self):
-        allowed = {'Lamp', 'Dawn', 'Crib', 'Star'}
-        self.assertIsNone(SEL.pick(self.st, 'tiktok', '2027-01-19T19:30:00-06:00', None, allowed))
-        self.assertIsNone(SEL.pick(self.st, 'tiktok', 'not a time', [], allowed))
-        got = {SEL.pick(self.st, 'tiktok', f'2027-01-{d:02d}T19:30:00-06:00', [], allowed)['art_id'] for d in range(10, 30)}
-        self.assertNotIn('Crib', got); self.assertNotIn('Star', got)          # care off, outside the occasion window
-        self.assertIn('Star', {SEL.pick(self.st, 'tiktok', '2027-12-10T19:30:00-06:00', [], {'Star'})['art_id']})
-        h = [dict(channel='tiktok', when='2027-01-10T19:30:00-06:00', art_id='Lamp', guide=GUIDE, family='Lamp')]
-        self.assertEqual(SEL.pick(self.st, 'tiktok', '2027-01-20T19:30:00-06:00', h, {'Lamp', 'Dawn'})['art_id'], 'Dawn')
-        self.assertIsNone(SEL.pick(self.st, 'tiktok', '2027-01-20T19:30:00-06:00', h, {'Lamp'}))
+    def test_manual_painting_is_never_automatic(self):
+        self.assertFalse(self.ok('Baby', '2027-01-19T19:30:00-06:00', care_ok=True))
+        self.assertTrue(self.ok('Baby', '2027-01-19T19:30:00-06:00', care_ok=True, manual=True))
+        self.assertFalse(self.ok('Baby', '2027-01-19T19:30:00-06:00', manual=True))   # still needs the care review
+
+    def test_care_needs_a_care_slot(self):
+        self.assertFalse(self.ok('Crib', '2027-01-19T19:30:00-06:00'))
+        self.assertTrue(self.ok('Crib', '2027-01-19T19:30:00-06:00', care_ok=True))
+
+    def test_tuesday_only_in_central_time(self):
+        self.assertTrue(self.ok('Toast', '2027-01-19T21:30:00-06:00'))            # Tue 9:30 PM CT
+        self.assertTrue(self.ok('Toast', '2027-01-20T03:30:00+00:00'))            # the same instant, Wed in UTC
+        self.assertFalse(self.ok('Toast', '2027-01-20T12:00:00-06:00'))           # Wed CT
+        self.assertFalse(self.ok('Toast', '2027-01-19T05:30:00+00:00'))           # Mon 11:30 PM CT, Tue in UTC
+        self.assertFalse(self.ok('Toast', '2027-01-19'))                          # no offset: refused, never guessed
+
+    def test_seasons_per_channel_and_movable_feasts(self):
+        self.assertFalse(self.ok('Star', '2027-01-19T19:30:00-06:00'))
+        self.assertTrue(self.ok('Star', '2027-12-24T19:30:00-06:00'))
+        self.assertTrue(self.ok('Kite', '2027-05-05T20:00:00-05:00', 'pinterest'))
+        self.assertFalse(self.ok('Kite', '2027-05-05T19:30:00-05:00', 'tiktok'))
+        self.assertEqual(IE.easter(2027).isoformat(), '2027-03-28'); self.assertEqual(IE.easter(2028).isoformat(), '2028-04-16')
+        self.assertEqual(IE.advent_sunday(2027).isoformat(), '2027-11-28'); self.assertEqual(IE.advent_sunday(2026).isoformat(), '2026-11-29')
+        wrap = {'rule': 'fixed', 'from': '12-01', 'to': '02-28'}
+        self.assertTrue(IE.in_season(wrap, IE.local_date('2027-01-19T12:00:00-06:00')))
+        self.assertFalse(IE.in_season(wrap, IE.local_date('2027-03-02T12:00:00-06:00')))
+
+    def test_occasion_without_a_rule_fails_closed(self):
+        self.st.register['Star']['rotation'] = {'mode': 'auto'}
+        self.assertFalse(self.ok('Star', '2027-12-24T19:30:00-06:00'))
+
+    def test_date_specific_copy(self):
+        self.assertTrue(IE.copy_date_errors('A small celebration this Tuesday.', '2027-01-20T12:00:00-06:00'))
+        self.assertEqual(IE.copy_date_errors('A small celebration this Tuesday.', '2027-01-19T21:30:00-06:00'), [])
+        self.assertTrue(IE.copy_date_errors('A prayer for Christmas Eve.', '2027-03-02T12:00:00-06:00'))
+        self.assertEqual(IE.copy_date_errors('A prayer for Christmas Eve.', '2027-12-24T12:00:00-06:00'), [])
+        self.assertTrue(IE.copy_date_errors('Easter morning, and the tomb is open.', '2027-06-01T12:00:00-05:00'))
+
+    def test_selector_never_picks_held_manual_unapproved_or_out_of_season(self):
+        # the regression ChatGPT found: a held painting chosen by the dry run because the caller allowed it
+        everything = set(self.st.scenes)
+        got = set()
+        for d in range(1, 60):
+            t = (dt.date(2027, 1, 4) + dt.timedelta(days=d)).isoformat() + 'T19:30:00-06:00'
+            r = SEL.pick(self.st, 'tiktok', t, [], everything)
+            if r: got.add(r['art_id'])
+        self.assertTrue(got)
+        for bad in ('Held', 'Fresh', 'Baby', 'Crib', 'Star', 'Kite'): self.assertNotIn(bad, got)
+        tues = [SEL.pick(self.st, 'tiktok', '2027-01-19T19:30:00-06:00', [], {'Toast'}), SEL.pick(self.st, 'tiktok', '2027-01-20T19:30:00-06:00', [], {'Toast'})]
+        self.assertEqual([x and x['art_id'] for x in tues], ['Toast', None])
+        self.assertEqual(SEL.pick(self.st, 'tiktok', '2027-01-19T19:30:00-06:00', [], {'Crib'}, care_ok=True)['art_id'], 'Crib')
+
+    def test_pick_fails_closed(self):
+        self.assertIsNone(SEL.pick(self.st, 'tiktok', '2027-01-19T19:30:00-06:00', None))
+        self.assertIsNone(SEL.pick(self.st, 'tiktok', 'not a time', []))
+        self.assertIsNone(SEL.pick(self.st, 'tiktok', '2027-01-19T19:30:00-06:00', [], set()))
 
     def test_future_networks_are_disabled(self):
         nets = json.load(open(os.path.join(ROOT, 'content', 'networks.json')))['networks']
         self.assertTrue(nets and not any(n['enabled'] for n in nets.values()))
-        for ch in nets: self.assertIsNone(SEL.pick(self.st, ch, '2027-01-19T19:30:00-06:00', [], {'Lamp'}))
+        for ch in nets: self.assertIsNone(SEL.pick(self.st, ch, '2027-01-19T19:30:00-06:00', []))
+
+
+class Timeline(Base):
+    """The FINAL dated build, against committed history, the current pack and future reservations (a temp repo root)."""
+    def setUp(self):
+        super().setUp(); self.root = os.path.join(self.tmp, 'repo')
+        for d in ('content/packs', 'content/schedules'): os.makedirs(os.path.join(self.root, d))
+        json.dump({'pack': 'R', 'reserve': True, 'posts': []}, open(os.path.join(self.root, 'content', 'reserve.json'), 'w'))
+
+    def spec_(self, sid, art='Lamp', track='Lamp', ref=None, guide=GUIDE):
+        s = spec(id=sid, art_id=art, track=track, guide=guide)
+        if ref: s['tt']['verse'] = dict(text='x', ref=ref)
+        else: s['tt'].pop('verse', None)
+        return s
+
+    def post(self, pid, ch, when, media, guide=GUIDE):
+        return dict(id=pid, channel=ch, when=when, media=media, link=f'https://worshiproom.com/guides/{guide}')
+
+    def write(self, name, posts, illustrated=(), videos=(), pulled=()):
+        json.dump(dict(pack=name, template=4, posts=posts, illustrated=list(illustrated), videos=list(videos)),
+                  open(os.path.join(self.root, 'content', 'packs', f'{name}.json'), 'w'))
+        json.dump([dict(id=p['id'], channel=p['channel'], when=p['when'], pulled=p['id'] in pulled) for p in posts],
+                  open(os.path.join(self.root, 'content', 'schedules', f'{name}.json'), 'w'))
+
+    def cur(self, posts, specs, videos=()):
+        return dict(pack='2027-W04', template=4, posts=posts, illustrated=list(specs), videos=list(videos))
+
+    def errs(self, pack): return IT.spacing_errors(pack, self.st, self.root)
+
+    def test_painting_35_days_same_channel_and_5_across(self):
+        self.write('2027-W01', [self.post('h-ig', 'instagram', '2027-01-05T12:00:00-06:00', 'old')], [self.spec_('old')])
+        p = self.cur([self.post('n-ig', 'instagram', '2027-01-26T12:00:00-06:00', 'new', 'prayer-for-guidance')], [self.spec_('new', guide='prayer-for-guidance')])
+        self.assertTrue(any('35+' in e for e in self.errs(p)))
+        p = self.cur([self.post('n-tt', 'tiktok', '2027-01-07T19:30:00-06:00', 'new', 'prayer-for-guidance')], [self.spec_('new', guide='prayer-for-guidance')])
+        self.assertTrue(any('across channels' in e for e in self.errs(p)))
+        p = self.cur([self.post('n-tt', 'tiktok', '2027-01-26T19:30:00-06:00', 'new', 'prayer-for-guidance')], [self.spec_('new', guide='prayer-for-guidance')])
+        self.assertEqual(self.errs(p), [])
+
+    def test_future_reservations_count(self):
+        self.write('2027-W06', [self.post('f-ig', 'instagram', '2027-02-09T12:00:00-06:00', 'later')], [self.spec_('later')])
+        p = self.cur([self.post('n-ig', 'instagram', '2027-01-26T12:00:00-06:00', 'new', 'prayer-for-guidance')], [self.spec_('new', guide='prayer-for-guidance')])
+        self.assertTrue(any('2027-W06' in e for e in self.errs(p)))
+
+    def test_pulled_history_does_not_count(self):
+        self.write('2027-W01', [self.post('h-ig', 'instagram', '2027-01-05T12:00:00-06:00', 'old')], [self.spec_('old')], pulled={'h-ig'})
+        p = self.cur([self.post('n-ig', 'instagram', '2027-01-26T12:00:00-06:00', 'new', 'prayer-for-guidance')], [self.spec_('new', guide='prayer-for-guidance')])
+        self.assertEqual(self.errs(p), [])
+
+    def test_guide_14_days_same_channel_against_legacy(self):
+        self.write('2027-W03', [self.post('l-ig', 'instagram', '2027-01-20T12:00:00-06:00', 'v1')], videos=[dict(id='v1', verify=[['ISA', 41, 10, 10]])])
+        p = self.cur([self.post('n-ig', 'instagram', '2027-01-26T12:00:00-06:00', 'new', 'what-to-pray-when-you-cant-sleep')],
+                     [self.spec_('new', art='Dawn', track='Dawn')])
+        self.assertTrue(any('guide' in e for e in self.errs(p)))
+
+    def test_melody_family_follows_the_soundtrack_substitution(self):
+        self.write('2027-W03', [self.post('h-tt', 'tiktok', '2027-01-20T19:30:00-06:00', 'old')], [self.spec_('old', art='Dawn', track='Lamp', guide='prayer-for-guidance')])
+        swap = self.cur([self.post('n-tt', 'tiktok', '2027-01-26T19:30:00-06:00', 'new', 'bible-verses-about-peace')],
+                        [self.spec_('new', art='Bell', track='Bell', guide='bible-verses-about-peace')])   # Bell's own mix shares f-Lamp
+        self.assertTrue(any('melody family f-Lamp' in e for e in self.errs(swap)))
+        fixed = self.cur([self.post('n-tt', 'tiktok', '2027-01-26T19:30:00-06:00', 'new', 'bible-verses-about-peace')],
+                         [self.spec_('new', art='Bell', track='Toast', guide='bible-verses-about-peace')])  # swapped to another family
+        self.assertEqual(self.errs(fixed), [])
+        pin = self.cur([self.post('n-pin', 'pinterest', '2027-01-26T20:00:00-06:00', 'new', 'bible-verses-about-peace')],
+                       [self.spec_('new', art='Bell', track='Bell', guide='bible-verses-about-peace')])
+        self.assertEqual(self.errs(pin), [])   # silent pins are exempt
+
+    def test_scripture_42_days_any_channel_by_overlap(self):
+        self.write('2026-W51', [self.post('l-pin', 'pinterest', '2026-12-20T20:00:00-06:00', 'v1', 'bible-verses-about-peace')],
+                   videos=[dict(id='v1', verify=[['PSA', 4, 7, 8]])])
+        p = self.cur([self.post('n-tt', 'tiktok', '2027-01-19T19:30:00-06:00', 'new')], [self.spec_('new', ref='Psalm 4:8')])
+        self.assertTrue(any('Scripture' in e for e in self.errs(p)))
+        p = self.cur([self.post('n-tt', 'tiktok', '2027-02-02T19:30:00-06:00', 'new')], [self.spec_('new', ref='Psalm 4:8')])
+        self.assertEqual(self.errs(p), [])
+        p = self.cur([self.post('n-tt', 'tiktok', '2027-01-19T19:30:00-06:00', 'new')], [self.spec_('new', ref='Psalm 4:6')])
+        self.assertEqual(self.errs(p), [])
+
+    def test_current_pack_posts_check_each_other(self):
+        a, b = self.spec_('a', ref='Psalm 4:8'), self.spec_('b', guide='prayer-for-guidance')
+        p = self.cur([self.post('a-tt', 'tiktok', '2027-01-26T19:30:00-06:00', 'a'),
+                      self.post('b-ig', 'instagram', '2027-01-28T12:00:00-06:00', 'b', 'prayer-for-guidance'),
+                      self.post('l-pin', 'pinterest', '2027-01-29T20:00:00-06:00', 'v1', 'bible-verses-about-peace')], [a, b],
+                     videos=[dict(id='v1', verify=[['PSA', 4, 8, 8]])])
+        e = self.errs(p)
+        self.assertTrue(any('across channels' in x for x in e), e)       # same painting 2 days apart
+        self.assertTrue(any(x.startswith('l-pin') and 'Scripture' in x for x in e), e)   # the legacy post in this pack too
+
+    def test_reserve_used_counts(self):
+        json.dump({'pack': 'R', 'reserve': True, 'posts': [], 'videos': [dict(id='rv', verify=[['PSA', 4, 8, 8]])]},
+                  open(os.path.join(self.root, 'content', 'reserve.json'), 'w'))
+        json.dump([dict(id='reserve-tt-01@2027-01-21', channel='tiktok', when='2027-01-21T19:30:00-06:00', media='rv',
+                        link='https://worshiproom.com/guides/x')], open(os.path.join(self.root, 'content', 'schedules', 'reserve-used.json'), 'w'))
+        p = self.cur([self.post('n-ig', 'instagram', '2027-01-26T12:00:00-06:00', 'new')], [self.spec_('new', ref='Psalm 4:8')])
+        p['illustrated'][0]['ig']['verse'] = dict(text='x', ref='Psalm 4:8')
+        self.assertTrue(any('reserve-used' in e for e in self.errs(p)))
+
+    def test_legacy_only_pack_is_untouched(self):
+        p = dict(pack='2027-W04', posts=[self.post('l', 'tiktok', '2027-01-26T19:30:00-06:00', 'v1')], videos=[dict(id='v1', verify=[['PSA', 4, 8, 8]])])
+        self.assertEqual(self.errs(p), [])
+
+    def test_pick_then_substitute_is_rechecked(self):
+        # the selector's pick is spacing-clean; a later swap of the soundtrack into a recent family is caught by the build
+        self.write('2027-W03', [self.post('h-tt', 'tiktok', '2027-01-20T19:30:00-06:00', 'old')], [self.spec_('old', art='Dawn', track='Lamp', guide='prayer-for-guidance')])
+        hist = [dict(channel='tiktok', when='2027-01-20T19:30:00-06:00', art_id='Dawn', guide='prayer-for-guidance', family='f-Lamp')]
+        r = \
+            SEL.pick(self.st, 'tiktok', '2027-01-26T19:30:00-06:00', hist)
+        self.assertIsNotNone(r); self.assertNotIn(r['family'], ('f-Lamp',))
+        s = self.spec_('new', art=r['art_id'], track='Lamp', guide=r['guide'])
+        p = self.cur([self.post('n-tt', 'tiktok', '2027-01-26T19:30:00-06:00', 'new', r['guide'])], [s])
+        self.assertTrue(any('melody family' in e for e in self.errs(p)))
 
 
 class DraftPath(Base):

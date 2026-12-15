@@ -1,7 +1,7 @@
 """Checks for illustrated specs and posts. Every rule here is additive to tools/build.py's existing checks, never a substitute.
 
 A spec is one painting used once, with words per placement:
-  {id, art_id, track, guide, purpose, desired_response, care_reviewed?, occasion_window?, flags_cleared?, source_concept?,
+  {id, art_id, track, guide, purpose, desired_response, care_reviewed?, manual_pick?, flags_cleared?, source_concept?,
    tt|ig|pin: {label, hook|title, body, body_kind ('prayer'|'reflection'|'instruction'), close?, verse?: {text, ref, verify}},
    posts: {tt|ig|pin: {caption, alt, title?, board?}}}
 """
@@ -35,6 +35,34 @@ def ref_to_verify(ref):
     m = re.fullmatch(r'(.+?) (\d+):(\d+)(?:[–-](\d+))?', ref.strip())
     if not m or m.group(1) not in BOOK: return None
     return [BOOK[m.group(1)], int(m.group(2)), int(m.group(3)), int(m.group(4) or m.group(3))]
+
+
+def disclosure_line():
+    """The words used where no native AI label can be sent (content/illustrated.json disclosure.fallback_line)."""
+    import json, os
+    cfg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'content', 'illustrated.json')))
+    return (cfg.get('disclosure') or {}).get('fallback_line')
+
+
+def caption_refs(text):
+    """Every Scripture reference written in a caption or title (e.g. "Psalm 27:14", "1 John 4:9", "Psalm 23:1-3"), as verify
+    lists. Quoting a verse in a caption is a use of it, so these count for the 42-day rule and the WEB quote check."""
+    names = '|'.join(sorted((re.escape(b) for b in BOOK), key=len, reverse=True))
+    out = []
+    for m in re.finditer(r'(?<![\w])(' + names + r') (\d+):(\d+)(?:[–-](\d+))?', text or ''):
+        out.append([BOOK[m.group(1)], int(m.group(2)), int(m.group(3)), int(m.group(4) or m.group(3))])
+    return out
+
+
+def spec_verses(spec, place=None):
+    """All verses a spec uses on one placement (or all): its on-screen verse plus every reference in its caption and title."""
+    out = []
+    for pl in ([place] if place else ['tt', 'ig', 'pin']):
+        w = spec.get(pl) or {}
+        if w.get('verse') and ref_to_verify(w['verse'].get('ref', '')): out.append(ref_to_verify(w['verse']['ref']))
+        post = (spec.get('posts') or {}).get(pl) or {}
+        out += caption_refs(post.get('caption', '')) + caption_refs(post.get('title') or '')
+    return out
 
 
 def verse_errors(tag, v):
@@ -82,13 +110,12 @@ def spec_errors(store, spec, *, history=(), when=None, draft=False):
     if not scene: return [f'{tag}: unknown painting {art}']
     if track not in store.scenes: errs.append(f'{tag}: unknown soundtrack {track}')
     rv = (store.register.get(art) or {}).get('review', {})
-    if not draft and not store.approved(art): errs.append(f'{tag}: painting {art} is not approved (claude {rv.get("claude")}, owner {rv.get("owner")})')
-    if spec.get('guide') not in GUIDES: errs.append(f'{tag}: guide {spec.get("guide")} is not a current guide')
-    if scene.get('care') and not spec.get('care_reviewed'): errs.append(f'{tag}: {art} is a care painting; set care_reviewed after reading every line aloud')
-    if scene.get('occasion'):
-        win = spec.get('occasion_window')
-        if not win: errs.append(f'{tag}: {art} is tied to an occasion ({scene["occasion"]}); give occasion_window [from, to]')
-        elif when and not (win[0] <= when[:10] <= win[1]): errs.append(f'{tag}: {when[:10]} is outside the occasion window {win}')
+    from illustrated.eligibility import eligible
+    rot = (store.register.get(art) or {}).get('rotation') or {}
+    care = scene.get('care') or rot.get('mode') == 'care' or rot.get('care')
+    if care and not spec.get('care_reviewed'): errs.append(f'{tag}: {art} is a care painting; set care_reviewed after reading every line aloud')
+    ok, why = eligible(store, art, when, None, care_ok=bool(spec.get('care_reviewed')), manual=bool(spec.get('manual_pick')), draft=draft)
+    if not ok: errs.append(f'{tag}: {why}')
     for f in spec.get('source_flags', []):
         if f not in spec.get('flags_cleared', []): errs.append(f'{tag}: supplied draft flag not cleared: {f}')
     credit = store.credit(track) if track in store.scenes else None
@@ -124,6 +151,8 @@ def spec_errors(store, spec, *, history=(), when=None, draft=False):
             if not post.get('title') or len(post['title']) > 100: errs.append(f'{t}: Pinterest title missing or over 100 characters')
             if not cap or len(cap) > 500: errs.append(f'{t}: Pinterest description missing or over 500 characters')
             if post.get('board') not in BOARDS: errs.append(f'{t}: board must be one of {sorted(BOARDS)}')
+            line = disclosure_line()   # Pinterest has no Buffer AI flag: an honest line in the description, always
+            if line and line not in cap: errs.append(f'{t}: Pinterest description must carry the disclosure line "{line}"')
     if 'tt' in places and 'ig' in places:
         a, b = spec['tt'], spec['ig']
         if normal(a.get('hook')) == normal(b.get('hook')): errs.append(f'{tag}: Instagram needs its own opening line (same hook as TikTok)')
@@ -158,16 +187,3 @@ def repo_history(root, exclude=None):
                              place={'tiktok': 'tt', 'instagram': 'ig', 'pinterest': 'pin'}.get(r.get('channel')), spec=r.get('id')))
     return rows
 
-
-def check_when(errs, tag, spec, when, history, channel):
-    """Spacing for a dated post: same painting 35 days on a channel, 5 days across channels; occasion windows."""
-    from illustrated.select import ART_DAYS, CROSS_DAYS
-    d = dt.date.fromisoformat(when[:10])
-    win = spec.get('occasion_window')
-    if win and not (win[0] <= when[:10] <= win[1]): errs.append(f'{tag}: {when[:10]} is outside the occasion window {win}')
-    for h in history:
-        if h.get('art_id') != spec['art_id'] or not h.get('when'): continue
-        gap = abs((d - dt.date.fromisoformat(h['when'][:10])).days)
-        if gap < CROSS_DAYS: errs.append(f'{tag}: painting {spec["art_id"]} ran {gap} days earlier ({h["when"][:10]}, {h.get("channel")}); keep {CROSS_DAYS}+ days across channels')
-        elif gap < ART_DAYS and h.get('channel') == channel:
-            errs.append(f'{tag}: painting {spec["art_id"]} ran on this channel {gap} days earlier; keep {ART_DAYS}+ days')

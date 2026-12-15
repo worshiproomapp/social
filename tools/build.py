@@ -171,6 +171,7 @@ def illustrated_errors(pack, exps_running):
     bad = st.verify()
     if bad: return [f'illustrated store failed its hash check: {", ".join(bad[:5])}']
     if pack.get('template', 1) < 4: errs.append('illustrated specs need a template-4 pack')
+    from illustrated import eligibility as IE, timeline as IT
     hist = IC.repo_history(ROOT, exclude=pack.get('pack'))
     by = {s['id']: s for s in specs}
     for s in specs: errs += IC.spec_errors(st, s, history=hist, when=None, draft=False)
@@ -185,10 +186,14 @@ def illustrated_errors(pack, exps_running):
             for k in ('caption', 'alt', 'title', 'board'):
                 v = s['posts'][pl].get(k)
                 if v and p.get(k) != v: errs.append(f"{tag}: post {k} must equal its illustrated spec's checked {k}")
-            IC.check_when(errs, tag, s, p['when'], hist, p['channel'])
-            hist.append(dict(channel=p['channel'], when=p['when'], art_id=s['art_id']))
+            ok, why = IE.eligible(st, s['art_id'], p['when'], p['channel'], care_ok=bool(s.get('care_reviewed')), manual=bool(s.get('manual_pick')))
+            if not ok: errs.append(f'{tag}: {why}')
+            w = s[pl]; words = ' '.join(str(w.get(k) or '') for k in ('label', 'hook', 'title', 'body', 'close'))
+            words += ' ' + s['posts'][pl].get('caption', '') + ' ' + (s['posts'][pl].get('title') or '')
+            errs += [f'{tag}: {e}' for e in IE.copy_date_errors(words, p['when'])]
         elif x.get('name') in arms and x.get('arm') in arms[x['name']]:
             errs.append(f"{tag}: arm {x['arm']} of {x['name']} is the illustrated arm but its media is not an illustrated spec")
+    errs += IT.spacing_errors(pack, st, ROOT)
     return errs
 
 
@@ -271,10 +276,16 @@ def check(pack):
                     errs.append(f"{v['id']}: answer page not in the linked guide: “{b[:70]}”")
     for s_ in pack.get('lamplight', []):
         if s_.get('verify'): srcs[s_['id']] = passage(*s_['verify'])
+    if pack.get('illustrated'):  # their on-screen and caption verses are WEB sources for the caption quote check
+        from illustrated.checks import spec_verses as _sv
+        for s_ in pack['illustrated']:
+            vs = _sv(s_)
+            if vs: srcs[s_['id']] = ' '.join(passage(*v) for v in vs)
     allsrc = ' '.join(srcs.values())
     files = {v['id'] for v in pack['videos']} | {i['id'] for i in pack['images']} | {c['id'] for c in pack.get('carousels', [])} | {v['id'] for v in pack.get('payoff', []) + pack.get('lab', [])}
-    files |= {s_['id'] for s_ in pack.get('lamplight', [])}
+    files |= {s_['id'] for s_ in pack.get('lamplight', [])} | {s_['id'] for s_ in pack.get('illustrated', [])}
     payoff_ids = {v['id'] for v in pack.get('payoff', []) + pack.get('lab', [])} | {s_['id'] for s_ in pack.get('lamplight', []) if s_.get('place') in ('tt', 'ig')}
+    payoff_ids |= {s_['id'] for s_ in pack.get('illustrated', [])}   # illustrated tt/ig placements are 13 s Reels
     car_ids = {c['id'] for c in pack.get('carousels', [])}
     if pack.get('template', 1) >= 4:
         exps = {e['name']: e for e in REGISTRY['experiments'] if e['status'] == 'running'}

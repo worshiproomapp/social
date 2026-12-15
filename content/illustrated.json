@@ -4,10 +4,19 @@
   "creative_version": "illustrated-1",
   "note": "Painted masters (generated with AI through ChatGPT for Worship Room) with Worship Room's own words, type and light. OFF until the owner approves it. Turning it on also needs: a private art store reachable by the run (WR_ART_STORE), every painting used approved in its provenance register (review.claude = pass AND review.owner = approved), and a RUNNING experiment whose illustrated_arms names the arm. See content/illustrated.md.",
   "disclosure": {
-    "tiktok": "metadata.tiktok.isAiGenerated = true",
-    "instagram": "metadata.instagram.isAiGenerated = true",
-    "pinterest": "no Buffer flag exists; the PNG carries IPTC DigitalSourceType compositeWithTrainedAlgorithmicMedia in XMP, and the original master keeps its C2PA manifest in the store",
-    "caption": "none by default (owner decision; see the review pack)"
+    "tiktok": "metadata.tiktok.isAiGenerated = true (TikTok shows its AI-generated label; video posts only)",
+    "instagram": "metadata.instagram.isAiGenerated = true (Instagram shows its AI info label; mobile only)",
+    "pinterest": "no Buffer flag: the description carries fallback_line; the PNG also carries IPTC DigitalSourceType (Pinterest reads IPTC and runs its own classifier, so it may add an 'AI modified' label)",
+    "future_networks": "YouTube Shorts and X: their Buffer isAiGenerated flag. Facebook, Threads, Bluesky: no flag, so fallback_line in the text.",
+    "fallback_line": "Illustration made with AI.",
+    "verified": "Buffer create_post schema (isAiGenerated on tiktok, instagram, youtube, twitter; none on pinterest, facebook, threads, bluesky) and Buffer's help article, 2026-12-15. NOT verified live: whether Buffer's re-hosting keeps the Pin PNG's XMP, and how each label looks. The first painted Reel is checked after it publishes (get_post shows isAiGenerated; the label is visible on mobile).",
+    "caption": "no line on TikTok or Instagram while their native labels apply"
   },
-  "spacing_days": {"same_painting_same_channel": 35, "same_painting_any_channel": 5, "guide_same_channel": 14, "melody_family_same_channel": 10, "passage_any_channel": 42}
+  "spacing_days": {
+    "same_painting_same_channel": 35,
+    "same_painting_any_channel": 5,
+    "guide_same_channel": 14,
+    "melody_family_same_channel": 10,
+    "passage_any_channel": 42
+  }
 }

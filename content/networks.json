@@ -1,11 +1,48 @@
 {
   "note": "Future networks. Every entry stays disabled until the owner upgrades Buffer and connects the channel; tools/illustrated/select.py and the build refuse a disabled network. Placements reuse the existing renders; nothing new is rendered for them until enabled.",
   "networks": {
-    "youtube_shorts": {"enabled": false, "reuse": "tt", "aspect": "9:16", "max_seconds": 60, "ai_label": "YouTube 'altered or synthetic content' toggle is for realistic content; set per its guidance at activation", "notes": "title (100 chars) + description; the tt render with the ig caption register"},
-    "facebook": {"enabled": false, "reuse": "ig", "aspect": "9:16 Reels or 4:5", "ai_label": "Meta labels via C2PA/IPTC; same as Instagram", "notes": "Reels from the ig render"},
-    "threads": {"enabled": false, "reuse": "ig", "aspect": "4:5 or 9:16", "notes": "text-first: hook as the post, image or film attached"},
-    "bluesky": {"enabled": false, "reuse": "pin", "aspect": "any", "max_chars": 300, "notes": "alt text required on every image"},
-    "x": {"enabled": false, "reuse": "tt", "aspect": "9:16 or 16:9", "max_chars": 280, "notes": "lowest priority for this audience"},
-    "linkedin": {"enabled": false, "reuse": null, "notes": "not a fit for this content; listed only so it is never added by accident"}
+    "youtube_shorts": {
+      "enabled": false,
+      "reuse": "tt",
+      "aspect": "9:16",
+      "max_seconds": 60,
+      "ai_label": "Buffer metadata.youtube.isAiGenerated (YouTube shows an AI pill).",
+      "notes": "title (100 chars) + description; the tt render with the ig caption register"
+    },
+    "facebook": {
+      "enabled": false,
+      "reuse": "ig",
+      "aspect": "9:16 Reels or 4:5",
+      "ai_label": "No Buffer AI flag for Facebook: use the disclosure fallback line in the text.",
+      "notes": "Reels from the ig render"
+    },
+    "threads": {
+      "enabled": false,
+      "reuse": "ig",
+      "aspect": "4:5 or 9:16",
+      "notes": "text-first: hook as the post, image or film attached",
+      "ai_label": "No Buffer AI flag: fallback line in the text."
+    },
+    "bluesky": {
+      "enabled": false,
+      "reuse": "pin",
+      "aspect": "any",
+      "max_chars": 300,
+      "notes": "alt text required on every image",
+      "ai_label": "No Buffer AI flag: fallback line in the text."
+    },
+    "x": {
+      "enabled": false,
+      "reuse": "tt",
+      "aspect": "9:16 or 16:9",
+      "max_chars": 280,
+      "notes": "lowest priority for this audience",
+      "ai_label": "Buffer metadata.twitter.isAiGenerated (original posts only)."
+    },
+    "linkedin": {
+      "enabled": false,
+      "reuse": null,
+      "notes": "not a fit for this content; listed only so it is never added by accident"
+    }
   }
 }

@@ -32,8 +32,34 @@ Pages. Only finished renders of approved posts are published, like every other p
 
 `id`, `art_id`, `track` (the scene id whose mix to use: a soundtrack can be reassigned, and its credit goes with it),
 `guide`, `purpose`, optional `desired_response`, `return_of` (the spec it revisits), `care_reviewed` (required for care
-paintings), `occasion_window` [from, to] (required for occasion paintings), and `source_flags` / `flags_cleared` (when
-adapting a supplied draft).
+paintings), `manual_pick` (required, with `care_reviewed`, for a manual-only painting), and `source_flags` / `flags_cleared`
+(when adapting a supplied draft).
+
+## Eligibility: one rule (`tools/illustrated/eligibility.py`)
+
+The selector and the build gate call the same function, so no path skips it. A painting is usable at an instant only if:
+
+- both reviews approved it, and it isn't on hold (a hold binds even private drafts);
+- its rotation mode in the register allows it: `auto`; `care` (care topics, care-reviewed spec); `manual` (never picked
+  automatically); or `excluded`;
+- its season or weekday rule covers the post's local date in America/Chicago. Seasons can be fixed (they may wrap the new
+  year), Easter-relative or Advent-relative, with optional per-channel windows. Toast is Tuesday-only.
+
+An occasion painting without a rule is ineligible (fail closed). Date-specific copy is checked too: an occasion word
+(Christmas, Easter, back to school…) outside its window, or a weekday name that isn't the post's own Central-time weekday,
+is refused.
+
+## Spacing against the real timeline (`tools/illustrated/timeline.py`)
+
+The final dated build checks each illustrated post against:
+
+- every committed pack, including future packs (reservations), honoring pulls;
+- reserve posts already used;
+- the current pack's own posts, legacy ones included.
+
+It uses the final spec, so swaps are checked: the melody family follows the track actually used, and Scripture covers the
+on-screen verse plus every reference in the caption and title, matched by overlapping verses. A spec used on several
+channels with the same verse must keep those posts 42 days apart, so give each channel its own passage.
 
 Per placement (`tt`, `ig`, `pin`):
 
@@ -54,8 +80,19 @@ Per placement (`tt`, `ig`, `pin`):
 - **Sensitive paintings:** care paintings need `care_reviewed`, occasion paintings need a window, and supplied-draft flags
   must be cleared.
 - **No repeats:** hooks, bodies, captions and media are compared against history.
-- **Live gate:** the switch is on, the store's hashes match, the painting is approved by both reviews (`review.claude ==
-  pass` and `review.owner == approved`), and the post sits in a RUNNING experiment's `illustrated_arms` on its own channel.
+- **Live gate:** the switch is on, the store's hashes match, the painting is eligible (above), and the post sits in a
+  RUNNING experiment's `illustrated_arms` on its own channel.
+- **Pinterest disclosure:** a Pin description must carry the line in `content/illustrated.json` `disclosure.fallback_line`,
+  because Buffer has no AI flag for Pinterest.
+
+## When a slot can't be filled
+
+1. Try other suitable guides for the slot's topic.
+2. Then care paintings, if the topic is a care topic and the post will be care-reviewed.
+3. If still nothing, the slot becomes a current-look post with no experiment tag, the pack's `short` says why, and that
+   week's pair is left out of the read.
+
+Spacing, seasons and holds are never relaxed to fill a slot.
 
 ## Selection (`tools/illustrated/select.py`)
 
@@ -81,7 +118,9 @@ any output path inside the repository.
 ## Scheduling
 
 The same duplicate-safe loop (CLAUDE.md step 8). Illustrated items carry `ai_generated: true`: set TikTok
-`metadata.tiktok.isAiGenerated` and Instagram `metadata.instagram.isAiGenerated`. Pinterest has no Buffer flag.
+`metadata.tiktok.isAiGenerated` and Instagram `metadata.instagram.isAiGenerated`. Pinterest has no Buffer flag, so the description
+carries the disclosure line. After the first painted Reel publishes, confirm that `get_post` shows the flag and the label shows on
+mobile. If either is missing, stop and tell the owner.
 
 ## Rollback
 
