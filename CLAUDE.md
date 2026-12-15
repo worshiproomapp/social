@@ -76,6 +76,9 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
   Instagram (required: the Instagram render must differ). The quote is readable on frame 0; keep it to ~35 words or fewer.
   A post's channel picks the render: TikTok → `<id>-tt.mp4`, Instagram → `<id>-ig.mp4`, Pinterest → `<id>-pin.mp4` (2:3).
 - Experiments: posts carry `experiment` {name, arm} for the RUNNING experiment on their channel only (registry, not the pack).
+- Illustrated specs (`illustrated`, a list in a template-4 pack; fields, eligibility, spacing and disclosure in
+  `content/illustrated.md`): a post's `media` is the spec id, and the post repeats the spec's checked caption, alt, title and board.
+  Renders are `<id>-tt.mp4`, `<id>-ig.mp4` or `<id>-pin.png`, with `creative_version` `illustrated-1` and `ai_generated` true.
 - The Room specs (`lamplight`, a list in a template-4 pack; field shape, source records and claims in `content/lamplight.md`): a
   post's `media` is the spec id; the post repeats the spec's checked caption, alt, title and board; renders are
   `<id>-tt.mp4`, `<id>-ig.mp4` or `<id>-pin.png` with `thumbnail_ms` 0 and `creative_version` `lamplight-2`.
@@ -93,9 +96,13 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
 
 - Every post links to one guide from `content/guides.json` (the check enforces this). Rotate topics; don't repeat a passage used in the previous 6 weeks on any channel (check content/packs/).
 - Topic mix across each month (about 20 posts per channel): anxiety/fear/peace, grief/loneliness/healing (gentle), hope/strength/encouragement, God's love, prayer how-tos (how to pray, morning prayer, the Lord's Prayer, prayer journal, can't sleep), Bible reading (in a year, where to start, printable plans), Psalm 23/91, Jeremiah 29:11. Fit the season (Advent and Christmas in December, new-year reading plans in January, Easter in spring), but link to an existing guide.
-- Design: posts use the homepage's "Room in the Margin" look, built by `tools/render.py` from the app's own pieces: the hero galaxy (`assets/bg/`, rendered from the app's galaxy engine), the Parchment leaf with deckled edges and paper grain, Lora display type with one italic emphasis and a hand-drawn First Light underline, small tracked labels, the "Go deeper:" link line, and the script wordmark. Copy the field shape from `content/examples/template-v2.json`. Don't add new visual elements (no emoji, icons, gradients, stock photos, or AI imagery); the restraint is the brand. The
-  owner's 2026-12-15 exception for owner-supplied illustrations is private research only: no generated artwork enters a pack,
-  a preview, `media/` or this repository without his separate decision.
+- Design: posts use the homepage's "Room in the Margin" look, built by `tools/render.py` from the app's own pieces: the hero galaxy (`assets/bg/`, rendered from the app's galaxy engine), the Parchment leaf with deckled edges and paper grain, Lora display type with one italic emphasis and a hand-drawn First Light underline, small tracked labels, the "Go deeper:" link line, and the script wordmark. Copy the field shape from `content/examples/template-v2.json`. Don't add new visual elements (no emoji, icons, gradients, stock photos, or AI imagery); the restraint is the brand. One
+  exception, by the owner's decision (AP-2026-12-15): the individually approved Worship Room paintings in the private art store,
+  used only through `illustrated` specs as `content/illustrated.md` allows. Each painting must be approved by both reviews and
+  eligible on the post's date, and each post must sit in a RUNNING experiment's illustrated arm, with the platform AI label on
+  and the Pinterest disclosure line. The masters never enter this repository; only finished renders of approved posts go to
+  `media/`. No other generated imagery, synthetic presenters, artificial testimonials, voice imitation or imitation of
+  protected creative work.
 - Videos: `kicker` (short label, e.g. "When you can't sleep"), `hook` (shown big on frame 0; a short, plain question or promise) with `hook_em` (the one word or phrase in it that gets italic + the underline), optional `leadin` (an italic line on the paper, e.g. "For a mind that won't settle, a word to rest on:"), `pages` (verse chunks of ≤ ~24 characters each, one per line; optional prayer page with `"style": "prayer"` and a `label` such as "A prayer for tonight"), `go_deeper` (the guide's name as people would search it), and `music`: D (warm), F (slow night: sleep, grief), or G (open, hopeful). Aim for 20–30 seconds: one verse page, plus a prayer page only when the topic is prayer. Prayers must be Worship Room's own words (short, humble, no promises).
 - Images (Instagram 1080×1350, Pinterest 1000×1500): `kicker`, `headline` (for pins, the search query itself, e.g. "What to pray when you can't sleep.") with `headline_em`, optional `leadin`, `quote` + `ref` + `verify`, `go_deeper`, and `bg` (14000, 26000 or 38000: rotate the three galaxy stills). Keep quotes to ~45 words or fewer; use `size` to shrink the verse only when needed.
 - Captions: open with the question people actually search ("What does the Bible say about…?", "What to pray when…"), include the passage text, one or two sentences of reflection, "from Worship Room:" plus the guide path, and 3–4 relevant hashtags. Pinterest gets a keyword title (the search query), a description, alt text, and a board: "Prayers", "Bible Verses for Hard Days", or "Bible Study & Reading Plans".
@@ -106,7 +113,12 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
 Everything here is idempotent: rerunning any step after a failure is safe. Never call `create_post` outside step 8's loop.
 
 1. Attach and clone this repo (push access), `pip install --break-system-packages --no-deps tinysoundfont`, confirm `ffmpeg`,
-   Playwright and Chromium. Run `python3 tests/test_safety.py`, `python3 tests/test_identity.py` and `python3 tests/test_lamplight.py` (all must pass).
+   Playwright and Chromium. Run `python3 tests/test_safety.py`, `python3 tests/test_identity.py`, `python3 tests/test_lamplight.py`
+   and `python3 tests/test_illustrated.py` (all must pass). Then attach the PRIVATE art store `worshiproomapp/social-art` (add_repo,
+   read access), clone it to /home/claude/art, `export WR_ART_STORE=/home/claude/art`, and run
+   `python3 tools/illustrated/verify_store.py`. Write its one-line result in this run's log line. If the store can't be attached or
+   fails verification, build the current look only (no illustrated posts) and say so in step 11. Never copy anything from the
+   store into this repository.
 2. `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run (the Thursday recovery) holds it: stop and report nothing.
 3. Buffer: `get_account`; `list_channels`; `list_posts` status scheduled AND status sent since last Monday, saved together to
    `ops/buffer-<date>.json` (not committed; it holds captions only, no personal data). `list_posts` with `includeMetrics`
@@ -122,12 +134,22 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    weekday and time, split the favorable dates across arms, and never give every New Year resource to one arm. Write the
    lamplight specs per `content/lamplight.md`. If any condition fails, build the current look and log why. Never start a test
    that a prior read hasn't released (one running experiment per channel). Never move a challenger earlier than its window.
+   Illustrated (roadmap 2e, `content/illustrated.md`): for each planned experiment with `illustrated_arms` (today `ig-painted`),
+   read its `starts_after`. If every condition holds today (check each one and write the evidence in the log line), then in
+   this pack's commit: set its `status` to `running`, `since` to today and `start_week` to this pack id, and set
+   `content/illustrated.json` `"enabled": true`. Then fill the week exactly as its `weekday_plan` says (the build enforces it).
+   The painted arm uses reviewed specs from the store's `specs/` first, then new `illustrated` specs written for the week, with
+   paintings chosen by `tools/illustrated/select.py`. The control arm is the current approved Reel. If any condition fails,
+   build the current look and log why; the experiment waits for the first week whose build runs after its conditions hold,
+   and every later date moves with `start_week`. While it runs, apply its `monitoring` rules every week.
    Write `content/packs/<pack>.json`, filling each channel to its target minus what legacy packs already hold that week
    (`python3 tools/coverage.py ops/buffer-<date>.json` shows the counts). Then `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
 5. `python3 tools/build.py content/packs/<pack>.json` renders `media/<pack>/`, `previews/<pack>/`, `content/schedules/<pack>.json`, `build/<pack>/schedule.json`.
 6. QA (content/playbook.md "QA"): Read every PNG; pull frames at 0 s, 1.5 s, the midpoint and the last frame of every video
    and look at them scaled to 360 px wide (phone size). Fix and rebuild anything off. For lamplight renders, also run
-   `python3 tools/lamplight/qa.py media/<pack> /tmp/qa` and look at every sheet (`content/lamplight.md` "QA").
+   `python3 tools/lamplight/qa.py media/<pack> /tmp/qa` and look at every sheet (`content/lamplight.md` "QA"). For illustrated
+   renders, also look at the frames at 360 px and at the Instagram 3:4 grid crop. Before scheduling a pack with illustrated
+   posts, `tools/build.py --check` must pass on the WHOLE pack (illustrated and control posts, every channel).
 7. Commit media, previews, schedule, pack, ledger, reports and an empty write log (`{"intents": {}}`); push; wait 2 minutes for Pages (the sandbox can't reach
    github.io or the Pages API; Buffer's own fetch in step 8 is the check, with its retry).
 8. Schedule, duplicate-safe. The write log `content/schedules/<pack>.writes.json` (committed) carries `preview_live_at` and
@@ -170,7 +192,9 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    reviewable for weeks, so its `preview_live_at` stays empty). The next pack renders a replacement for each reserve item used (same 3 per channel).
 10. Commit, push, `python3 tools/lock.py release weekly-<pack>`.
 11. Final message (the push notification): only if something needs the owner (a blocker, auth, cost, privacy) or a post was
-    held/failed. Otherwise a 3-line summary: preview link, counts per channel, first post date. Append one line to
+    held/failed. While `ig-painted` runs: name any published painted Reel that has comments, so the owner can read them in the
+    app (Buffer shows counts, not text). After the first painted Reel publishes, confirm `get_post` shows `isAiGenerated`; if not,
+    pause per the experiment's monitoring rules and start with ACTION NEEDED. Otherwise a 3-line summary: preview link, counts per channel, first post date. Append one line to
     `ops/implementation-log.md` ("<date> weekly run: <pack>, n/n/n scheduled, reserve used: none").
 
 ## Thursday recovery (the second scheduled task)
@@ -178,7 +202,9 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
 Thursday 1:17 PM CT. Read-only unless something is wrong; it repairs instead of only reporting:
 1. Clone, `tools/lock.py acquire recovery-<date>` (exit 2 = a run is active: stop).
 2. `list_posts` → `python3 tools/coverage.py ... --plan` for this week and next.
-3. If next week's pack exists in the repo but isn't fully scheduled: run Weekly run step 8 for it with its write log. The
+3. If next week's pack exists in the repo but isn't fully scheduled: run Weekly run step 8 for it with its write log. (Scheduling
+   needs no art store: the renders are already in `media/`. Building a missing pack with illustrated posts needs it: attach and
+   verify the store as in Weekly run step 1, or drop those posts with a `short` note.) The
    window is measured from its `preview_live_at` (set as in step 8 if the log has none yet); reconcile moves or holds anything
    inside it, and held posts are noted in `"short"`. The review window is never skipped. Ambiguous writes from Wednesday
    are re-listed here; they are created only once reconcile confirms they don't exist.

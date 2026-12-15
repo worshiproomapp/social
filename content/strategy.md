@@ -16,7 +16,10 @@ and the private redesign report are history, not instructions.
    `tt-system` formally closed). Anything beyond those tests is a separate owner decision.
 3. Running tests: `tt-system` (TikTok) and `ig-render` (Instagram); rules in `content/experiments.json`. One running test per
    channel. A video-pin capability probe is planned for W02 (roadmap 2a).
-4. AI imagery stays out of every live post. The owner's 2026-12-15 illustrated-artwork exception is private research only.
+4. AI imagery stays out of every live post except owner-approved Worship Room paintings (AP-2026-12-15), used only in a
+   running experiment's illustrated arm under `content/illustrated.md`. First: `ig-painted` on Instagram, 4 weeks from the first
+   eligible week after `ig-room` closes (earliest W04; read 7 days after its last Reel). TikTok and Pinterest stay on their
+   current plans until their own tests close.
 5. Duplicate safety (2026-12-15): a post is identified by recorded id, media file or unique full caption; an earlier write
    whose identity is uncertain is never repeated automatically (`tools/reconcile.py`, `CLAUDE.md` step 8).
 6. Open investigations that do not change the plan by themselves: Pinterest distribution (`ops/pinterest-distribution.md`)

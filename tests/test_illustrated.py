@@ -416,5 +416,62 @@ class Scheduling(unittest.TestCase):
         self.assertEqual(r['to_create'], [])
 
 
+class WeekdayPlan(unittest.TestCase):
+    PLAN = {'tz': 'America/Chicago', 'A': {'painted': ['Tue', 'Thu'], 'control': ['Wed', 'Sat']},
+            'B': {'painted': ['Wed', 'Sat'], 'control': ['Tue', 'Thu']}, 'order': ['A', 'B', 'A', 'B']}
+    RUN = {'ig-painted': {'name': 'ig-painted', 'weekday_plan': PLAN, 'start_week': '2027-W04'}}
+
+    def p(self, i, when, arm): return dict(id=f'p{i}', media='m', when=when, experiment={'name': 'ig-painted', 'arm': arm})
+    def e(self, posts): return B.weekday_plan_errors({'posts': posts}, self.RUN)
+
+    def test_plan_is_balanced(self):
+        from collections import Counter
+        for arm in ('painted', 'control'):
+            c = Counter(d for w in self.PLAN['order'] for d in self.PLAN[w][arm]); self.assertEqual(set(c.values()), {2}, (arm, c))
+        self.assertEqual(Counter(d for w in self.PLAN['order'] for d in self.PLAN[w]['painted']),
+                         Counter(d for w in self.PLAN['order'] for d in self.PLAN[w]['control']))
+        reg = [x for x in json.load(open(os.path.join(ROOT, 'content', 'experiments.json')))['experiments'] if x['name'] == 'ig-painted'][0]
+        self.assertEqual(reg['weekday_plan']['order'], self.PLAN['order'])
+        for k in ('A', 'B'): self.assertEqual(reg['weekday_plan'][k], self.PLAN[k])
+
+    def test_week1_and_week2(self):
+        ok = [self.p(1, '2027-01-26T12:00:00-06:00', 'painted'), self.p(2, '2027-01-27T12:00:00-06:00', 'control'),
+              self.p(3, '2027-01-28T12:00:00-06:00', 'painted'), self.p(4, '2027-01-30T12:00:00-06:00', 'control'),
+              self.p(5, '2027-02-02T12:00:00-06:00', 'control'), self.p(6, '2027-02-03T12:00:00-06:00', 'painted')]
+        self.assertEqual(self.e(ok), [])
+        self.assertTrue(self.e([self.p(1, '2027-01-27T12:00:00-06:00', 'painted')]))     # Wed is control in week 1
+        self.assertTrue(self.e([self.p(1, '2027-01-26T12:00:00-06:00', 'control')]))     # Tue is painted in week 1
+
+    def test_outside_the_four_weeks_and_too_many(self):
+        self.assertTrue(self.e([self.p(1, '2027-02-23T12:00:00-06:00', 'painted')]))
+        self.assertTrue(self.e([self.p(1, '2027-01-19T12:00:00-06:00', 'painted')]))
+        three = [self.p(i, '2027-01-26T12:00:00-06:00', 'painted') for i in range(3)]
+        self.assertTrue(any('more painted' in x for x in self.e(three)))
+
+    def test_deferral_moves_every_date(self):
+        run = {'ig-painted': dict(self.RUN['ig-painted'], start_week='2027-W05')}
+        e = B.weekday_plan_errors({'posts': [self.p(1, '2027-02-02T12:00:00-06:00', 'painted')]}, run)   # W05 Tue is week 1 (A)
+        self.assertEqual(e, [])
+
+    def test_not_started_means_nothing_to_check(self):
+        run = {'ig-painted': dict(self.RUN['ig-painted'], start_week=None)}
+        self.assertEqual(B.weekday_plan_errors({'posts': [self.p(1, '2027-01-27T12:00:00-06:00', 'painted')]}, run), [])
+
+
+class StoreVerifier(Base):
+    def test_sums_catch_any_change(self):
+        import subprocess
+        root = os.path.join(self.tmp, 'store')
+        files = sorted(os.path.relpath(os.path.join(d, f), root) for d, _, fs in os.walk(root) for f in fs)
+        with open(os.path.join(root, 'SHA256SUMS'), 'w') as out:
+            for f in files: out.write(hashlib.sha256(open(os.path.join(root, f), 'rb').read()).hexdigest() + '  ' + f + '\n')
+        tool = os.path.join(ROOT, 'tools', 'illustrated', 'verify_store.py')
+        r = subprocess.run([sys.executable, tool, root], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertIn('verified', r.stdout)
+        open(os.path.join(root, 'catalog', 'scenes.json'), 'a').write(' ')
+        r = subprocess.run([sys.executable, tool, root], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1); self.assertIn('mismatch', r.stdout)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

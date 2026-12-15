@@ -157,6 +157,30 @@ def lamplight_errors(pack, exps_running):
     return errs
 
 
+def weekday_plan_errors(pack, exps_running):
+    """An experiment with a weekday_plan and a start_week (e.g. ig-painted) keeps each arm on its planned weekdays (Central
+    time), week by week in plan order, with at most the planned number of posts per arm, and only inside its weeks. Nothing
+    happens for packs whose posts belong to no such experiment."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    errs, count = [], {}
+    names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    for p in pack['posts']:
+        x = p.get('experiment') or {}; e = exps_running.get(x.get('name'))
+        if not e or not e.get('weekday_plan') or not e.get('start_week'): continue
+        plan = e['weekday_plan']; y, w = e['start_week'].split('-W')
+        monday = dt.date.fromisocalendar(int(y), int(w), 1)
+        day = dt.datetime.fromisoformat(p['when']).astimezone(ZoneInfo(plan.get('tz', 'America/Chicago'))).date()
+        i = (day - monday).days // 7; tag = p.get('id', p['media'])
+        if i < 0 or i >= len(plan['order']): errs.append(f"{tag}: {x['name']} runs {len(plan['order'])} weeks from {e['start_week']}; {day} is outside them"); continue
+        allowed = plan[plan['order'][i]].get(x.get('arm'), [])
+        if names[day.weekday()] not in allowed:
+            errs.append(f"{tag}: {x['name']} week {i + 1} puts {x.get('arm')} on {'/'.join(allowed)} (Central time), not {names[day.weekday()]}")
+        k = (x['name'], i, x.get('arm')); count[k] = count.get(k, 0) + 1
+        if count[k] > len(allowed): errs.append(f"{tag}: {x['name']} week {i + 1} has more {x.get('arm')} posts than its plan ({len(allowed)})")
+    return errs
+
+
 def illustrated_errors(pack, exps_running):
     """Illustrated (painted masters, creative_version illustrated-1) is OFF unless content/illustrated.json enables it AND
     WR_ART_STORE points at a verified private store AND every painting used is approved by Claude and the owner AND the post
@@ -349,6 +373,7 @@ def check(pack):
     errs += lamplight_errors(pack, running_now)
     if pack.get('lamplight') and pack.get('template', 1) < 4: errs.append('lamplight specs need a template-4 pack')
     errs += illustrated_errors(pack, running_now)
+    errs += weekday_plan_errors(pack, running_now)
     return errs
 
 

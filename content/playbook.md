@@ -2,7 +2,8 @@
 
 The look is the brand: the app's own galaxy, parchment leaves with deckled edges, Lora with one italic emphasis, the
 hand-drawn First Light ink, small tracked labels, the script wordmark. Nothing else: no emoji, icons, stock photos, AI imagery,
-new colors or decorative effects. Diversity comes from composition, hierarchy, pacing and motion, never from new ornaments.
+new colors or decorative effects (the one exception is the approved
+painted family in `content/illustrated.md`, which has its own look and rules). Diversity comes from composition, hierarchy, pacing and motion, never from new ornaments.
 Every format must pass the same test: would it look at home inside the Worship Room app?
 
 ## Principles (apply to every format)

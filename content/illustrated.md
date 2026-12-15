@@ -21,10 +21,33 @@ Three compositions from one spec (`tools/illustrated/compose.py`):
 Wide (5:4) and tall (9:16) paintings both work. Tall paintings are fit by width with an edge fade on TikTok and Pinterest,
 and cropped to their top square in the Instagram frame.
 
+## Status (AP-2026-12-15)
+
+Approved by the owner on 2026-12-15:
+
+- 49 paintings, each with its rotation rule. Feed is held; Toast runs on Tuesdays only (Central time).
+- The narrow exception, the disclosure approach, private storage, and the Instagram experiment `ig-painted`.
+
+The switch stays OFF until `ig-painted`'s `starts_after` holds at a Wednesday build (CLAUDE.md step 4). That build turns it on
+in the same commit.
+
+## Activation and monitoring
+
+- **Activation:** CLAUDE.md step 4. The art store must attach and verify (`tools/illustrated/verify_store.py`), and the whole
+  mixed pack must pass `--check`.
+- **Monitoring:** `content/experiments.json` → `ig-painted.monitoring`.
+  - An isolated objection to AI imagery is logged in `ops/ai-feedback.md` (date, post id, a paraphrase; never a handle, name or
+    quote), investigated, and the test continues.
+  - The test pauses for: recurring objections (2+ people during the test, or 3+ in 7 days); an objection that draws clear
+    agreement; any platform restriction; a disclosure failure; or a credible trust concern.
+  - Pausing means no new painted Reels and the owner told at once. Already-scheduled painted Reels are pulled only for a
+    disclosure failure, a platform restriction or a credible trust concern.
+
 ## Where the art lives
 
 The art lives in a private store outside this repo, named by `WR_ART_STORE`. It holds `masters/`, `audio/`, `fonts/`,
-`catalog/scenes.json` and `register/provenance.json`. The register holds one record per painting: hashes, the prompt and its
+`catalog/scenes.json`, `register/provenance.json`, `specs/` (reviewed specs ready to use) and `SHA256SUMS`. It is the PRIVATE
+repository `worshiproomapp/social-art`, cloned to /home/claude/art by the weekly run. The register holds one record per painting: hashes, the prompt and its
 source file, generator, C2PA presence, soundtrack and credit, and review state. Masters never enter this repo, `media/` or
 Pages. Only finished renders of approved posts are published, like every other post.
 
