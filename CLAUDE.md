@@ -93,8 +93,8 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    `python3 tools/analyze.py metrics/<date>.json --out content/reports/<date>.md`.
    First Wednesday of a month: also write `content/reports/<YYYY-MM>-review.md` (what ran, what was decided, what's next,
    external research: see "Research" below) and update `content/strategy.md` only from analyzer findings.
-4. Apply the next due step of `content/strategy.md` "Roadmap and gates" (e.g. the one video-pin test, the January
-   reading-plan format trial via the pack's `lab` list: families in `tools/lab.py`, plan readings checked against the guide).
+4. Apply the next due step of `content/strategy.md` "Roadmap and gates" (e.g. the one video-pin test once Phase 1 is
+   finished). Lab formats (`tools/lab.py`) stay out of live packs until they enter as an experiment arm (`content/playbook.md`).
    Write `content/packs/<pack>.json`, filling each channel to its target minus what legacy packs already hold that week
    (`python3 tools/coverage.py ops/buffer-<date>.json` shows the counts). Then `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
 5. `python3 tools/build.py content/packs/<pack>.json` renders `media/<pack>/`, `previews/<pack>/`, `content/schedules/<pack>.json`, `build/<pack>/schedule.json`.

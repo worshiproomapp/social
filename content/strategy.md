@@ -85,7 +85,8 @@ carousels are PAUSED, not abandoned: revisit when the account has 300+ followers
 people, or on 2027-03-01, with an `ig-carousel-revisit` test (cadence.json).
 
 **Pinterest:** fresh image pins; video pins after one is proven to publish through the Buffer MCP (then `pin-video`).
-Through January weight toward Bible in a year, printable plans and where to start (the printable-plan pin carried 119 of
+Through January weight toward Bible in a year, printable plans and where to start (the printable-plan pin, a pin created natively on
+Pinterest on Nov 10, held 163 of the November pins' 409 impressions at 34 days, measured Dec 14; it was 119 of 359 on Dec 7; it carried 119 of
 359 November impressions). Buffer's Pinterest "clicks" are Pin clicks (closeups), not site visits: never report them as visits.
 
 **YouTube** (channel created 2026-12-03: "Worship Room App", @worshiproomapp; YouTube rejected the name "Worship Room").
@@ -102,7 +103,8 @@ published. Their topics go to the front of the Pinterest queue, re-rendered in t
 2. **Scripture with context** (Psalm 23, Psalm 91, Jeremiah 29:11, Philippians 4:6-7). The verse, plus one sentence of context taken from our guide.
 3. **Real questions, plain answers** ("Is it a sin to feel anxious?", "Where should I start reading the Bible?"). Answers come from the
    guide text; `build.py` fails a carousel slide or answer page whose sentences are not in the linked guide.
-4. **Bible reading help** (in a year, where to start, the printable plan). The printable plan is the best Pinterest performer so far (26 impressions; small).
+4. **Bible reading help** (in a year, where to start, the printable plan). The printable plan is the best Pinterest performer so far (163 impressions at 34 days, measured 2026-12-14; the older "26" was
+   its count at about 9 days on 2026-11-19). Still one pin: an observation, not a finding.
 
 ## Experiments
 
@@ -121,8 +123,8 @@ Running: `tt-system` (TikTok), `ig-render` (Instagram). Planned: `pin-video` (af
 | Phase | Work | Gate to start | Gate to finish |
 |---|---|---|---|
 | 1 Basics | cadence 5/4/5, payoff-first, Instagram renders, reserve, safeguards, ledger | done 2026-12-07 | two weekly packs ship with no gap and no duplicates |
-| 2a Video-pin capability test | the W52 pack (built Dec 16) includes exactly ONE payoff pin video (`pin` render) on a guide not pinned in 14 days | Phase 1 finished or Dec 16, whichever is later | it shows `sent` with no error and impressions > 0 within 7 days; then set `pin-video` to running (1–2 video pins a week). If it errors, log why and keep image pins |
-| 2b January reading season | Bible in a year / printable plan / where to start weighted on Pinterest Dec 21 – Jan 17; the reading-plan preview format (`tools/lab.py` plan → port to formats.py) enters TikTok as one post a week, labeled as a new-format trial, not an experiment arm | Dec 16 pack | through Jan 17 |
+| 2a Video-pin capability test | the first weekly pack built after Phase 1 is finished includes exactly ONE payoff pin video (`pin` render) on a guide not pinned in 14 days. Phase 1 counts as finished only when two consecutive weekly packs (W51 and W52) are fully scheduled with every item matched by `tools/reconcile.py`, no duplicates, and `tools/coverage.py` showing both weeks at target or with a recorded `short` reason; so the earliest pack is W53 (built Dec 23), never W52. The current Buffer MCP schema lists Pinterest as "requires image", so the single create may be refused: that refusal is the capability result | Phase 1 finished (checked by the run that would add it) | it shows `sent` with no error and impressions > 0 within 7 days; then set `pin-video` to running (1–2 video pins a week). If it errors, log why and keep image pins |
+| 2b January reading season | Bible in a year / printable plan / where to start weighted on Pinterest Dec 21 – Jan 17; the TikTok reading-plan lab trial is ON HOLD (2026-12-14): a one-post-a-week labeled trial has no control and cannot produce evidence, and new formats wait for the owner's creative decision on the social redesign (lab work stays inactive by default). Pinterest topic weighting proceeds in the current look | Dec 16 pack (Pinterest weighting only) | through Jan 17 |
 | 2c Next experiments | when `tt-system` has a preliminary result: replicate it (4 more per arm); then start a single-variable follow-up (e.g. end card vs none) or `tt-format`. When `ig-render` has a result: `sendable` | analyzer output | replication agrees |
 | 3 Scale | apply replicated findings; Lent from Feb 10 and Easter Mar 28, 2027 with existing guides; lab formats one at a time as experiment arms | at least one replicated finding | spring |
 | 4 Pre-launch | Buffer upgrade is the owner's decision (YouTube Shorts, first comments, larger queue); launch-week plan | owner approves the cost | launch |

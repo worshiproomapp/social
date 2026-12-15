@@ -33,7 +33,8 @@ Every format must pass the same test: would it look at home inside the Worship R
 | Feature preview | A careful look at a real, shipped Worship Room screen (Daily Hub verse, a reading plan day), labeled "coming mid-2027" | Idea; needs a screen capture source and must never show unshipped features or features we don't mention (see brand rules) | |
 | Peaceful audiovisual | 30–60 s of the galaxy drifting with one verse and the original piano, for sleep topics | Idea (needs an ear: see Audio) | |
 
-A new family enters packs only as an experiment arm on its channel, after `tt-system` (or the channel's running experiment)
+Precedence (resolved 2026-12-14): this rule wins over any roadmap row; a new family or format never enters a live pack as a
+standalone "trial". A new family enters packs only as an experiment arm on its channel, after `tt-system` (or the channel's running experiment)
 concludes, and only once its prototype has passed QA below. Order of trial: plan preview (January, Pinterest + TikTok),
 memorize (TikTok), cinematic (Instagram), then the ideas.
 
