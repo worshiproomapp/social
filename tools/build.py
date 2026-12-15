@@ -19,6 +19,8 @@ GUIDES = json.load(open(os.path.join(ROOT, 'content', 'guides.json')))
 GUIDE_URLS = {g['url'] for g in GUIDES}
 PREVIEW_BASE = 'https://worshiproomapp.github.io/social/previews/'
 PURPOSES = ('discover', 'save', 'visit')  # reach new people · be saved/shared · send someone to the guide
+# optional, internal: the one response a post is written to earn (2026-12-14); never shown publicly, never required
+DESIRED = ('finish', 'replay', 'like', 'save', 'send', 'answer', 'answer-privately', 'follow', 'visit')
 CH = {'tiktok': 'tt', 'instagram': 'ig', 'pinterest': 'pin'}
 PLACE = {'tiktok': 'tt', 'instagram': 'ig', 'pinterest': 'pin'}   # payoff render per channel
 CADENCE = json.load(open(os.path.join(ROOT, 'content', 'cadence.json')))
@@ -80,7 +82,9 @@ def cadence_errors(pack):
     import datetime as dt, glob as _glob
     me = pack.get('pack') or pack.get('month')
     if str(me).startswith('YYYY') or pack.get('reserve'): return []  # placeholder dates (shape example, standby reserve)
-    posts = [(p['channel'], dt.datetime.fromisoformat(p['when']), guide_slug(p['link']), p.get('id', '?')) for p in pack['posts']]
+    own = os.path.join(ROOT, 'content', 'schedules', f'{me}.json')  # a post the owner pulled no longer occupies its week
+    pulled = {p['id'] for p in json.load(open(own)) if p.get('pulled')} if os.path.exists(own) else set()
+    posts = [(p['channel'], dt.datetime.fromisoformat(p['when']), guide_slug(p['link']), p.get('id', '?')) for p in pack['posts'] if p.get('id') not in pulled]
     other = []
     for f in _glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
         if os.path.basename(f)[:-5] in (me, 'reserve'): continue
@@ -198,6 +202,8 @@ def check(pack):
         if pack.get('template', 1) >= 3:
             if not p.get('id'): errs.append(f'{tag}: missing id')
             if p.get('purpose') not in PURPOSES: errs.append(f'{tag}: purpose must be one of {PURPOSES}')
+            if p.get('desired_response') is not None and p['desired_response'] not in DESIRED: errs.append(f'{tag}: desired_response must be one of {DESIRED}')
+            if p.get('series') is not None and (not isinstance(p['series'], str) or not p['series'].strip()): errs.append(f'{tag}: series must be a non-empty name')
             x = p.get('experiment')
             if x and (x.get('name') not in exps or x.get('arm') not in exps[x['name']]['arms']): errs.append(f'{tag}: unknown or not-running experiment/arm {x}')
             if x and pack.get('template', 1) >= 4 and exps.get(x.get('name'), {}).get('channel') != p['channel']:
@@ -306,6 +312,11 @@ def schedule_and_preview(pack, month):
                                                  for n, sl in enumerate(c['slides'], 1)])
         else:
             item.update(kind='image', url=base + p['media'] + '.png')
+        # what exactly the viewer saw: a creative-system version stamp (recoverable later even if the renderer changes)
+        if not item.get('creative_version'):
+            lab = next((x for x in pack.get('lab', []) if x['id'] == p['media']), None)
+            item['creative_version'] = (f"lab-{lab['family']}-1" if lab else
+                                        {'payoff': 'payoff-1'}.get(item.get('format'), {'video': 'current-1', 'carousel': 'carousel-1', 'image': 'image-1'}[item['kind']]))
         sched.append(item)
     json.dump(sched, open(os.path.join(bdir, 'schedule.json'), 'w'), indent=1, ensure_ascii=False)
     os.makedirs(os.path.join(ROOT, 'content', 'schedules'), exist_ok=True)  # committed: analyze.py joins metrics to it

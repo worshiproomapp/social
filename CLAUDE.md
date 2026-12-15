@@ -63,6 +63,9 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
   Instagram (required: the Instagram render must differ). The quote is readable on frame 0; keep it to ~35 words or fewer.
   A post's channel picks the render: TikTok → `<id>-tt.mp4`, Instagram → `<id>-ig.mp4`, Pinterest → `<id>-pin.mp4` (2:3).
 - Experiments: posts carry `experiment` {name, arm} for the RUNNING experiment on their channel only (registry, not the pack).
+- Optional (2026-12-14, internal only): `desired_response`, the one response the post is written to earn (`finish`, `replay`, `like`,
+  `save`, `send`, `answer`, `answer-privately`, `follow`, `visit`), and `series` (a recurring series name). `purpose` stays required.
+  The build stamps every schedule item with `creative_version` (e.g. `payoff-1`, `current-1`, `image-1`) so we can recover what each viewer saw.
 
 - Template 3 (set `"template": 3`): every post has a unique `id` (`<pack>-<tt|ig|pin>-<nn>`, it becomes `utm_content`), a `purpose`
   (`discover`, `save` or `visit`) and, when it is part of a test, an `experiment` `{name, arm}` declared in the pack's `experiments`
