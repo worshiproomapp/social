@@ -1,29 +1,48 @@
 """Duplicate-safe scheduling: compare what a pack intends with what Buffer actually holds.
 
     python3 tools/reconcile.py build/<pack>/schedule.json buffer.json [--record content/schedules/<pack>.json]
+                              [--writes content/schedules/<pack>.writes.json] [--now <ISO time of the listing>]
 
-buffer.json: the posts Buffer holds for these channels, saved as-is from `list_posts` (status scheduled AND sent,
-covering at least the pack's dates; a list of nodes or the raw {edges:[...]} answer, or several such files merged).
+buffer.json: the posts Buffer holds for these channels, saved as-is from `list_posts` (statuses scheduled, sending, sent,
+error, draft and needs_approval, covering at least the pack's dates; a list of nodes or the raw {edges:[...]} answer, or
+several such files merged).
 
-A post's durable identity is its own media: the asset URL basename on its channel (media filenames carry the pack
-and post, e.g. media/2026-W51/r-psalm-23-1-ig.mp4). A Buffer post matches a pack post when
-  1. its id is the buffer_id already recorded for that pack post, or
-  2. same channel and the same first asset basename, or
-  3. (Buffer re-hosts some media after publishing) same channel, same due minute AND the same caption opening.
-A time match alone never counts.
+Identity (2026-12-15). A Buffer post IS a pack post only on strong evidence, on the same channel:
+  1. its id is the buffer_id already recorded for that pack post ("recorded id"), or
+  2. its first asset has the pack post's media basename ("asset"; media filenames carry the pack and post), or
+  3. its full caption, normalized, equals the pack post's full caption, and that caption belongs to exactly one pack post
+     and exactly one Buffer post on the channel ("time+caption" at the same minute, "caption" if Buffer's time differs:
+     the post was moved, and it is never moved back).
+The old weak rule (same minute + caption opening) no longer matches anything by itself. It and two other signals now
+mark a pack post AMBIGUOUS instead, and an ambiguous post is never created automatically:
+  - a Buffer post on the channel shares the caption opening (within 7 days) or the due minute but not the full caption
+    (the owner may have edited it), or several Buffer posts or several pack posts compete for one caption;
+  - an earlier create for this post was sent and its answer is unknown (write log stage "create-sent"), and the log has
+    not yet confirmed absence: two listings at least 30 minutes apart, both after the create, both covering every status,
+    each without any unclaimed post on that channel created after the attempt began.
+A write log entry at stage "uploaded" (upload_asset done, create_post never called) or "refused" (Buffer answered with a
+definitive validation error, so nothing was created) does not block a create.
+
+Review window: with --writes holding `preview_live_at` (the time the pack's media was first fetched from GitHub Pages,
+which proves its previews were live), a post whose time is earlier than preview_live_at + veto_days is not created. It is
+moved to the first later default slot in the same ISO week on its channel that clears the window, has no other post that
+day, keeps the weekly cap and the guide gap ("moved"), or left out and reported ("window") when none exists.
 
 Output (JSON on stdout) and exit code:
-  matched      pack post id -> Buffer id (and how it matched)
-  to_create    pack posts with no Buffer post: safe to create
-  held         pack posts that once had a Buffer id that is gone: NEVER recreated automatically
-               (the owner may have pulled it, "pull #N"); reported instead
-  duplicates   pack posts matched by more than one Buffer post: delete the extras (newest first) after checking
-  exit 0 = consistent, 3 = duplicates found (resolve before creating anything)
-
-The weekly run calls this before every create_post, and again after any create_post whose answer was an error, a
-timeout, or anything ambiguous, so a create that succeeded but lost its answer is found instead of repeated.
+  matched      pack post id -> {buffer_id, how}
+  to_create    pack posts safe to create now (in order)
+  moved        pack post id -> {from, to, why}: create it at `to` (the window move) or record Buffer's time (owner move)
+  window       pack posts that cannot meet the review window this week: not created, noted in the pack's "short"
+  ambiguous    pack post id -> reason: NOT created; resolved by a later listing or by the owner
+  held         pack posts that once had a Buffer id that is gone: never recreated (the owner may have pulled it)
+  duplicates   pack post id -> extra Buffer ids, only when every copy matched on strong evidence: delete the extras
+  suspect      pack post id -> Buffer ids that look like copies on weak evidence only: reported, never deleted
+  exit 0 = consistent, 3 = deletable duplicates (resolve before creating anything)
 """
-import json, os, re, sys
+import datetime as dt, json, os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIRM_GAP = dt.timedelta(minutes=30)
+NEAR = dt.timedelta(days=7)
 
 
 def nodes_from(path):
@@ -44,65 +63,183 @@ def first_asset(item):
     return base(item['url'] if item.get('url') else item['images'][0]['url'])
 
 
+def norm(text):
+    return re.sub(r'\W+', ' ', (text or '').lower()).strip()
+
+
 def opening(text):
-    return re.sub(r'\W+', ' ', (text or '').lower())[:60].strip()
+    return norm(text)[:60].strip()
+
+
+def t(iso):
+    return dt.datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(dt.timezone.utc)
 
 
 def minute(iso):
-    import datetime as dt
-    return dt.datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M')
+    return t(iso).strftime('%Y-%m-%dT%H:%M')
 
 
-def reconcile(items, nodes):
+def reconcile(items, nodes, writes=None, now=None, cadence=None):
+    writes = writes or {}
+    log = writes.get('intents', {})
     by_id = {n['id']: n for n in nodes}
-    out = {'matched': {}, 'to_create': [], 'held': [], 'duplicates': {}}
-    for it in items:
-        ch = it['channel']
-        hits = []
+    out = {'matched': {}, 'to_create': [], 'moved': {}, 'window': [], 'ambiguous': {}, 'held': [], 'duplicates': {}, 'suspect': {}}
+    live = [it for it in items if not it.get('pulled')]
+
+    # caption ownership: a full caption counts as identity only when one pack post and one Buffer post (per channel) hold it
+    cap_items, cap_nodes = {}, {}
+    for it in live: cap_items.setdefault((it['channel'], norm(it.get('caption'))), []).append(it['id'])
+    for n in nodes: cap_nodes.setdefault((n.get('channelService'), norm(n.get('text'))), []).append(n['id'])
+
+    strong = {}
+    for it in live:
+        ch, hits = it['channel'], []
         if it.get('buffer_id') and it['buffer_id'] in by_id: hits.append((it['buffer_id'], 'recorded id'))
         fa = first_asset(it)
         for n in nodes:
             if n.get('channelService') != ch or any(h[0] == n['id'] for h in hits): continue
             a = assets_of(n)
             if a and a[0] == fa: hits.append((n['id'], 'asset'))
-            elif n.get('dueAt') and minute(n['dueAt']) == minute(it['when']) and opening(n.get('text')) == opening(it.get('caption')):
-                hits.append((n['id'], 'time+caption'))
-        if it.get('pulled'):
-            continue
-        if not hits:
-            (out['held'] if it.get('buffer_id') else out['to_create']).append(it['id'])
-        elif len(hits) == 1:
-            out['matched'][it['id']] = {'buffer_id': hits[0][0], 'how': hits[0][1]}
-        else:
+        key = (ch, norm(it.get('caption')))
+        if key[1] and len(cap_items.get(key, [])) == 1 and len(cap_nodes.get(key, [])) == 1:
+            for nid in cap_nodes[key]:
+                if any(h[0] == nid for h in hits): continue
+                n = by_id[nid]
+                same = n.get('dueAt') and minute(n['dueAt']) == minute(it['when'])
+                hits.append((nid, 'time+caption' if same else 'caption'))
+        strong[it['id']] = hits
+
+    claimed = {h[0] for hs in strong.values() for h in hs}
+    for it in live:
+        hits, ch = strong[it['id']], it['channel']
+        if hits:
             keep = next((h for h in hits if h[1] == 'recorded id'), None) or min(hits, key=lambda h: by_id[h[0]].get('createdAt', ''))
             out['matched'][it['id']] = {'buffer_id': keep[0], 'how': keep[1]}
-            out['duplicates'][it['id']] = [h[0] for h in hits if h[0] != keep[0]]
+            extra = [h[0] for h in hits if h[0] != keep[0]]
+            if extra: out['duplicates'][it['id']] = extra
+            n = by_id[keep[0]]
+            if n.get('dueAt') and minute(n['dueAt']) != minute(it['when']):
+                out['moved'][it['id']] = {'from': it['when'], 'to': n['dueAt'], 'why': 'Buffer holds a different time (owner or Buffer moved it); recorded, never moved back'}
+            continue
+        if it.get('buffer_id'):
+            out['held'].append(it['id']); continue
+        # weak signals: unclaimed posts on this channel that might be this one
+        weak = []
+        for n in nodes:
+            if n.get('channelService') != ch or n['id'] in claimed or not n.get('dueAt'): continue
+            near = abs(t(n['dueAt']) - t(it['when'])) <= NEAR
+            if near and opening(n.get('text')) and opening(n.get('text')) == opening(it.get('caption')):
+                weak.append((n['id'], 'same caption opening, different full caption'))
+            elif minute(n['dueAt']) == minute(it['when']) and norm(n.get('text')) != norm(it.get('caption')) and opening(n.get('text'))[:25] == opening(it.get('caption'))[:25]:
+                weak.append((n['id'], 'same minute, similar caption'))
+        key = (ch, norm(it.get('caption')))
+        if len(cap_items.get(key, [])) > 1 and cap_nodes.get(key):
+            out['ambiguous'][it['id']] = f'{len(cap_items[key])} pack posts share this caption and Buffer holds {len(cap_nodes[key])} post(s) with it'; continue
+        if len(cap_nodes.get(key, [])) > 1:
+            out['ambiguous'][it['id']] = f'{len(cap_nodes[key])} Buffer posts hold this exact caption'
+            out['suspect'][it['id']] = cap_nodes[key]; continue
+        if weak:
+            out['ambiguous'][it['id']] = '; '.join(f'{nid}: {why}' for nid, why in weak); continue
+        w = log.get(it['id'])
+        if w and w.get('stage') == 'create-sent':
+            began = t(w['at'])
+            fresh = [n['id'] for n in nodes if n.get('channelService') == ch and n['id'] not in claimed and n.get('createdAt') and t(n['createdAt']) >= began - dt.timedelta(minutes=5)]
+            checks = sorted(t(x) for x in w.get('absent_checks', []) if t(x) > began)
+            confirmed = len(checks) >= 2 and checks[-1] - checks[0] >= CONFIRM_GAP
+            if fresh:
+                out['ambiguous'][it['id']] = f'a create was sent at {w["at"]} with no answer, and unexplained post(s) appeared since: {", ".join(fresh)}'; continue
+            if not confirmed:
+                out['ambiguous'][it['id']] = f'a create was sent at {w["at"]} with no answer; absence not yet confirmed ({len(checks)} of 2 listings, 30+ minutes apart)'; continue
+        out['to_create'].append(it['id'])
+
+    # review window, measured from when the previews were actually live
+    pl = writes.get('preview_live_at')
+    if pl and out['to_create']:
+        cad = cadence or json.load(open(os.path.join(ROOT, 'content', 'cadence.json')))
+        earliest = t(pl) + dt.timedelta(days=cad.get('veto_days', 5))
+        keep = []
+        for iid in out['to_create']:
+            it = next(x for x in live if x['id'] == iid)
+            if t(it['when']) >= earliest: keep.append(iid); continue
+            slot = next_slot(it, live, nodes, cad, earliest)
+            if slot:
+                out['moved'][iid] = {'from': it['when'], 'to': slot, 'why': f'review window: previews live {pl}, earliest {earliest.isoformat(timespec="minutes")}'}
+                keep.append(iid)
+            else:
+                out['window'].append(iid)
+        out['to_create'] = keep
     return out
 
 
+def next_slot(it, items, nodes, cad, earliest):
+    """First later default slot in the same ISO week (America/Chicago) on the item's channel: clears the window, no other
+    post that day on the channel, weekly cap kept, guide gap kept."""
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo(cad.get('timezone', 'America/Chicago'))
+    ch = it['channel']; conf = cad['channels'][ch]
+    when = t(it['when']).astimezone(tz)
+    hh, mm = map(int, conf['time'].split(':'))
+    week = when.isocalendar()[:2]
+    def day_of(iso): return t(iso).astimezone(tz).date()
+    taken = {day_of(x['when']) for x in items if x['channel'] == ch and x['id'] != it['id']}
+    taken |= {day_of(n['dueAt']) for n in nodes if n.get('channelService') == ch and n.get('dueAt')}
+    in_week = [x for x in items if x['channel'] == ch and t(x['when']).astimezone(tz).isocalendar()[:2] == week]
+    gap = cad.get('guide_gap_days', 14)
+    for d in range(1, 7):
+        day = (when + dt.timedelta(days=d)).date()
+        cand = dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=tz)
+        if cand.isocalendar()[:2] != week: break
+        if cand < earliest or day in taken: continue
+        if len(in_week) > conf['per_week']: return None
+        g = it.get('guide')
+        if g and any(x.get('guide') == g and x['id'] != it['id'] and x['channel'] == ch and abs((t(x['when']) - cand).total_seconds()) < gap * 86400 for x in items):
+            continue
+        return cand.isoformat()
+    return None
+
+
 def record(sched_path, result):
-    """Write matched Buffer ids into the committed schedule (never removes a recorded id)."""
+    """Write matched Buffer ids (and the time Buffer holds) into the committed schedule; never removes a recorded id."""
     items = json.load(open(sched_path))
     for it in items:
         m = result['matched'].get(it['id'])
         if m and not it.get('buffer_id'): it['buffer_id'] = m['buffer_id']
+        mv = result['moved'].get(it['id'])
+        if mv and m: it['buffer_when'] = mv['to']
     json.dump(items, open(sched_path, 'w'), indent=1, ensure_ascii=False)
+
+
+def note_absence(writes_path, result, now):
+    """After a listing, add `now` as an absence check to every create-sent entry that stayed unmatched without fresh posts."""
+    if not now or not os.path.exists(writes_path): return
+    with open(writes_path) as f: w = json.load(f)
+    for iid, e in w.get('intents', {}).items():
+        if e.get('stage') == 'create-sent' and iid not in result['matched'] and 'unexplained' not in result['ambiguous'].get(iid, ''):
+            e.setdefault('absent_checks', [])
+            if now not in e['absent_checks']: e['absent_checks'].append(now)
+        if iid in result['matched']: e['stage'] = 'created'; e['buffer_id'] = result['matched'][iid]['buffer_id']
+    with open(writes_path, 'w') as f: json.dump(w, f, indent=1)
+
+
+def arg(name):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
 
 
 if __name__ == '__main__':
     items = json.load(open(sys.argv[1]))
+    flags = {arg(f) for f in ('--record', '--writes', '--now')}
     nodes = []
-    for p in [a for a in sys.argv[2:] if not a.startswith('--') and a != (sys.argv[sys.argv.index('--record') + 1] if '--record' in sys.argv else None)]:
+    for p in [a for a in sys.argv[2:] if not a.startswith('--') and a not in flags]:
         nodes += nodes_from(p)
-    # carry recorded ids from the committed schedule (the build's copy may predate them)
-    if '--record' in sys.argv:
-        sp = sys.argv[sys.argv.index('--record') + 1]
-        if os.path.exists(sp):
-            rec = {x['id']: x for x in json.load(open(sp))}
-            for it in items:
-                for k in ('buffer_id', 'pulled'):
-                    if rec.get(it['id'], {}).get(k): it[k] = rec[it['id']][k]
-    res = reconcile(items, nodes)
-    if '--record' in sys.argv: record(sys.argv[sys.argv.index('--record') + 1], res)
+    sp, wp, now = arg('--record'), arg('--writes'), arg('--now')
+    if sp and os.path.exists(sp):     # carry recorded ids from the committed schedule (the build's copy may predate them)
+        rec = {x['id']: x for x in json.load(open(sp))}
+        for it in items:
+            for k in ('buffer_id', 'pulled'):
+                if rec.get(it['id'], {}).get(k): it[k] = rec[it['id']][k]
+    writes = json.load(open(wp)) if wp and os.path.exists(wp) else {}
+    res = reconcile(items, nodes, writes, now)
+    if sp: record(sp, res)
+    if wp: note_absence(wp, res, now)
     print(json.dumps(res, indent=1))
     sys.exit(3 if res['duplicates'] else 0)

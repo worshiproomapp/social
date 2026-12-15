@@ -105,11 +105,14 @@ def cadence_errors(pack):
 
 
 REVIEW_DAYS = CADENCE.get('veto_days', 5)
+ALLOW = CADENCE.get('build_allowance_hours', 3)
 
 
 def review_window_errors(pack):
-    """The owner's review window: a post not yet in Buffer must publish at least veto_days full days (plus an hour for the
-    preview to go live) after this check runs. Posts already scheduled, pulled, or in the past are not re-judged."""
+    """The owner's review window, as planned: a post not yet in Buffer must publish at least veto_days full days plus
+    build_allowance_hours (render, QA, a rebuild, push, Pages) after this check runs. Posts already scheduled, pulled, or in
+    the past are not re-judged. The binding check comes later: tools/reconcile.py measures from the time the previews were
+    actually live (preview_live_at in the pack's write log) and moves or holds anything that falls inside."""
     import datetime as dt
     me = pack.get('pack') or pack.get('month')
     if str(me).startswith('YYYY') or pack.get('reserve'): return []
@@ -120,8 +123,8 @@ def review_window_errors(pack):
     for p in pack['posts']:
         w = dt.datetime.fromisoformat(p['when'])
         if p.get('id') in known or w < now: continue
-        if w < now + dt.timedelta(days=REVIEW_DAYS, hours=1):
-            errs.append(f"{p.get('id')}: {p['when']} is inside the {REVIEW_DAYS}-day review window (earliest {(now + dt.timedelta(days=REVIEW_DAYS, hours=1)).isoformat(timespec='minutes')}); move it later")
+        if w < now + dt.timedelta(days=REVIEW_DAYS, hours=ALLOW):
+            errs.append(f"{p.get('id')}: {p['when']} is inside the {REVIEW_DAYS}-day review window (earliest {(now + dt.timedelta(days=REVIEW_DAYS, hours=ALLOW)).isoformat(timespec='minutes')}); move it later")
     return errs
 
 

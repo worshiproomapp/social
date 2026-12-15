@@ -3,6 +3,8 @@
  "timezone": "America/Chicago",
  "effective_from": "2026-12-14",
  "veto_days": 5,
+ "build_allowance_hours": 3,
+ "guide_gap_days": 14,
  "buffer_queue_cap": 10,
  "channels": {
   "tiktok": {

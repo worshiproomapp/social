@@ -39,9 +39,13 @@ channel (`content/experiments.json`: at most one running experiment per channel)
 target on purpose (quality bar) says why in `"short": {"<channel>": "<why>"}`; the gap guard then leaves that week alone.
 Never pad with filler, near-duplicates, or a recycled image with a new caption.
 
-The review window is checked, not assumed: `tools/build.py --check` rejects any post not yet in Buffer that would publish less
-than 5 full days (plus an hour for the preview) after the check runs. A Wednesday build therefore can't use Monday 12:00 for a
-Reel: use Tuesday, or Monday after 3:00 PM.
+The review window is checked, not assumed, and measured from when the previews were actually live. At planning time,
+`tools/build.py --check` rejects any post not yet in Buffer that would publish less than 5 full days plus 3 hours
+(`build_allowance_hours`: render, QA, a rebuild, push, Pages) after the check runs, so a Wednesday build can't use Monday 12:00
+for a Reel: use Tuesday, or a Monday evening slot. At scheduling time the binding check uses `preview_live_at` (step 8): a post
+earlier than that plus 5 days is moved to the next later default slot in the same week that keeps the caps and guide gap, or
+held and reported, never created inside the window. Delayed builds, retries and recovery runs therefore move posts later,
+never shorten the window.
 
 The Room (`lamplight-2`, owner's decision 2026-12-15) is a limited challenger, never the default. It enters a pack only as the
 lamplight arm of a RUNNING experiment (`pin-paper`, `ig-room`, `tt-room`), and the check rejects it anywhere else. How to make
@@ -89,7 +93,9 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
 
 - Every post links to one guide from `content/guides.json` (the check enforces this). Rotate topics; don't repeat a passage used in the previous 6 weeks on any channel (check content/packs/).
 - Topic mix across each month (about 20 posts per channel): anxiety/fear/peace, grief/loneliness/healing (gentle), hope/strength/encouragement, God's love, prayer how-tos (how to pray, morning prayer, the Lord's Prayer, prayer journal, can't sleep), Bible reading (in a year, where to start, printable plans), Psalm 23/91, Jeremiah 29:11. Fit the season (Advent and Christmas in December, new-year reading plans in January, Easter in spring), but link to an existing guide.
-- Design: posts use the homepage's "Room in the Margin" look, built by `tools/render.py` from the app's own pieces: the hero galaxy (`assets/bg/`, rendered from the app's galaxy engine), the Parchment leaf with deckled edges and paper grain, Lora display type with one italic emphasis and a hand-drawn First Light underline, small tracked labels, the "Go deeper:" link line, and the script wordmark. Copy the field shape from `content/examples/template-v2.json`. Don't add new visual elements (no emoji, icons, gradients, stock photos, or AI imagery); the restraint is the brand.
+- Design: posts use the homepage's "Room in the Margin" look, built by `tools/render.py` from the app's own pieces: the hero galaxy (`assets/bg/`, rendered from the app's galaxy engine), the Parchment leaf with deckled edges and paper grain, Lora display type with one italic emphasis and a hand-drawn First Light underline, small tracked labels, the "Go deeper:" link line, and the script wordmark. Copy the field shape from `content/examples/template-v2.json`. Don't add new visual elements (no emoji, icons, gradients, stock photos, or AI imagery); the restraint is the brand. The
+  owner's 2026-12-15 exception for owner-supplied illustrations is private research only: no generated artwork enters a pack,
+  a preview, `media/` or this repository without his separate decision.
 - Videos: `kicker` (short label, e.g. "When you can't sleep"), `hook` (shown big on frame 0; a short, plain question or promise) with `hook_em` (the one word or phrase in it that gets italic + the underline), optional `leadin` (an italic line on the paper, e.g. "For a mind that won't settle, a word to rest on:"), `pages` (verse chunks of ≤ ~24 characters each, one per line; optional prayer page with `"style": "prayer"` and a `label` such as "A prayer for tonight"), `go_deeper` (the guide's name as people would search it), and `music`: D (warm), F (slow night: sleep, grief), or G (open, hopeful). Aim for 20–30 seconds: one verse page, plus a prayer page only when the topic is prayer. Prayers must be Worship Room's own words (short, humble, no promises).
 - Images (Instagram 1080×1350, Pinterest 1000×1500): `kicker`, `headline` (for pins, the search query itself, e.g. "What to pray when you can't sleep.") with `headline_em`, optional `leadin`, `quote` + `ref` + `verify`, `go_deeper`, and `bg` (14000, 26000 or 38000: rotate the three galaxy stills). Keep quotes to ~45 words or fewer; use `size` to shrink the verse only when needed.
 - Captions: open with the question people actually search ("What does the Bible say about…?", "What to pray when…"), include the passage text, one or two sentences of reflection, "from Worship Room:" plus the guide path, and 3–4 relevant hashtags. Pinterest gets a keyword title (the search query), a description, alt text, and a board: "Prayers", "Bible Verses for Hard Days", or "Bible Study & Reading Plans".
@@ -100,7 +106,7 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
 Everything here is idempotent: rerunning any step after a failure is safe. Never call `create_post` outside step 8's loop.
 
 1. Attach and clone this repo (push access), `pip install --break-system-packages --no-deps tinysoundfont`, confirm `ffmpeg`,
-   Playwright and Chromium. Run `python3 tests/test_safety.py` and `python3 tests/test_lamplight.py` (both must pass).
+   Playwright and Chromium. Run `python3 tests/test_safety.py`, `python3 tests/test_identity.py` and `python3 tests/test_lamplight.py` (all must pass).
 2. `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run (the Thursday recovery) holds it: stop and report nothing.
 3. Buffer: `get_account`; `list_channels`; `list_posts` status scheduled AND status sent since last Monday, saved together to
    `ops/buffer-<date>.json` (not committed; it holds captions only, no personal data). `list_posts` with `includeMetrics`
@@ -122,19 +128,33 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
 6. QA (content/playbook.md "QA"): Read every PNG; pull frames at 0 s, 1.5 s, the midpoint and the last frame of every video
    and look at them scaled to 360 px wide (phone size). Fix and rebuild anything off. For lamplight renders, also run
    `python3 tools/lamplight/qa.py media/<pack> /tmp/qa` and look at every sheet (`content/lamplight.md` "QA").
-7. Commit media, previews, schedule, pack, ledger and reports; push; wait 2 minutes for Pages (the sandbox can't reach
+7. Commit media, previews, schedule, pack, ledger, reports and an empty write log (`{"intents": {}}`); push; wait 2 minutes for Pages (the sandbox can't reach
    github.io or the Pages API; Buffer's own fetch in step 8 is the check, with its retry).
-8. Schedule, duplicate-safe. Loop:
-   a. `list_posts` (scheduled + sent since last Monday) → `ops/buffer-now.json`;
-      `python3 tools/reconcile.py build/<pack>/schedule.json ops/buffer-now.json --record content/schedules/<pack>.json`.
-   b. Exit 3 (duplicates): delete only the listed extra Buffer ids (they match an asset already scheduled), then go to a.
-   c. For the FIRST id in `to_create`: check the channel's queue is under 10, then `create_post` (mode customScheduled,
-      schedulingType automatic; field mapping below). Whatever the answer (success, error, timeout), go back to a. Never
-      retry a create without re-running a first: a create whose answer was lost shows up there as matched.
-   d. Stop when `to_create` is empty. `held` posts (a Buffer id that disappeared, e.g. pulled) are never recreated.
-   Media: the Buffer connector attaches media by asset id. Call `upload_asset` with the post's GitHub Pages media URL, wait
-   until it is ready (`list_assets`), then pass the id. An upload creates no post and may be repeated safely. Buffer may
-   re-host the file, so `tools/reconcile.py` also matches a post by due minute plus caption opening.
+8. Schedule, duplicate-safe. The write log `content/schedules/<pack>.writes.json` (committed) carries `preview_live_at` and
+   one entry per post: `{stage, at, asset_ids}`. Stages: `uploaded` (upload_asset done, create not called), `create-sent`
+   (create_post called, answer pending or lost), `created` (Buffer id known), `refused` (Buffer answered with a validation
+   error, so nothing was created). Write the entry BEFORE the call it describes, and commit and push the log after every
+   create attempt, so a run that dies mid-loop leaves the next run (or the Thursday recovery) the truth.
+   `preview_live_at`: the time of the first `upload_asset` from this pack's `media/<pack>/` that returned ready (Buffer
+   fetched it from Pages, which proves the commit and its previews are live). Set it once; never move it earlier.
+   Loop:
+   a. `list_posts` with status scheduled, sending, sent, error, draft and needs_approval, since last Monday →
+      `ops/buffer-now.json`; then `python3 tools/reconcile.py build/<pack>/schedule.json ops/buffer-now.json
+      --record content/schedules/<pack>.json --writes content/schedules/<pack>.writes.json --now <listing time, ISO UTC>`.
+   b. Exit 3 (`duplicates`, strong evidence only): delete only the listed extra Buffer ids, then go to a. `suspect` ids are
+      weak look-alikes: never delete them; report them.
+   c. For the FIRST id in `to_create`: check the channel's queue is under 10; `upload_asset` (log `uploaded`), wait until
+      ready (`list_assets`); log `create-sent`; `create_post` (mode customScheduled, schedulingType automatic; dueAt = the
+      `moved[id].to` time when reconcile moved it, else the item's time; field mapping below). Log the answer (`created`
+      with the id, or `refused` with the error text only when Buffer clearly rejected the request; a timeout or anything
+      unclear stays `create-sent`), push the log, and go back to a. Never retry a create without re-running a.
+   d. Stop when `to_create` is empty. Never create anything listed under `ambiguous`, `held` or `window`: an earlier write
+      whose identity is uncertain is resolved only by a later listing (reconcile clears it once two listings 30+ minutes
+      apart confirm nothing was created) or by the owner. Report every ambiguous, held, window or suspect post in step 11,
+      and add each `window` post to the pack's `"short"` with the reason.
+   Media: the Buffer connector attaches media by asset id. An upload creates no post and may be repeated safely. Buffer may
+   re-host the file, so reconcile also identifies a post by its full caption (unique on the channel), never by a caption
+   opening or a time alone; an owner's edits to a post's caption or time are respected and never undone.
    Field mapping: TikTok text = caption, video asset with `thumbnailOffset` = `thumbnail_ms` (carousel: `images` in order with
    `altText`). Instagram Reel: `metadata.instagram = {type: "reel", shouldShareToFeed: true}`. Pinterest:
    `metadata.pinterest = {boardServiceId, title, url: tracked_link}`, text = caption, image `altText` (video pin: video asset).
@@ -142,8 +162,9 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    If Buffer rejects a media URL, wait two minutes and loop again (max 3 times), then leave it in `to_create` and report it.
 9. Gap guard: `python3 tools/coverage.py ops/buffer-now.json --plan`. Append every proposed item (they are complete schedule
    items with ids like `reserve-tt-01@2026-12-17`) to `content/schedules/reserve-used.json`, commit and push, then schedule
-   them with the same loop as step 8, using `content/schedules/reserve-used.json` as the schedule file (media is already
-   live under `media/reserve/`). The next pack renders a replacement for each reserve item used (same 3 per channel).
+   them with the same loop as step 8, using `content/schedules/reserve-used.json` as the schedule file and
+   `content/schedules/reserve-used.writes.json` as its write log (media is already live under `media/reserve/` and has been
+   reviewable for weeks, so its `preview_live_at` stays empty). The next pack renders a replacement for each reserve item used (same 3 per channel).
 10. Commit, push, `python3 tools/lock.py release weekly-<pack>`.
 11. Final message (the push notification): only if something needs the owner (a blocker, auth, cost, privacy) or a post was
     held/failed. Otherwise a 3-line summary: preview link, counts per channel, first post date. Append one line to
@@ -154,8 +175,10 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
 Thursday 1:17 PM CT. Read-only unless something is wrong; it repairs instead of only reporting:
 1. Clone, `tools/lock.py acquire recovery-<date>` (exit 2 = a run is active: stop).
 2. `list_posts` → `python3 tools/coverage.py ... --plan` for this week and next.
-3. If next week's pack exists in the repo but isn't fully scheduled: run Weekly run step 8 for it, scheduling only posts dated
-   at least 5 days from now (earlier ones are dropped from the pack with `"short"` noted; the review window is never skipped).
+3. If next week's pack exists in the repo but isn't fully scheduled: run Weekly run step 8 for it with its write log. The
+   window is measured from its `preview_live_at` (set as in step 8 if the log has none yet); reconcile moves or holds anything
+   inside it, and held posts are noted in `"short"`. The review window is never skipped. Ambiguous writes from Wednesday
+   are re-listed here; they are created only once reconcile confirms they don't exist.
 4. If no pack exists for next week (the Wednesday run failed): run Weekly run steps 3–8 for posts dated 5+ days out.
 5. Then step 9 (gap guard) fills any remaining shortfall from the reserve, which is always reviewable at
    `previews/reserve/` at least 5 days before use.
