@@ -158,6 +158,9 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    Field mapping: TikTok text = caption, video asset with `thumbnailOffset` = `thumbnail_ms` (carousel: `images` in order with
    `altText`). Instagram Reel: `metadata.instagram = {type: "reel", shouldShareToFeed: true}`. Pinterest:
    `metadata.pinterest = {boardServiceId, title, url: tracked_link}`, text = caption, image `altText` (video pin: video asset).
+   Illustrated items (`ai_generated: true`, creative_version `illustrated-1`; OFF unless content/illustrated.json enables it):
+   TikTok `metadata.tiktok.isAiGenerated = true`, Instagram `metadata.instagram.isAiGenerated = true` (Pinterest has no Buffer
+   flag; the PNG carries IPTC DigitalSourceType in XMP). TikTok/Instagram captions already carry any soundtrack credit.
    Tags: pass `tagIds` from `content/buffer-tags.json` for the post's experiment arm (`<name>:<arm>`), and `reserve` for reserve posts.
    If Buffer rejects a media URL, wait two minutes and loop again (max 3 times), then leave it in `to_create` and report it.
 9. Gap guard: `python3 tools/coverage.py ops/buffer-now.json --plan`. Append every proposed item (they are complete schedule

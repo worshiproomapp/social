@@ -157,6 +157,41 @@ def lamplight_errors(pack, exps_running):
     return errs
 
 
+def illustrated_errors(pack, exps_running):
+    """Illustrated (painted masters, creative_version illustrated-1) is OFF unless content/illustrated.json enables it AND
+    WR_ART_STORE points at a verified private store AND every painting used is approved by Claude and the owner AND the post
+    sits in a RUNNING experiment's illustrated arm on its own channel. A pack without an `illustrated` key is untouched."""
+    specs = pack.get('illustrated')
+    if not specs: return []
+    from illustrated import store as IS, checks as IC
+    errs = []
+    if not IS.enabled(): return ['illustrated specs present but content/illustrated.json has "enabled": false (the redesign is not active)']
+    try: st = IS.open_store()
+    except Exception as e: return [f'illustrated store unavailable: {e}']
+    bad = st.verify()
+    if bad: return [f'illustrated store failed its hash check: {", ".join(bad[:5])}']
+    if pack.get('template', 1) < 4: errs.append('illustrated specs need a template-4 pack')
+    hist = IC.repo_history(ROOT, exclude=pack.get('pack'))
+    by = {s['id']: s for s in specs}
+    for s in specs: errs += IC.spec_errors(st, s, history=hist, when=None, draft=False)
+    arms = {n: set(e.get('illustrated_arms', [])) for n, e in exps_running.items()}
+    for p in pack['posts']:
+        x = p.get('experiment') or {}; tag = p.get('id', p['media'])
+        if p['media'] in by:
+            s = by[p['media']]; pl = PLACE[p['channel']]
+            if not s.get(pl): errs.append(f"{tag}: illustrated spec {s['id']} has no {pl} composition"); continue
+            if x.get('name') not in arms or x.get('arm') not in arms[x['name']]:
+                errs.append(f"{tag}: illustrated media may appear only in a RUNNING experiment's illustrated arm (got {x or 'no experiment'})")
+            for k in ('caption', 'alt', 'title', 'board'):
+                v = s['posts'][pl].get(k)
+                if v and p.get(k) != v: errs.append(f"{tag}: post {k} must equal its illustrated spec's checked {k}")
+            IC.check_when(errs, tag, s, p['when'], hist, p['channel'])
+            hist.append(dict(channel=p['channel'], when=p['when'], art_id=s['art_id']))
+        elif x.get('name') in arms and x.get('arm') in arms[x['name']]:
+            errs.append(f"{tag}: arm {x['arm']} of {x['name']} is the illustrated arm but its media is not an illustrated spec")
+    return errs
+
+
 def check(pack):
     errs = []
     srcs = {}
@@ -302,6 +337,7 @@ def check(pack):
     running_now = {e['name']: e for e in REGISTRY['experiments'] if e['status'] == 'running'}
     errs += lamplight_errors(pack, running_now)
     if pack.get('lamplight') and pack.get('template', 1) < 4: errs.append('lamplight specs need a template-4 pack')
+    errs += illustrated_errors(pack, running_now)
     return errs
 
 
@@ -331,6 +367,14 @@ def build(pack, month):
                     r = render_post(s_, pl, out, page); s_['_render'] = r
                     if r['errors']: raise SystemExit(f"lamplight render failed for {s_['id']}: {r['errors']}")
         b.close()
+    if pack.get('illustrated'):  # gated by illustrated_errors in check(): enabled, verified store, approved paintings
+        from illustrated import store as IS, compose as IC
+        st = IS.open_store()
+        for s_ in pack['illustrated']:
+            s_['_renders'] = {}
+            for pl in sorted(places.get(s_['id'], ())):
+                path = os.path.join(out, f"{s_['id']}-{pl}." + ('png' if pl == 'pin' else 'mp4'))
+                s_['_renders'][pl] = IC.pin(st, s_, path) if pl == 'pin' else IC.film(st, s_, pl, path)
     sil = os.path.join(out, '_silent')
     for v in pack['videos']:
         tl = json.load(open(os.path.join(sil, v['id'] + '.timeline.json')))
@@ -368,7 +412,14 @@ def schedule_and_preview(pack, month):
         item['id'] = pid
         item['tracked_link'] = utm(p['link'], p['channel'], month, pid, item['guide'])
         lls = {x['id']: x for x in pack.get('lamplight', [])}
-        if p['media'] in lls:
+        ills = {x['id']: x for x in pack.get('illustrated', [])}
+        if p['media'] in ills:
+            sp = ills[p['media']]; pl = PLACE[p['channel']]; r = (sp.get('_renders') or {}).get(pl, {})
+            if pl == 'pin': item.update(kind='image', format='illustrated', placement=pl, url=f"{base}{p['media']}-pin.png")
+            else: item.update(kind='video', format='illustrated', placement=pl, url=f"{base}{p['media']}-{pl}.mp4",
+                              thumbnail_ms=r.get('thumbnail_ms', 0), seconds=r.get('seconds', 13), track=sp['track'])
+            item.update(creative_version='illustrated-1', ai_generated=True, art_id=sp['art_id'])
+        elif p['media'] in lls:
             sp = lls[p['media']]; pl = sp['place']
             if pl == 'pin': item.update(kind='image', format='lamplight', placement=pl, url=f"{base}{p['media']}-pin.png")
             else: item.update(kind='video', format='lamplight', placement=pl, url=f"{base}{p['media']}-{pl}.mp4", thumbnail_ms=0, seconds=sp.get('seconds'))
