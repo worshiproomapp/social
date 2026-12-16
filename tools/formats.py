@@ -72,7 +72,7 @@ h1.display{{font-size:{hp}px;line-height:1.05}}
 .foot{{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}}
 .deeper{{font-size:{fp}px;line-height:1.3}}
 .wordmark{{font-size:{wp}px;white-space:nowrap}}
-#emw{{position:relative}}
+#emw{{position:relative;white-space:nowrap}}
 #hl{{position:absolute;left:-3%;bottom:-.14em;width:106%;height:.36em}}
 </style></head><body><div id=scrim></div><div id=wrap>{body}</div>
 <script>

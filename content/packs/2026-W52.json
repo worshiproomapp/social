@@ -1,0 +1,243 @@
+{
+ "pack": "2026-W52",
+ "template": 4,
+ "note": "Week of Dec 21–27, 2026 (Christmas week). The December monthly pack already holds TikTok 2 (Dec 23 Luke 2, Dec 27 Bible-in-a-year carousel), Instagram 2 (Dec 21, Dec 25 Reels, ig-render identical arm) and Pinterest 2 (Dec 22 hope, Dec 24 prayer journal) this week, so this pack adds TikTok 3, Instagram 2, Pinterest 3 to reach 5/4/5. TikTok: 1 current-system video (tt-system current arm: a prayer for guidance before the new year) and 2 payoff-first videos (hope; where to start reading); Instagram: 2 Reels, each its own Instagram render (ig-render arm); Pinterest: 3 fresh image pins, 2 of them reading pins for the January reading season (roadmap 2b: Bible in a year, where to start) plus God's love (John 3:16) for Christmas week, each on a guide not pinned in 14+ days. No passage used in the previous 6 weeks. Roadmap: 2a (video-pin test) is not due (earliest W53, after W51 and W52 are both clean); 2b Pinterest reading weighting starts here. Analyzer (content/reports/2026-12-16.md): no findings.",
+ "payoff": [
+  {
+   "id": "p-hope-psalm-42-11",
+   "kicker": "Bible verses about hope",
+   "head": "Tell your soul the truth.",
+   "head_em": "the truth.",
+   "quote": "Why are you in despair, my soul? Why are you disturbed within me? Hope in God! For I shall still praise him, the saving help of my countenance, and my God.",
+   "key": "Hope in God!",
+   "ref": "Psalm 42:11",
+   "verify": [["PSA", 42, 11, 11]],
+   "go_deeper": "Bible verses about hope",
+   "music": "D",
+   "seconds": 11,
+   "desired_response": "save"
+  },
+  {
+   "id": "p-start-john-20-31",
+   "kicker": "Where to start reading the Bible",
+   "head": "New to the Bible? Start with John.",
+   "head_em": "Start with John.",
+   "ig": {
+    "kicker": "Reading the Bible in 2027",
+    "head": "Start in the middle, with Jesus.",
+    "head_em": "with Jesus."
+   },
+   "quote": "but these are written that you may believe that Jesus is the Christ, the Son of God, and that believing you may have life in his name.",
+   "key": "that you may believe",
+   "ref": "John 20:31",
+   "verify": [["JHN", 20, 31, 31]],
+   "go_deeper": "Where to start reading the Bible",
+   "music": "G",
+   "seconds": 10,
+   "desired_response": "save"
+  },
+  {
+   "id": "p-lonely-deuteronomy-31-8",
+   "kicker": "Bible verses about loneliness",
+   "head": "If Christmas feels lonely this year.",
+   "head_em": "feels lonely",
+   "quote": "Yahweh himself is who goes before you. He will be with you. He will not fail you nor forsake you. Don’t be afraid. Don’t be discouraged.",
+   "key": "He will be with you.",
+   "ref": "Deuteronomy 31:8",
+   "verify": [["DEU", 31, 8, 8]],
+   "go_deeper": "Bible verses about loneliness",
+   "music": "F",
+   "seconds": 10,
+   "desired_response": "send"
+  }
+ ],
+ "videos": [
+  {
+   "id": "v-guidance-psalm-32-8",
+   "kicker": "A prayer for guidance",
+   "hook": "Not sure which way to go?",
+   "hook_em": "which way",
+   "leadin": "A promise to pray before you decide:",
+   "pages": [
+    {
+     "chunks": [
+      "I will instruct you",
+      "and teach you in the way",
+      "which you shall go.",
+      "I will counsel you",
+      "with my eye on you."
+     ],
+     "open": true,
+     "close": true,
+     "ref": "Psalm 32:8"
+    },
+    {
+     "label": "A prayer for guidance",
+     "style": "prayer",
+     "chunks": [
+      "Lord, I don’t know",
+      "which way to go.",
+      "Give me wisdom,",
+      "make the path clear,",
+      "and give me peace",
+      "to follow You."
+     ]
+    }
+   ],
+   "go_deeper": "A prayer for guidance and wisdom",
+   "music": "D",
+   "verify": [["PSA", 32, 8, 8]],
+   "link": "https://worshiproom.com/guides/prayer-for-guidance",
+   "desired_response": "finish"
+  }
+ ],
+ "images": [
+  {
+   "id": "pin-bible-in-a-year-psalm-119-130",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "How to read the Bible in a year",
+   "headline": "How to read the Bible in a year (and actually finish).",
+   "headline_em": "actually finish",
+   "leadin": "Read for the story, not for perfect understanding.",
+   "quote": "The entrance of your words gives light. It gives understanding to the simple.",
+   "ref": "Psalm 119:130",
+   "verify": [["PSA", 119, 130, 130]],
+   "go_deeper": "How to read the Bible in a year",
+   "bg": 14000
+  },
+  {
+   "id": "pin-gods-love-john-3-16",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Bible verses about God’s love",
+   "headline": "Bible verses about God’s love for you.",
+   "headline_em": "for you.",
+   "leadin": "The most famous verse in the Bible is a love verse.",
+   "quote": "For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.",
+   "ref": "John 3:16",
+   "verify": [["JHN", 3, 16, 16]],
+   "go_deeper": "Bible verses about God’s love",
+   "bg": 26000
+  },
+  {
+   "id": "pin-start-2-timothy-3-16-17",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Where to start reading the Bible",
+   "headline": "Where to start reading the Bible as a beginner.",
+   "headline_em": "as a beginner.",
+   "leadin": "Scripture isn’t just information; it’s meant to shape your life.",
+   "quote": "Every Scripture is God-breathed and profitable for teaching, for reproof, for correction, and for instruction in righteousness, that each person who belongs to God may be complete, thoroughly equipped for every good work.",
+   "ref": "2 Timothy 3:16–17",
+   "verify": [["2TI", 3, 16, 17]],
+   "go_deeper": "Where to start reading the Bible",
+   "bg": 38000
+  }
+ ],
+ "carousels": [],
+ "posts": [
+  {
+   "id": "2026-W52-tt-01",
+   "channel": "tiktok",
+   "media": "p-hope-psalm-42-11",
+   "when": "2026-12-21T19:30:00-06:00",
+   "when_label": "Mon Dec 21, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-hope",
+   "purpose": "discover",
+   "desired_response": "save",
+   "experiment": {"name": "tt-system", "arm": "payoff"},
+   "caption": "What does the Bible say about hope when your heart feels heavy? Psalm 42:11: “Why are you in despair, my soul? Why are you disturbed within me? Hope in God! For I shall still praise him, the saving help of my countenance, and my God.” The psalmist talks to his own soul. Sometimes hope starts with telling yourself the truth out loud. More Bible verses about hope, from Worship Room: worshiproom.com/guides/bible-verses-about-hope #bibleverse #hope #psalm42 #christiantiktok"
+  },
+  {
+   "id": "2026-W52-pin-01",
+   "channel": "pinterest",
+   "media": "pin-bible-in-a-year-psalm-119-130",
+   "when": "2026-12-21T20:00:00-06:00",
+   "when_label": "Mon Dec 21, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/how-to-read-the-bible-in-a-year",
+   "purpose": "visit",
+   "desired_response": "save",
+   "title": "How to Read the Bible in a Year (and Actually Finish)",
+   "board": "Bible Study & Reading Plans",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: How to read the Bible in a year. Heading: How to read the Bible in a year (and actually finish). On a parchment card: Read for the story, not for perfect understanding. “The entrance of your words gives light. It gives understanding to the simple.” Psalm 119:130. Footer: Go deeper: How to read the Bible in a year. Worship Room, worshiproom.com.",
+   "caption": "How do you read the Bible in a year? Read a little over three chapters a day: about 3.3 chapters, or 10 to 15 minutes for most people. Pick a plan, pick a time of day, and when you miss a day, simply pick up with today’s reading. “The entrance of your words gives light. It gives understanding to the simple.” Psalm 119:130. Start any day of the year; January 1 isn’t required. A simple guide to choosing a plan and finishing it, from Worship Room."
+  },
+  {
+   "id": "2026-W52-tt-02",
+   "channel": "tiktok",
+   "media": "p-start-john-20-31",
+   "when": "2026-12-22T19:30:00-06:00",
+   "when_label": "Tue Dec 22, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
+   "purpose": "discover",
+   "desired_response": "save",
+   "experiment": {"name": "tt-system", "arm": "payoff"},
+   "caption": "Where should you start reading the Bible? Most people should start with the Gospel of Mark or the Gospel of John, which tell the story of Jesus. John even says why it was written. John 20:31: “but these are written that you may believe that Jesus is the Christ, the Son of God, and that believing you may have life in his name.” One chapter a day is a great start. A beginner’s guide with a 30-day starter plan, from Worship Room: worshiproom.com/guides/where-to-start-reading-the-bible #bible #biblereading #newyear #christiantiktok"
+  },
+  {
+   "id": "2026-W52-ig-01",
+   "channel": "instagram",
+   "media": "p-lonely-deuteronomy-31-8",
+   "when": "2026-12-23T12:00:00-06:00",
+   "when_label": "Wed Dec 23, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-loneliness",
+   "purpose": "discover",
+   "desired_response": "send",
+   "experiment": {"name": "ig-render", "arm": "ig-render"},
+   "caption": "What does the Bible say about feeling lonely at Christmas? Deuteronomy 31:8: “Yahweh himself is who goes before you. He will be with you. He will not fail you nor forsake you. Don’t be afraid. Don’t be discouraged.”\n\nLoneliness is a real human ache, and the holidays can make it louder. God goes before you, so wherever you walk next, He’s already there.\n\nMore Bible verses about loneliness, from Worship Room: worshiproom.com/guides/bible-verses-about-loneliness\n\n#bibleverse #loneliness #christmas #faith"
+  },
+  {
+   "id": "2026-W52-pin-02",
+   "channel": "pinterest",
+   "media": "pin-gods-love-john-3-16",
+   "when": "2026-12-23T20:00:00-06:00",
+   "when_label": "Wed Dec 23, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/gods-love-bible-verses",
+   "purpose": "visit",
+   "desired_response": "save",
+   "title": "Bible Verses About God’s Love for You (John 3:16)",
+   "board": "Bible Verses for Hard Days",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: Bible verses about God’s love. Heading: Bible verses about God’s love for you. On a parchment card: The most famous verse in the Bible is a love verse. “For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.” John 3:16. Footer: Go deeper: Bible verses about God’s love. Worship Room, worshiproom.com.",
+   "caption": "What does the Bible say about God’s love for you? “For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.” John 3:16. The most famous verse in the Bible is a love verse, and it sits at the heart of Christmas. God’s love is everlasting, comes before we deserve it, and nothing can separate us from it. More Bible verses about God’s love, each with a short reflection, from Worship Room."
+  },
+  {
+   "id": "2026-W52-tt-03",
+   "channel": "tiktok",
+   "media": "v-guidance-psalm-32-8",
+   "when": "2026-12-26T19:30:00-06:00",
+   "when_label": "Sat Dec 26, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/prayer-for-guidance",
+   "purpose": "discover",
+   "desired_response": "finish",
+   "experiment": {"name": "tt-system", "arm": "current"},
+   "caption": "What to pray when you don’t know which way to go. Psalm 32:8: “I will instruct you and teach you in the way which you shall go. I will counsel you with my eye on you.” God promises to teach and counsel you personally. A simple prayer for guidance: Lord, I don’t know which way to go. Give me wisdom, make the path clear, and give me peace to follow You. Amen. More prayers and verses for decisions, from Worship Room: worshiproom.com/guides/prayer-for-guidance #prayer #guidance #newyear #christiantiktok"
+  },
+  {
+   "id": "2026-W52-pin-03",
+   "channel": "pinterest",
+   "media": "pin-start-2-timothy-3-16-17",
+   "when": "2026-12-26T20:00:00-06:00",
+   "when_label": "Sat Dec 26, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
+   "purpose": "visit",
+   "desired_response": "save",
+   "title": "Where to Start Reading the Bible: A Beginner’s Guide",
+   "board": "Bible Study & Reading Plans",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: Where to start reading the Bible. Heading: Where to start reading the Bible as a beginner. On a parchment card: Scripture isn’t just information; it’s meant to shape your life. “Every Scripture is God-breathed and profitable for teaching, for reproof, for correction, and for instruction in righteousness, that each person who belongs to God may be complete, thoroughly equipped for every good work.” 2 Timothy 3:16–17. Footer: Go deeper: Where to start reading the Bible. Worship Room, worshiproom.com.",
+   "caption": "Where should a beginner start reading the Bible? Most people should start with the Gospel of Mark or the Gospel of John, which tell the story of Jesus. After that, read Genesis for the beginning of the story, Psalms for prayer, and Acts and Romans to see how the early church lived and believed. “Every Scripture is God-breathed and profitable for teaching” (2 Timothy 3:16). A beginner’s guide with a simple 30-day starter plan and a free one-page printable, from Worship Room."
+  },
+  {
+   "id": "2026-W52-ig-02",
+   "channel": "instagram",
+   "media": "p-start-john-20-31",
+   "when": "2026-12-27T12:00:00-06:00",
+   "when_label": "Sun Dec 27, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
+   "purpose": "save",
+   "desired_response": "save",
+   "experiment": {"name": "ig-render", "arm": "ig-render"},
+   "caption": "Where should you start reading the Bible? Not at page one. Most people should start with the Gospel of Mark or the Gospel of John, which tell the story of Jesus.\n\nJohn 20:31: “but these are written that you may believe that Jesus is the Christ, the Son of God, and that believing you may have life in his name.”\n\nStarting in the middle, with Jesus, makes the rest of the Bible easier to understand. One chapter a day is a great start.\n\nA beginner’s guide with a simple 30-day starter plan, from Worship Room: worshiproom.com/guides/where-to-start-reading-the-bible\n\n#bible #biblereading #newyear #faith"
+  }
+ ]
+}
