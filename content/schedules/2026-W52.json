@@ -21,7 +21,8 @@
   "url": "https://worshiproomapp.github.io/social/media/2026-W52/p-hope-psalm-42-11-tt.mp4",
   "thumbnail_ms": 2200,
   "seconds": 11,
-  "creative_version": "payoff-1"
+  "creative_version": "payoff-1",
+  "buffer_id": "6b22f0135ee1b74468d67547"
  },
  {
   "id": "2026-W52-pin-01",
@@ -40,7 +41,8 @@
   "tracked_link": "https://worshiproom.com/guides/how-to-read-the-bible-in-a-year?utm_source=pinterest&utm_medium=social&utm_campaign=2026-W52-pack&utm_content=2026-W52-pin-01&utm_term=how-to-read-the-bible-in-a-year",
   "kind": "image",
   "url": "https://worshiproomapp.github.io/social/media/2026-W52/pin-bible-in-a-year-psalm-119-130.png",
-  "creative_version": "image-1"
+  "creative_version": "image-1",
+  "buffer_id": "6b22f01f5ee1b74468d67a6f"
  },
  {
   "id": "2026-W52-tt-02",
@@ -64,7 +66,8 @@
   "url": "https://worshiproomapp.github.io/social/media/2026-W52/p-start-john-20-31-tt.mp4",
   "thumbnail_ms": 2200,
   "seconds": 10,
-  "creative_version": "payoff-1"
+  "creative_version": "payoff-1",
+  "buffer_id": "6b22f0296cc3958aef092594"
  },
  {
   "id": "2026-W52-ig-01",
@@ -88,7 +91,8 @@
   "url": "https://worshiproomapp.github.io/social/media/2026-W52/p-lonely-deuteronomy-31-8-ig.mp4",
   "thumbnail_ms": 2200,
   "seconds": 10,
-  "creative_version": "payoff-1"
+  "creative_version": "payoff-1",
+  "buffer_id": "6b22f0323cd13139e9cc052f"
  },
  {
   "id": "2026-W52-pin-02",
@@ -107,7 +111,8 @@
   "tracked_link": "https://worshiproom.com/guides/gods-love-bible-verses?utm_source=pinterest&utm_medium=social&utm_campaign=2026-W52-pack&utm_content=2026-W52-pin-02&utm_term=gods-love-bible-verses",
   "kind": "image",
   "url": "https://worshiproomapp.github.io/social/media/2026-W52/pin-gods-love-john-3-16.png",
-  "creative_version": "image-1"
+  "creative_version": "image-1",
+  "buffer_id": "6b22f03dc1701d6494a409d8"
  },
  {
   "id": "2026-W52-tt-03",
@@ -129,7 +134,8 @@
   "url": "https://worshiproomapp.github.io/social/media/2026-W52/v-guidance-psalm-32-8.mp4",
   "thumbnail_ms": 13990,
   "seconds": 30.25,
-  "creative_version": "current-1"
+  "creative_version": "current-1",
+  "buffer_id": "6b22f0465ee1b74468d69079"
  },
  {
   "id": "2026-W52-pin-03",
@@ -148,7 +154,8 @@
   "tracked_link": "https://worshiproom.com/guides/where-to-start-reading-the-bible?utm_source=pinterest&utm_medium=social&utm_campaign=2026-W52-pack&utm_content=2026-W52-pin-03&utm_term=where-to-start-reading-the-bible",
   "kind": "image",
   "url": "https://worshiproomapp.github.io/social/media/2026-W52/pin-start-2-timothy-3-16-17.png",
-  "creative_version": "image-1"
+  "creative_version": "image-1",
+  "buffer_id": "6b22f051c1701d6494a40c7c"
  },
  {
   "id": "2026-W52-ig-02",
@@ -172,6 +179,7 @@
   "url": "https://worshiproomapp.github.io/social/media/2026-W52/p-start-john-20-31-ig.mp4",
   "thumbnail_ms": 2200,
   "seconds": 10,
-  "creative_version": "payoff-1"
+  "creative_version": "payoff-1",
+  "buffer_id": "6b22f05a5ee1b74468d6983e"
  }
 ]
