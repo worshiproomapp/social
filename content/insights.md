@@ -3,6 +3,17 @@
 Observations and hypotheses, each with its denominator. Nothing here is a FINDING (see content/strategy.md for the rules);
 the monthly pack treats these as things to test, not rules.
 
+## 2026-12-21 Instagram creative reassessment (Buffer metrics as of Dec 21)
+- observation: the eight Reels sent so far reached 3, 5, 7, 18, 23, 56, 102 and 110 people. The best (Dec 18, "too tired to pray", Matthew
+  11:28) also drew 23 likes from 110 people; the other seven drew 13 likes from 214.
+- hypothesis: one recognizable moment beats a topic. The Dec 18 Reel names a state people know; "Bible verses about strength" (Dec 14)
+  reached 7. Two posts, different days: a direction for the writing, not a finding. `ig-identity` pairs hold the moment equal.
+- observation: 2 saves and 0 shares across those eight Reels. No Reel so far was written for someone to send.
+- [industry reporting of Instagram's head, 2025-2026] watch time, likes per reach and sends per reach weigh most, sends most for
+  reaching people who don't follow (Buffer guide, Oct 2026). Buffer's `shares` is the nearest number we get.
+- [study, within-account] posts with Instagram's AI label showed no meaningful difference in reach (Fanpage Karma: median 0.23 points
+  in favor for Reels across 426 accounts, not significant). Reason enough not to expect the label to decide `ig-identity`.
+
 ## 2026-12-15 health check (report: content/reports/2026-12-15.md; Buffer metrics as of Dec 15 ~12:00 UTC)
 - No FINDINGS. analyze.py: every comparison below 4 posts / 300 reach per arm. 0 errors, 0 past-due posts.
 - observation: TikTok 9 judgeable videos/carousels, 875 reach total (55–132 each), 0 saves, 1 share, 1 comment. Buffer

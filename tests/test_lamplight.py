@@ -110,7 +110,7 @@ def errs_with(reg, pk):
 
 class Gate(unittest.TestCase):
     def test_planned_experiment_cannot_leak_into_a_live_pack(self):
-        e = errs_with(B.REGISTRY, pack([post('2026-W53-pin-01', '2026-12-29T20:00:00-06:00', 'paper')]))
+        e = errs_with(running('pin-paper', status='planned'), pack([post('2026-W53-pin-01', '2026-12-29T20:00:00-06:00', 'paper')]))
         self.assertTrue(any("RUNNING experiment's lamplight arm" in x for x in e), e)
 
     def test_running_paper_arm_passes(self):
@@ -131,7 +131,11 @@ class Gate(unittest.TestCase):
         self.assertTrue(any('lamplight arm' in x for x in e))
         for f in ('2026-W51.json', '2026-12.json'):  # legacy packs are unaffected by the family and its gate
             legacy = json.load(open(os.path.join(ROOT, 'content', 'packs', f)))
-            self.assertEqual(errs_with(running('pin-paper', status='paused'), legacy), [])
+            reg = running('pin-paper', status='paused')   # legacy packs are judged with the tests that ran in their own week
+            for e in reg['experiments']:
+                if e['name'] in ('tt-system', 'ig-render'): e['status'] = 'running'
+                elif e['channel'] in ('tiktok', 'instagram') and e['status'] == 'running': e['status'] = 'planned'
+            self.assertEqual(errs_with(reg, legacy), [])
 
 
 class Window(unittest.TestCase):

@@ -48,7 +48,7 @@ held and reported, never created inside the window. Delayed builds, retries and 
 never shorten the window.
 
 The Room (`lamplight-2`, owner's decision 2026-12-15) is a limited challenger, never the default. It enters a pack only as the
-lamplight arm of a RUNNING experiment (`pin-paper`, `ig-room`, `tt-room`), and the check rejects it anywhere else. How to make
+lamplight arm of a RUNNING experiment (`pin-paper`, `ig-identity`, `tt-room`), and the check rejects it anywhere else. How to make
 and check it: `content/lamplight.md`. Any permanent switch, new channel, higher frequency or account redesign is the owner's own
 separate decision.
 
@@ -105,7 +105,8 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
   protected creative work.
 - Videos: `kicker` (short label, e.g. "When you can't sleep"), `hook` (shown big on frame 0; a short, plain question or promise) with `hook_em` (the one word or phrase in it that gets italic + the underline), optional `leadin` (an italic line on the paper, e.g. "For a mind that won't settle, a word to rest on:"), `pages` (verse chunks of ≤ ~24 characters each, one per line; optional prayer page with `"style": "prayer"` and a `label` such as "A prayer for tonight"), `go_deeper` (the guide's name as people would search it), and `music`: D (warm), F (slow night: sleep, grief), or G (open, hopeful). Aim for 20–30 seconds: one verse page, plus a prayer page only when the topic is prayer. Prayers must be Worship Room's own words (short, humble, no promises).
 - Images (Instagram 1080×1350, Pinterest 1000×1500): `kicker`, `headline` (for pins, the search query itself, e.g. "What to pray when you can't sleep.") with `headline_em`, optional `leadin`, `quote` + `ref` + `verify`, `go_deeper`, and `bg` (14000, 26000 or 38000: rotate the three galaxy stills). Keep quotes to ~45 words or fewer; use `size` to shrink the verse only when needed.
-- Captions: open with the question people actually search ("What does the Bible say about…?", "What to pray when…"), include the passage text, one or two sentences of reflection, "from Worship Room:" plus the guide path, and 3–4 relevant hashtags. Pinterest gets a keyword title (the search query), a description, alt text, and a board: "Prayers", "Bible Verses for Hard Days", or "Bible Study & Reading Plans".
+- Words: every new post follows `content/playbook.md` "The writing standard" (one person in one moment; something whole to keep on screen; a varied opening; at most one ask).
+- Captions: open inside the moment (Pinterest titles stay search phrases), include the passage text when there is one, one or two sentences of reflection, "from Worship Room:" plus the guide path, and 3–4 relevant hashtags. Pinterest gets a keyword title (the search query), a description, alt text, and a board: "Prayers", "Bible Verses for Hard Days", or "Bible Study & Reading Plans".
 - Alt text describes the image literally: background, heading, the full quote with reference, the footer, "Worship Room, worshiproom.com."
 
 ## Weekly run (what the Wednesday scheduled task does)
@@ -113,17 +114,22 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
 Everything here is idempotent: rerunning any step after a failure is safe. Never call `create_post` outside step 8's loop.
 
 1. Attach and clone this repo (push access), `pip install --break-system-packages --no-deps tinysoundfont`, confirm `ffmpeg`,
-   Playwright and Chromium. Run `python3 tests/test_safety.py`, `python3 tests/test_identity.py`, `python3 tests/test_lamplight.py`
-   and `python3 tests/test_illustrated.py` (all must pass). Then attach the PRIVATE art store `worshiproomapp/social-art` (add_repo,
+   Playwright and Chromium. Run `python3 tests/test_safety.py`, `python3 tests/test_identity.py`, `python3 tests/test_lamplight.py`,
+   `python3 tests/test_illustrated.py` and `python3 tests/test_ig_identity.py` (all must pass). Then attach the PRIVATE art store `worshiproomapp/social-art` (add_repo,
    read access), clone it to /home/claude/art, `export WR_ART_STORE=/home/claude/art`, and run
    `python3 tools/illustrated/verify_store.py`. Write its one-line result in this run's log line. If the store can't be attached or
    fails verification, build the current look only (no illustrated posts) and say so in step 11. Never copy anything from the
-   store into this repository.
+   store into this repository, except the finished post specs for the pack being built (step 4), as text in its pack file.
 2. `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run (the Thursday recovery) holds it: stop and report nothing.
 3. Buffer: `get_account`; `list_channels`; `list_posts` status scheduled AND status sent since last Monday, saved together to
    `ops/buffer-<date>.json` (not committed; it holds captions only, no personal data). `list_posts` with `includeMetrics`
    (status sent, last ~8 weeks) → `metrics/<date>.json`; `python3 tools/ledger.py metrics/<date>.json`;
    `python3 tools/analyze.py metrics/<date>.json --out content/reports/<date>.md`.
+   While `ig-identity` has published Reels, replace the report's "Creative read" TODO with your own reading, after looking at
+   each new Reel at phone size next to its numbers. Three short parts: **What we saw** (counts, by Reel), **What we think**
+   (each line starts "Hypothesis:" and names the Reels behind it; compare opening line, job, length, picture and ask, not just
+   the arm), **What we'll try next** (one or two changes to words or topics for the next unwritten week; never a change to the
+   test's rules, and never a reason to rewrite a queued post). Never write that a system is winning unless the verdict line says so.
    First Wednesday of a month: also write `content/reports/<YYYY-MM>-review.md` (what ran, what was decided, what's next,
    external research: see "Research" below) and update `content/strategy.md` only from analyzer findings.
 4. Apply the next due step of `content/strategy.md` "Roadmap and gates" (e.g. the one video-pin test once Phase 1 is
@@ -134,14 +140,18 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    weekday and time, split the favorable dates across arms, and never give every New Year resource to one arm. Write the
    lamplight specs per `content/lamplight.md`. If any condition fails, build the current look and log why. Never start a test
    that a prior read hasn't released (one running experiment per channel). Never move a challenger earlier than its window.
-   Illustrated (roadmap 2e, `content/illustrated.md`): for each planned experiment with `illustrated_arms` (today `ig-painted`),
-   read its `starts_after`. If every condition holds today (check each one and write the evidence in the log line), then in
+   `ig-identity` (roadmap 2e, owner's decision 2026-12-21): The Room against the illustrated paintings on Instagram, four weeks,
+   target start the 2026-12-30 build. First close `ig-render` (read its Dec 28 review; set `retired` with the result; do this in
+   the Dec 30 run). W53 Instagram Reels carry no experiment tag. Read `starts_after`; if it doesn't hold, follow it. If every condition holds today (check each one and write the evidence in the log line), then in
    this pack's commit: set its `status` to `running`, `since` to today and `start_week` to this pack id, and set
    `content/illustrated.json` `"enabled": true`. Then fill the week exactly as its `weekday_plan` says (the build enforces it).
-   The painted arm uses reviewed specs from the store's `specs/` first, then new `illustrated` specs written for the week, with
-   paintings chosen by `tools/illustrated/select.py`. The control arm is the current approved Reel. If any condition fails,
-   build the current look and log why; the experiment waits for the first week whose build runs after its conditions hold,
-   and every later date moves with `start_week`. While it runs, apply its `monitoring` rules every week.
+   W01 and W02 are already written and reviewed: copy the `illustrated`, `lamplight` and `posts` entries for this pack from the
+   store's `specs/ig-identity.json` unchanged (if the start slips, move their dates onto the same weekday plan). W03 and W04 have
+   briefs in the same file: write their specs to the playbook's writing standard, using what the earlier weeks showed, with
+   paintings chosen by `tools/illustrated/select.py`. Every post carries `pair`, `theme`, `job`, `purpose` and
+   `desired_response`; the build checks that the two halves of a pair match. `content/holds.json` keeps other packs off the guides
+   and passages these Reels use. The old galaxy look is an emergency fallback in these weeks: a post with a `fallback` reason,
+   no tag, reported in step 11. While it runs, apply its `monitoring` rules every week.
    Write `content/packs/<pack>.json`, filling each channel to its target minus what legacy packs already hold that week
    (`python3 tools/coverage.py ops/buffer-<date>.json` shows the counts). Then `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
 5. `python3 tools/build.py content/packs/<pack>.json` renders `media/<pack>/`, `previews/<pack>/`, `content/schedules/<pack>.json`, `build/<pack>/schedule.json`.
@@ -192,9 +202,11 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    reviewable for weeks, so its `preview_live_at` stays empty). The next pack renders a replacement for each reserve item used (same 3 per channel).
 10. Commit, push, `python3 tools/lock.py release weekly-<pack>`.
 11. Final message (the push notification): only if something needs the owner (a blocker, auth, cost, privacy) or a post was
-    held/failed. While `ig-painted` runs: name any published painted Reel that has comments, so the owner can read them in the
+    held/failed. While `ig-identity` runs: name any published painted Reel that has comments, so the owner can read them in the
     app (Buffer shows counts, not text). After the first painted Reel publishes, confirm `get_post` shows `isAiGenerated`; if not,
-    pause per the experiment's monitoring rules and start with ACTION NEEDED. Otherwise a 3-line summary: preview link, counts per channel, first post date. Append one line to
+    pause per the experiment's monitoring rules and start with ACTION NEEDED. Otherwise a 3-line summary: preview link, counts per channel, first post date. While `ig-identity` runs, add two lines:
+    "Room vs painted: <reach and actions so far, each arm>, <verdict line>" and "Idea to try: <one hypothesis>". The 2027-01-20 run
+    also asks the owner what Instagram should run from Feb 1 (start with ACTION NEEDED; give a recommendation). Append one line to
     `ops/implementation-log.md` ("<date> weekly run: <pack>, n/n/n scheduled, reserve used: none").
 
 ## Thursday recovery (the second scheduled task)

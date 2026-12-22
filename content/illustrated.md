@@ -26,16 +26,18 @@ and cropped to their top square in the Instagram frame.
 Approved by the owner on 2026-12-15:
 
 - 49 paintings, each with its rotation rule. Feed is held; Toast runs on Tuesdays only (Central time).
-- The narrow exception, the disclosure approach, private storage, and the Instagram experiment `ig-painted`.
+- The narrow exception, the disclosure approach and private storage.
+- The Instagram experiment. On 2026-12-21 the owner replaced `ig-painted` (against the old look, from Jan 25) with
+  `ig-identity` (against The Room, four weeks from Jan 4). Every approval, restriction and safeguard above stays.
 
-The switch stays OFF until `ig-painted`'s `starts_after` holds at a Wednesday build (CLAUDE.md step 4). That build turns it on
+The switch stays OFF until `ig-identity`'s `starts_after` holds at a Wednesday build (CLAUDE.md step 4). That build turns it on
 in the same commit.
 
 ## Activation and monitoring
 
 - **Activation:** CLAUDE.md step 4. The art store must attach and verify (`tools/illustrated/verify_store.py`), and the whole
   mixed pack must pass `--check`.
-- **Monitoring:** `content/experiments.json` → `ig-painted.monitoring`.
+- **Monitoring:** `content/experiments.json` → `ig-identity.monitoring`.
   - An isolated objection to AI imagery is logged in `ops/ai-feedback.md` (date, post id, a paraphrase; never a handle, name or
     quote), investigated, and the test continues.
   - The test pauses for: recurring objections (2+ people during the test, or 3+ in 7 days); an objection that draws clear

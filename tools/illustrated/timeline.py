@@ -29,6 +29,7 @@ def _collect_verify(x, acc):
     if isinstance(x, dict):
         for k, v in x.items():
             if k == 'verify' and isinstance(v, list) and v and isinstance(v[0], list): acc.extend(v)
+            elif k == 'verify' and isinstance(v, list) and len(v) == 4 and isinstance(v[0], str): acc.append(v)   # The Room's flat form
             elif k == 'ref' and isinstance(v, str) and ref_to_verify(v) and 'verify' not in x: acc.append(ref_to_verify(v))
             else: _collect_verify(v, acc)
     elif isinstance(x, list):

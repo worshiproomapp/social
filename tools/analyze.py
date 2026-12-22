@@ -59,7 +59,7 @@ def rows(nodes, now):
         kind = p.get('kind') or ('video' if any(s.endswith('.mp4') for s in src) else ('carousel' if len(src) > 1 else 'image'))
         denom = metric(n, 'impressions') if ch == 'pinterest' else (metric(n, 'reach') or metric(n, 'views'))  # TikTok sometimes reports reach 0 with views > 0
         out.append(dict(id=p.get('id', n['id']), channel=ch, kind=kind, purpose=p.get('purpose', '?'), topic=p.get('guide', '?'),
-                        arm=(p.get('experiment') or {}).get('arm'), exp=(p.get('experiment') or {}).get('name'),
+                        arm=(p.get('experiment') or {}).get('arm'), pair=p.get('pair'), theme=p.get('theme'), job=p.get('job'), exp=(p.get('experiment') or {}).get('name'),
                         sent=sent.date().isoformat(), age=round(age, 1), early=age < TOO_EARLY.get(ch, 3),
                         denom=denom or 0, saves=metric(n, 'saves') or 0, shares=metric(n, 'shares') or 0,
                         comments=metric(n, 'comments') or 0, likes=metric(n, 'reactions', 'likes') or 0,
@@ -166,6 +166,73 @@ def system_decision(er, exp):
     return L
 
 
+PAIR_RULES = {'ig-identity': ('room', 'painted')}   # two new systems, neither is a control (content/experiments.json)
+
+
+def pair_decision(er, exp, first_read=None):
+    """The registered two-sided rule for ig-identity. Reach: 6+ Reels and 300+ reach per arm; median AND pooled reach 1.5x, the
+    pooled lead still 1.5x without each arm's biggest Reel, ahead in 6+ of the pairs, watch seconds no more than 20% lower.
+    Response (likes+comments+saves+shares per 100 reached) is judged separately. `first_read` maps a post id to its first
+    3+ day reading, so every Reel is read once at a comparable age."""
+    if exp not in PAIR_RULES: return []
+    arms = PAIR_RULES[exp]; first_read = first_read or {}
+    A = {a: [dict(r, **first_read.get(r['id'], {})) for r in er if r['arm'] == a] for a in arms}
+    act = lambda r: sum(r[k] or 0 for k in ('likes', 'comments', 'saves', 'shares'))
+    L = [f"- decision rule for {exp} ({arms[0]} vs {arms[1]}, two-sided; neither is the old look):"]; S = {}
+    for a in arms:
+        v = A[a]
+        if not v: L.append(f'  - {a}: no judgeable Reels yet'); S[a] = None; continue
+        reach = [r['denom'] for r in v]; w = [r['watch'] for r in v if r['watch'] is not None]; d = sum(reach); n = sum(map(act, v))
+        S[a] = dict(n=len(v), reach=d, med=_med(reach), mean=d / len(v), loo=(d - max(reach)) / (len(v) - 1) if len(v) > 1 else None,
+                    watch=sum(w) / len(w) if w else None, act=n, rate=rate(n, d))
+        s = S[a]; tot = lambda k: sum(r[k] or 0 for r in v); fo = [r['follows'] for r in v if r['follows'] is not None]
+        L.append(f"  - {a}: {s['n']} Reels, {d} reach (median {s['med']:.0f}, range {min(reach)}-{max(reach)}); "
+                 + (f"avg watch {s['watch']:.2f} s; " if w else 'avg watch n/a; ')
+                 + f"engagement {fmt(n, d, 'actions')} (likes {tot('likes')}, comments {tot('comments')}, saves {tot('saves')}, shares {tot('shares')}); "
+                 + (f"follows {sum(fo)} (reported on {len(fo)} of {len(v)})" if fo else 'follows not reported by Buffer'))
+    a, b = arms
+    if not (S[a] and S[b]): L.append('  - verdict: INSUFFICIENT EVIDENCE (one arm has no judgeable Reels)'); return L
+    P = defaultdict(dict)
+    for x in arms:
+        for r in A[x]:
+            if r.get('pair'): P[r['pair']][x] = r['denom']
+    full = [p for p in P.values() if len(p) == 2]; ahead = {a: sum(p[a] > p[b] for p in full), b: sum(p[b] > p[a] for p in full)}
+    L.append(f"  - complete pairs: {len(full)}; ahead on reach: {a} {ahead[a]}, {b} {ahead[b]}")
+    if any(S[x]['n'] < 6 or S[x]['reach'] < MIN_DENOM for x in arms):
+        L.append(f'  - reach verdict: INSUFFICIENT EVIDENCE (needs 6+ Reels and {MIN_DENOM}+ reach per arm). Any gap above is a description, not a result.')
+    else:
+        lead = None
+        for t, c in ((a, b), (b, a)):
+            T, C = S[t], S[c]
+            watch_ok = T['watch'] is not None and C['watch'] is not None and T['watch'] >= .8 * C['watch']
+            if T['med'] >= RATIO * C['med'] and T['mean'] >= RATIO * C['mean'] and T['loo'] >= RATIO * C['loo'] and ahead[t] >= 6 and watch_ok: lead = t
+        L.append('  - reach verdict: ' + (f'PRELIMINARY LEAD for {lead} (replicate, or the owner decides, before adopting)' if lead else 'NO CLEAR DIFFERENCE'))
+    hi, lo = sorted(arms, key=lambda x: -(S[x]['rate'] or 0))
+    if any(S[x]['reach'] < MIN_DENOM for x in arms) or S[lo]['act'] < 3 or S[hi]['act'] < 10:
+        L.append('  - response verdict: INSUFFICIENT EVIDENCE (needs 300+ reach per arm, 10+ actions in the leader and 3+ in the other); counts only')
+    else:
+        k = S[hi]['rate'] / S[lo]['rate']
+        L.append(f"  - response verdict: " + (f'PRELIMINARY LEAD for {hi} ({k:.1f}x engagement per 100 reached)' if k >= RATIO else f'NO CLEAR DIFFERENCE ({k:.1f}x)'))
+    return L
+
+
+def first_reads(path=None, min_age=3.0):
+    """post id -> its reading in the first Wednesday snapshot at 3+ days of age (metrics/ledger.csv). Wednesday runs only, so
+    the twice-monthly health check never gives one arm an earlier reading than the other."""
+    import csv
+    path = path or os.path.join(ROOT, 'metrics', 'ledger.csv'); best = {}
+    if not os.path.exists(path): return {}
+    num = lambda v: None if v in (None, '') else float(v)
+    for r in csv.DictReader(open(path)):
+        try: age, day = float(r['age_days']), dt.date.fromisoformat(r['snapshot_at'][:10])
+        except (KeyError, ValueError, TypeError): continue
+        if not r['post_id'] or age < min_age or day.weekday() != 2: continue
+        if r['post_id'] not in best or age < best[r['post_id']][0]:
+            best[r['post_id']] = (age, dict(denom=int(num(r['reach']) or num(r['views']) or 0), watch=num(r['averageTimeWatched']), follows=num(r['follows']),
+                                            likes=int(num(r['reactions']) or 0), **{k: int(num(r[k]) or 0) for k in ('comments', 'saves', 'shares')}))
+    return {k: v[1] for k, v in best.items()}
+
+
 def report(rs):
     L = [f"# Performance report, {dt.date.today().isoformat()}", '',
          f"Rules: a PRELIMINARY FINDING needs >= {MIN_POSTS} posts and >= {MIN_DENOM} reach/impressions per group and a >= {RATIO}x gap; it is adopted only after a replication agrees (content/experiments.json). "
@@ -190,7 +257,7 @@ def report(rs):
             tot = sum(r['denom'] for r in ready)
             L += [f"Totals (judgeable posts): {fmt(sum(r['saves'] for r in ready), tot, 'saves')}; "
                   f"{fmt(sum(r['shares'] for r in ready), tot, 'shares')}; {fmt(sum(r['comments'] for r in ready), tot, 'comments')}", '']
-            for key in ('kind', 'purpose', 'topic'):
+            for key in ('kind', 'purpose', 'topic') + (('job',) if any(r.get('job') for r in ready) else ()):
                 for num, label in (('saves', 'saves'), ('shares', 'shares')):
                     L += compare(ready, key, num, label)
             for exp in sorted({r['exp'] for r in ready if r['exp']}):
@@ -199,9 +266,12 @@ def report(rs):
                 if ch in ('tiktok', 'instagram'):
                     L += watch_compare(er)
                     L += system_decision(er, exp)
+                    L += pair_decision(er, exp, first_reads())
                 for num, label in (('saves', 'saves'), ('shares', 'shares')):
                     L += compare(er, 'arm', num, label)
             L.append('')
+    if any(r['exp'] in PAIR_RULES for r in rs):
+        L += ['## Creative read (the weekly run writes this by looking at the posts; hypotheses, never findings)', '', 'TODO', '']
     L += ['## Not measured here', '',
           '- Buffer does not return TikTok/Instagram profile visits, link-in-bio taps, retention curves, or Pinterest outbound clicks reliably; check native analytics.',
           '- Website visits come from Cloudflare Web Analytics (by path and referrer); waitlist signups by page come from D1 (`npm run list:count`). Neither is available to this script.']

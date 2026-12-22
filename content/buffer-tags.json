@@ -4,5 +4,7 @@
  "tt-system:payoff": "6b177a19ca111b1e87270c26",
  "ig-render:identical": "6b177a1a633bd0885baa6e32",
  "ig-render:ig-render": "6b177a1a633bd0885baa6e44",
+ "ig-identity:room": "6b29cb4db3b57be55d09505a",
+ "ig-identity:painted": "6b29cb4db3b57be55d09505c",
  "reserve": "6b177a1aca111b1e87270c79"
 }

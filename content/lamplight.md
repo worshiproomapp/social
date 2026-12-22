@@ -1,7 +1,7 @@
 # The Room (`lamplight-2`): how to make it, check it and run it
 
 The owner approved The Room on 2026-12-15 as a limited challenger, never the default. It appears only as the challenger arm of a
-RUNNING experiment in `content/experiments.json` (`pin-paper`, `ig-room`, `tt-room`), which list it under `lamplight_arms`.
+RUNNING experiment in `content/experiments.json` (`pin-paper`, `ig-identity`, `tt-room`), which list it under `lamplight_arms`.
 `tools/build.py --check` rejects a lamplight spec anywhere else, and rejects a lamplight-arm post whose media is not one. To roll
 back, set the experiment's status to `paused`: every lamplight post then fails the check, and legacy output is untouched.
 
@@ -22,7 +22,7 @@ blessing earns a send. Grief, anxiety and confession never become engagement pro
 | Keep a line | `keep` | one short verse, large; a fine line travels under the phrase to reread. No word ever fades |
 | Back to the page | `back` | a large question, one verified guide line, one next step; the window below with the story's detail |
 | One sentence before bed (Reflect) | `reflect` | the Dusk notebook page with the sentence starter or one question largest; the empty line is the invitation |
-| Words to send (held for `sendable`) | `send` | who it is for, the whole blessing, the reference; no promotional ending |
+| Words to send | `send` | who it is for, the whole blessing, the reference; no promotional ending |
 | Pins | `pin_plan`, `pin_steps`, `pin_prayer`, `pin_choose` | light paper with a small arch: a plan's real rows, the first sentence and the steps, a whole prayer with Scripture set apart, a choice between routes |
 
 The window belongs to the story: a detail from the moment on the sill or beside it (`props`: `chair`, `coldcup`, `cup2`, `keys`,

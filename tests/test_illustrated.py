@@ -83,9 +83,11 @@ class Base(unittest.TestCase):
 
 
 class Switch(Base):
-    def test_shipped_config_is_off(self):
-        self.assertFalse(json.load(open(os.path.join(ROOT, 'content', 'illustrated.json')))['enabled'])
-        self.assertFalse(IS.enabled())
+    def test_shipped_config_is_on_only_for_a_running_test(self):
+        on = json.load(open(os.path.join(ROOT, 'content', 'illustrated.json')))['enabled']
+        reg = json.load(open(os.path.join(ROOT, 'content', 'experiments.json')))['experiments']
+        self.assertTrue(not on or any(e['status'] == 'running' and e.get('illustrated_arms') for e in reg))
+        self.assertFalse(IS.enabled())   # never without a store
 
     def test_pack_without_illustrated_is_untouched(self):
         self.assertEqual(B.illustrated_errors(dict(posts=[], videos=[], images=[]), self.RUNNING), [])
@@ -430,9 +432,9 @@ class WeekdayPlan(unittest.TestCase):
             c = Counter(d for w in self.PLAN['order'] for d in self.PLAN[w][arm]); self.assertEqual(set(c.values()), {2}, (arm, c))
         self.assertEqual(Counter(d for w in self.PLAN['order'] for d in self.PLAN[w]['painted']),
                          Counter(d for w in self.PLAN['order'] for d in self.PLAN[w]['control']))
-        reg = [x for x in json.load(open(os.path.join(ROOT, 'content', 'experiments.json')))['experiments'] if x['name'] == 'ig-painted'][0]
-        self.assertEqual(reg['weekday_plan']['order'], self.PLAN['order'])
-        for k in ('A', 'B'): self.assertEqual(reg['weekday_plan'][k], self.PLAN[k])
+        reg = [x for x in json.load(open(os.path.join(ROOT, 'content', 'experiments.json')))['experiments'] if x['name'] == 'ig-identity'][0]
+        self.assertEqual(reg['weekday_plan']['order'], self.PLAN['order'])     # the registered plan has the same balance, room in the control slots
+        for k in ('A', 'B'): self.assertEqual({'painted': reg['weekday_plan'][k]['painted'], 'control': reg['weekday_plan'][k]['room']}, self.PLAN[k])
 
     def test_week1_and_week2(self):
         ok = [self.p(1, '2027-01-26T12:00:00-06:00', 'painted'), self.p(2, '2027-01-27T12:00:00-06:00', 'control'),

@@ -6,6 +6,43 @@ new colors or decorative effects (the one exception is the approved
 painted family in `content/illustrated.md`, which has its own look and rules). Diversity comes from composition, hierarchy, pacing and motion, never from new ornaments.
 Every format must pass the same test: would it look at home inside the Worship Room app?
 
+## The writing standard (2026-12-21, every new post on every channel)
+
+The words decide whether a post is kept. The look only earns them a second. Before a spec is written, answer four questions; if
+one has no honest answer, change the idea.
+
+1. **Who is this for, tonight?** One person in one moment, narrow enough to recognize: "when you’re too tired to pray", not
+   "rest". If the moment could sit on any Christian account, it is too broad.
+2. **What do they have when it ends?** A prayer they can pray as written, a line to keep, a sentence to send, a question to
+   answer, one step to take. It is complete on screen, with no caption, link or app.
+3. **What would they do with it, unasked?** Save, send, answer privately, or just breathe. Name that one thing in
+   `desired_response` and write toward it. Only name it on screen when it is part of the gift.
+4. **Why this post and not last week's?** A new moment or a new kind of help, never a new verse in the same sentence.
+
+**The jobs** (`job`): `prayer` (for one specific situation), `scripture` (a passage that meets a named struggle), `send`
+(words for someone else), `prompt` (one question worth writing about), `reconnect` (one practical way back to God), `evening`
+(a quiet moment, no task), `moment` (naming a feeling honestly: worry, waiting, loneliness, gratitude, hope). A week of four
+Reels uses at least three jobs. No channel runs the same job twice in a row.
+
+**Series** give people a reason to come back: A prayer for tonight, Words to send, One sentence before bed, Back to the page,
+Keep a line. Same label and shape each time, always a new moment.
+
+**Opening lines.** Say the moment plainly. Vary the shape across a week: a situation, a question they are already asking, a
+permission, an object or a scene. Not two posts in a week with the same shape.
+
+**Captions.** Open inside the moment, the way a person would describe it, not with "What does the Bible
+say about…". Pinterest titles stay search phrases, because people search there. Two to five short sentences, the verse with its
+reference when there is one, then the guide line. Work a search phrase in only where it reads naturally.
+
+**Asking.** At most one ask, and many posts have none. Never "comment amen", "tag someone", "share if you believe", "don’t
+scroll past", a promise of blessing, or guilt about faith, prayer or reading. Grief, fear and confession are never prompts for
+public comments: invite a private answer.
+
+**Read it aloud** before rendering. Would a kind person say this to someone they love? Cut any line that sounds like a poster,
+any second adjective, any sentence that explains the one before it.
+
+TikTok and Pinterest keep their formats and tests; this standard changes only what their new posts say, equally in every arm.
+
 ## Principles (apply to every format)
 
 1. **Payoff first.** The thing worth seeing (the verse, the answer, the plan) is readable on frame 0. Viewers decide in
@@ -44,7 +81,7 @@ memorize (TikTok), cinematic (Instagram), then the ideas.
 An arched window onto an original illustrated landscape, a detail from the moment on the sill, and the words for the moment on the
 wall: the moment line, the whole prayer or line, one line of Scripture to keep. Light-paper pins show the whole useful thing. Built
 by `tools/lamplight/`; specs, sources and QA in `content/lamplight.md`. It appears only in a RUNNING experiment's lamplight arm
-(`pin-paper`, `ig-room`, `tt-room`); `tools/build.py --check` rejects it anywhere else. The private pilot stays private.
+(`pin-paper`, `ig-identity`, `tt-room`); `tools/build.py --check` rejects it anywhere else. The private pilot stays private.
 
 ## QA at phone size (every render, every pack)
 

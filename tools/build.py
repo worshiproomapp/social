@@ -104,6 +104,30 @@ def cadence_errors(pack):
     return sorted(set(errs))
 
 
+HOLDS_FILE = os.path.join(ROOT, 'content', 'holds.json')
+
+
+def hold_errors(pack):
+    """Guides and passages held (content/holds.json) for Reels already written for a coming pack. A hold ends when its own
+    pack is committed: from then on the ordinary spacing rules see the real posts. Template-4 packs only."""
+    import datetime as dt
+    me = pack.get('pack') or pack.get('month')
+    if pack.get('template', 1) < 4 or str(me).startswith('YYYY') or pack.get('reserve') or not os.path.exists(HOLDS_FILE): return []
+    from illustrated.timeline import rows_for, SCRIPTURE
+    packs = os.path.join(ROOT, 'content', 'packs')
+    holds = [h for h in json.load(open(HOLDS_FILE))['holds'] if h['pack'] != me and not os.path.exists(os.path.join(packs, h['pack'] + '.json'))]
+    errs, now = [], os.path.exists(os.path.join(ROOT, 'content', 'schedules', f'{me}.json')) and {x['id'] for x in json.load(open(os.path.join(ROOT, 'content', 'schedules', f'{me}.json'))) if x.get('buffer_id') or x.get('pulled')} or set()
+    for r in rows_for(pack):
+        if r['id'] in now: continue   # already in Buffer (or pulled) before the hold: never re-judged
+        for h in holds:
+            gap = abs((dt.date.fromisoformat(h['date']) - r['when'].date()).days)
+            if h['channel'] == r['channel'] and h['guide'] == r['guide'] and gap < GUIDE_GAP_DAYS:
+                errs.append(f"{r['id']}: guide {r['guide']} is held for {h['pack']} on {h['channel']} ({h['date']}); choose another guide (content/holds.json)")
+            if r['verses'] & {tuple(v) for v in h['verses']} and gap < SCRIPTURE:
+                errs.append(f"{r['id']}: its passage is held for {h['pack']} ({h['date']}); choose another passage (content/holds.json)")
+    return sorted(set(errs))
+
+
 REVIEW_DAYS = CADENCE.get('veto_days', 5)
 ALLOW = CADENCE.get('build_allowance_hours', 3)
 
@@ -178,6 +202,39 @@ def weekday_plan_errors(pack, exps_running):
             errs.append(f"{tag}: {x['name']} week {i + 1} puts {x.get('arm')} on {'/'.join(allowed)} (Central time), not {names[day.weekday()]}")
         k = (x['name'], i, x.get('arm')); count[k] = count.get(k, 0) + 1
         if count[k] > len(allowed): errs.append(f"{tag}: {x['name']} week {i + 1} has more {x.get('arm')} posts than its plan ({len(allowed)})")
+    return errs
+
+
+def pairing_errors(pack, exps_running):
+    """A two-system experiment with `pairing` (ig-identity) compares like with like: each pair is one post per arm with the same
+    theme, job, purpose and desired_response, on different guides. With `replaces_default`, every other post on that channel in
+    the pack must say why it is a `fallback` (the old look is an emergency fallback, never a regular slot)."""
+    errs = []
+    for name, e in exps_running.items():
+        if e.get('pairing'):
+            pairs, fields = {}, e['pairing']['fields']
+            for p in pack['posts']:
+                if (p.get('experiment') or {}).get('name') != name: continue
+                tag = p.get('id', p['media'])
+                miss = [k for k in ['pair'] + fields if not p.get(k)]
+                if miss: errs.append(f"{tag}: {name} posts need {', '.join(miss)}"); continue
+                pairs.setdefault(p['pair'], []).append(p)
+            for k, ps in pairs.items():
+                arms = sorted(p['experiment']['arm'] for p in ps)
+                if len(ps) == 1 and (pack.get('short') or {}).get(e['channel']): continue   # a half pair is allowed only when the pack says why; it stays out of the read
+                if arms != sorted(e['arms']): errs.append(f"{name} pair {k}: needs exactly one post per arm, has {arms}"); continue
+                for f in fields:
+                    if len({p[f] for p in ps}) > 1: errs.append(f"{name} pair {k}: {f} differs between the arms ({' / '.join(str(p[f]) for p in ps)})")
+                if len({p['link'] for p in ps}) < 2: errs.append(f"{name} pair {k}: the two posts need different guides")
+        if e.get('replaces_default') and e.get('start_week'):
+            import datetime as dt
+            y, w = e['start_week'].split('-W'); first = dt.date.fromisocalendar(int(y), int(w), 1)
+            last = first + dt.timedelta(weeks=len((e.get('weekday_plan') or {}).get('order', [1])))
+            for p in pack['posts']:
+                if not first <= dt.datetime.fromisoformat(p['when']).date() < last: continue   # only its own weeks
+                if p['channel'] != e['channel'] or (p.get('experiment') or {}).get('name') == name: continue
+                if not str(p.get('fallback') or '').strip():
+                    errs.append(f"{p.get('id', p['media'])}: while {name} runs, a {e['channel']} post outside it is an emergency fallback and must say why (\"fallback\": \"<reason>\")")
     return errs
 
 
@@ -374,6 +431,7 @@ def check(pack):
     if pack.get('lamplight') and pack.get('template', 1) < 4: errs.append('lamplight specs need a template-4 pack')
     errs += illustrated_errors(pack, running_now)
     errs += weekday_plan_errors(pack, running_now)
+    if pack.get('template', 1) >= 4: errs += pairing_errors(pack, running_now) + hold_errors(pack)
     return errs
 
 

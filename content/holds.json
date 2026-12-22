@@ -1,0 +1,13 @@
+{
+ "note": "Guides and passages held for Instagram Reels that are already written for a coming pack. Another pack may not use a held guide on that channel within the 14-day guide gap, or a held passage on any channel within 42 days. tools/build.py enforces it for template-4 packs; a hold ends when its own pack is committed.",
+ "holds": [
+  {"pack": "2027-W01", "channel": "instagram", "date": "2027-01-05", "guide": "how-to-read-the-bible-in-a-year", "verses": []},
+  {"pack": "2027-W01", "channel": "instagram", "date": "2027-01-06", "guide": "how-to-pray", "verses": []},
+  {"pack": "2027-W01", "channel": "instagram", "date": "2027-01-07", "guide": "what-to-pray-when-you-cant-sleep", "verses": [["PSA", 27, 14]]},
+  {"pack": "2027-W01", "channel": "instagram", "date": "2027-01-09", "guide": "prayer-for-anxiety", "verses": []},
+  {"pack": "2027-W02", "channel": "instagram", "date": "2027-01-12", "guide": "encouraging-bible-verses", "verses": []},
+  {"pack": "2027-W02", "channel": "instagram", "date": "2027-01-13", "guide": "bible-verses-about-hope", "verses": [["LAM", 3, 25]]},
+  {"pack": "2027-W02", "channel": "instagram", "date": "2027-01-14", "guide": "how-to-start-a-prayer-journal", "verses": []},
+  {"pack": "2027-W02", "channel": "instagram", "date": "2027-01-16", "guide": "the-lords-prayer", "verses": [["MAT", 6, 11]]}
+ ]
+}
