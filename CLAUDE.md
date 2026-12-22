@@ -126,10 +126,11 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    `ops/buffer-<date>.json` (not committed; it holds captions only, no personal data). `list_posts` with `includeMetrics`
    (status sent, last ~8 weeks) → `metrics/<date>.json`; `python3 tools/ledger.py metrics/<date>.json`;
    `python3 tools/analyze.py metrics/<date>.json --out content/reports/<date>.md`.
+   Every report from 2026-12-23 opens with the Wednesday brief (`content/improvement.md`), written once the pack is built.
    While `ig-identity` or `ig-rotation` has published Reels, replace the report's "Creative read" TODO with your own reading, after looking at
    each new Reel at phone size next to its numbers. Three short parts: **What we saw** (counts, by Reel), **What we think**
    (each line starts "Hypothesis:" and names the Reels behind it; compare opening line, job, length, picture and ask, not just
-   the arm), **What we'll try next** (one or two changes to words or topics for the next unwritten week; never a change to the
+   the arm), **What we'll try next** (the change that goes into both arms of the week being built, logged in `content/improvement.md`; never a change to the
    test's rules, and never a reason to rewrite a queued post). Then follow the rest of the weekly loop in
    `content/improvement.md`: the searches, the craft review lines and at most two recommendations. Special reports: 2027-01-13
    carries the recommended TikTok and Pinterest transition timeline; 2027-02-03 evaluates `ig-identity` on its own 16 Reels and
@@ -150,7 +151,7 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    this pack's commit: set its `status` to `running`, `since` to today and `start_week` to this pack id, and set
    `content/illustrated.json` `"enabled": true`. Then fill the week exactly as its `weekday_plan` says (the build enforces it).
    W01 and W02 are already written and reviewed: copy the `illustrated`, `lamplight` and `posts` entries for this pack from the
-   store's `specs/ig-identity.json` unchanged (if the start slips, move their dates onto the same weekday plan). W03 and W04 have
+   store's `specs/ig-identity.json` (W01 unchanged; W02 may be improved in both halves of a pair, `content/improvement.md`; if the start slips, move their dates onto the same weekday plan). W03 and W04 have
    briefs in the same file: write their specs to the playbook's writing standard, using what the earlier weeks showed, with
    paintings chosen by `tools/illustrated/select.py`. Every post carries `pair`, `theme`, `job`, `purpose` and
    `desired_response`; the build checks that the two halves of a pair match. `content/holds.json` keeps other packs off the guides
@@ -213,9 +214,9 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
 11. Final message (the push notification): only if something needs the owner (a blocker, auth, cost, privacy) or a post was
     held/failed. While `ig-identity` or `ig-rotation` runs: name any published painted Reel that has comments, so the owner can read them in the
     app (Buffer shows counts, not text). After the first painted Reel publishes, confirm `get_post` shows `isAiGenerated`; if not,
-    pause per the experiment's monitoring rules and start with ACTION NEEDED. Otherwise a 3-line summary: preview link, counts per channel, first post date. While `ig-identity` or `ig-rotation` runs, add two lines:
-    "Room vs painted: <reach and actions so far, each arm>, <verdict line>" and "Idea to try: <one hypothesis>". When the
-    report has a recommendation that needs the owner's yes, add it as one line that starts "Recommendation:". Append one line to
+    pause per the experiment's monitoring rules and start with ACTION NEEDED. Otherwise: the schedule line (preview link,
+    counts per channel, first post date), then the five-part Wednesday brief, about 150 words in all. While `ig-identity` or
+    `ig-rotation` has published Reels, item 2 includes Room vs painted so far with the verdict line. Append one line to
     `ops/implementation-log.md` ("<date> weekly run: <pack>, n/n/n scheduled, reserve used: none").
 
 ## Thursday recovery (the second scheduled task)
