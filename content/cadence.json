@@ -37,6 +37,10 @@
    "max_gap_days": 3
   }
  },
+ "instagram_look": {
+  "galaxy_fallback_only_from": "2027-01-04",
+  "why": "Owner's decision 2026-12-21: the galaxy look is retired from regular Instagram publishing. It stays available only as an emergency fallback, and each use names its reason."
+ },
  "instagram_feed": {
   "status": "paused",
   "since": "2026-12-07",

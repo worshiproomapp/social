@@ -26,6 +26,7 @@ Reels uses at least three jobs. No channel runs the same job twice in a row.
 
 **Series** give people a reason to come back: A prayer for tonight, Words to send, One sentence before bed, Back to the page,
 Keep a line. Same label and shape each time, always a new moment.
+The craft review and the moments to draw on are in `content/improvement.md`.
 
 **Opening lines.** Say the moment plainly. Vary the shape across a week: a situation, a question they are already asking, a
 permission, an object or a scene. Not two posts in a week with the same shape.

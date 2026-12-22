@@ -64,6 +64,7 @@ Older monthly packs (`2026-11`, `2026-12`) keep their names; their queued posts 
 - `content/playbook.md`: the creative system: the signature series, the format families and their status, QA at phone size.
 - `content/experiments.json`: the experiment registry (running / planned / paused / retired) with decision rules.
 - `metrics/ledger.csv`: every metric observation with its measurement time and the post's age then (`tools/ledger.py`).
+- `content/improvement.md`: the weekly learn-search-try-recommend loop, the craft review, and what the run decides alone.
 - `ops/implementation-log.md`: what changed in the operation, when, and how it was verified.
 - `content/guides-text/<slug>.txt`: the text of each guide. Context lines, answers and carousel text must come from here.
 - `content/schedules/<pack>.json` (written by the build, committed): post ids, purposes, experiments and media URLs, used by `tools/analyze.py`.
@@ -125,11 +126,14 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    `ops/buffer-<date>.json` (not committed; it holds captions only, no personal data). `list_posts` with `includeMetrics`
    (status sent, last ~8 weeks) → `metrics/<date>.json`; `python3 tools/ledger.py metrics/<date>.json`;
    `python3 tools/analyze.py metrics/<date>.json --out content/reports/<date>.md`.
-   While `ig-identity` has published Reels, replace the report's "Creative read" TODO with your own reading, after looking at
+   While `ig-identity` or `ig-rotation` has published Reels, replace the report's "Creative read" TODO with your own reading, after looking at
    each new Reel at phone size next to its numbers. Three short parts: **What we saw** (counts, by Reel), **What we think**
    (each line starts "Hypothesis:" and names the Reels behind it; compare opening line, job, length, picture and ask, not just
    the arm), **What we'll try next** (one or two changes to words or topics for the next unwritten week; never a change to the
-   test's rules, and never a reason to rewrite a queued post). Never write that a system is winning unless the verdict line says so.
+   test's rules, and never a reason to rewrite a queued post). Then follow the rest of the weekly loop in
+   `content/improvement.md`: the searches, the craft review lines and at most two recommendations. Special reports: 2027-01-13
+   carries the recommended TikTok and Pinterest transition timeline; 2027-02-03 evaluates `ig-identity` on its own 16 Reels and
+   recommends (performance, audience response, brand quality, each named), with no forced winner. Never write that a system is winning unless the verdict line says so.
    First Wednesday of a month: also write `content/reports/<YYYY-MM>-review.md` (what ran, what was decided, what's next,
    external research: see "Research" below) and update `content/strategy.md` only from analyzer findings.
 4. Apply the next due step of `content/strategy.md` "Roadmap and gates" (e.g. the one video-pin test once Phase 1 is
@@ -152,6 +156,11 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    `desired_response`; the build checks that the two halves of a pair match. `content/holds.json` keeps other packs off the guides
    and passages these Reels use. The old galaxy look is an emergency fallback in these weeks: a post with a `fallback` reason,
    no tag, reported in step 11. While it runs, apply its `monitoring` rules every week.
+   `ig-rotation` (owner's decision 2026-12-21) follows it without a gap: the run that builds the week after `ig-identity`'s fourth
+   (target 2027-01-27, pack W05) sets `ig-identity` to `reading` and `ig-rotation` to `running` with `since` and `start_week`, then
+   keeps 2 Room and 2 painted Reels a week in matched pairs on the repeating weekday plan. It is recorded and read apart from
+   `ig-identity`, in four-week blocks. A change of the split is recommended, never made, by the run.
+   The galaxy look is retired on Instagram from 2027-01-04 (`content/cadence.json` `instagram_look`): emergency fallback only.
    Write `content/packs/<pack>.json`, filling each channel to its target minus what legacy packs already hold that week
    (`python3 tools/coverage.py ops/buffer-<date>.json` shows the counts). Then `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
 5. `python3 tools/build.py content/packs/<pack>.json` renders `media/<pack>/`, `previews/<pack>/`, `content/schedules/<pack>.json`, `build/<pack>/schedule.json`.
@@ -202,11 +211,11 @@ Everything here is idempotent: rerunning any step after a failure is safe. Never
    reviewable for weeks, so its `preview_live_at` stays empty). The next pack renders a replacement for each reserve item used (same 3 per channel).
 10. Commit, push, `python3 tools/lock.py release weekly-<pack>`.
 11. Final message (the push notification): only if something needs the owner (a blocker, auth, cost, privacy) or a post was
-    held/failed. While `ig-identity` runs: name any published painted Reel that has comments, so the owner can read them in the
+    held/failed. While `ig-identity` or `ig-rotation` runs: name any published painted Reel that has comments, so the owner can read them in the
     app (Buffer shows counts, not text). After the first painted Reel publishes, confirm `get_post` shows `isAiGenerated`; if not,
-    pause per the experiment's monitoring rules and start with ACTION NEEDED. Otherwise a 3-line summary: preview link, counts per channel, first post date. While `ig-identity` runs, add two lines:
-    "Room vs painted: <reach and actions so far, each arm>, <verdict line>" and "Idea to try: <one hypothesis>". The 2027-01-20 run
-    also asks the owner what Instagram should run from Feb 1 (start with ACTION NEEDED; give a recommendation). Append one line to
+    pause per the experiment's monitoring rules and start with ACTION NEEDED. Otherwise a 3-line summary: preview link, counts per channel, first post date. While `ig-identity` or `ig-rotation` runs, add two lines:
+    "Room vs painted: <reach and actions so far, each arm>, <verdict line>" and "Idea to try: <one hypothesis>". When the
+    report has a recommendation that needs the owner's yes, add it as one line that starts "Recommendation:". Append one line to
     `ops/implementation-log.md` ("<date> weekly run: <pack>, n/n/n scheduled, reserve used: none").
 
 ## Thursday recovery (the second scheduled task)

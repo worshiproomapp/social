@@ -50,6 +50,30 @@ class Pairing(unittest.TestCase):
     def test_not_running_checks_nothing(self): self.assertEqual(self.e([post(1, 'painted', '2027-01-05', 'how-to-pray')], {}), [])
 
 
+class Rotation(unittest.TestCase):
+    R = dict(REG['ig-rotation'], status='running', start_week='2027-W05')
+    def p(self, arm, day): return dict(id='x' + day, media='m', channel='instagram', when=day + 'T12:00:00-06:00', experiment={'name': 'ig-rotation', 'arm': arm})
+    def test_kept_apart_from_the_experiment(self):
+        self.assertNotIn('repeat', E['weekday_plan']); self.assertTrue(self.R['weekday_plan']['repeat'])
+        run = {'ig-identity': dict(E, start_week='2027-W01')}   # the original never accepts a fifth week
+        self.assertTrue(B.weekday_plan_errors({'posts': [dict(self.p('painted', '2027-02-02'), experiment={'name': 'ig-identity', 'arm': 'painted'})]}, run))
+    def test_plan_repeats(self):
+        e = lambda *a: B.weekday_plan_errors({'posts': [self.p(*a)]}, {'ig-rotation': self.R})
+        self.assertEqual(e('painted', '2027-02-02') + e('painted', '2027-03-02') + e('room', '2027-03-09'), []); self.assertTrue(e('painted', '2027-03-09'))
+    def test_blocks_are_read_separately(self):
+        r = lambda a, day, d: dict(id=a + day, arm=a, pair=day[:7], sent=day, kind='video', denom=d, watch=3, likes=1, comments=0, saves=0, shares=0, follows=None)
+        t = '\n'.join(A.rotation_blocks([r('room', '2027-02-03', 11), r('painted', '2027-02-02', 22), r('room', '2027-03-02', 33), r('painted', '2027-03-03', 44)], 'ig-rotation', {}, self.R))
+        self.assertIn('block 1 (2027-02-01 to 2027-02-28', t); self.assertIn('block 2', t); self.assertIn('1 Reels, 33 reach', t); self.assertNotIn('44 reach (median 33', t)
+        self.assertIsNone(A.rotation_blocks([], 'ig-identity', {}, E))
+
+
+class Retired(unittest.TestCase):
+    def e(self, **k): return B.look_errors(dict(pack='2027-W06', lamplight=[{'id': 'room'}], illustrated=[{'id': 'art'}], posts=[dict(dict(id='x', channel='instagram', media='galaxy', when='2027-02-09T12:00:00-06:00'), **k)]))
+    def test_galaxy_needs_an_emergency(self):
+        self.assertTrue(self.e()); self.assertEqual(self.e(fallback='render failed') + self.e(media='room') + self.e(media='art'), [])
+        self.assertEqual(self.e(when='2027-01-03T12:00:00-06:00') + self.e(channel='tiktok') + self.e(channel='pinterest'), [])
+
+
 class Holds(unittest.TestCase):
     def setUp(self):
         f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)

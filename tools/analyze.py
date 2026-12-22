@@ -166,7 +166,7 @@ def system_decision(er, exp):
     return L
 
 
-PAIR_RULES = {'ig-identity': ('room', 'painted')}   # two new systems, neither is a control (content/experiments.json)
+PAIR_RULES = {'ig-identity': ('room', 'painted'), 'ig-rotation': ('room', 'painted')}   # two new systems, neither is a control (content/experiments.json)
 
 
 def pair_decision(er, exp, first_read=None):
@@ -213,6 +213,24 @@ def pair_decision(er, exp, first_read=None):
     else:
         k = S[hi]['rate'] / S[lo]['rate']
         L.append(f"  - response verdict: " + (f'PRELIMINARY LEAD for {hi} ({k:.1f}x engagement per 100 reached)' if k >= RATIO else f'NO CLEAR DIFFERENCE ({k:.1f}x)'))
+    return L
+
+
+def rotation_blocks(er, exp, first_read=None, plan=None):
+    """An open-ended rotation is read in separate four-week blocks from its start_week, never pooled with each other or with the
+    experiment before it. Returns the lines for each block."""
+    if plan is None:
+        reg = json.load(open(os.path.join(ROOT, 'content', 'experiments.json')))['experiments']
+        plan = next((e for e in reg if e['name'] == exp), {})
+    if not (plan.get('weekday_plan') or {}).get('repeat') or not plan.get('start_week'): return None
+    y, w = plan['start_week'].split('-W'); first = dt.date.fromisocalendar(int(y), int(w), 1); size = len(plan['weekday_plan']['order'])
+    blocks = defaultdict(list)
+    for r in er: blocks[(dt.date.fromisoformat(r['sent']) - first).days // (7 * size)].append(r)
+    L = []
+    for b in sorted(blocks):
+        a = first + dt.timedelta(weeks=b * size)
+        L.append(f"- {exp} block {b + 1} ({a.isoformat()} to {(a + dt.timedelta(days=7 * size - 1)).isoformat()}; its own result, not pooled):")
+        L += pair_decision(blocks[b], exp, first_read)[1:]
     return L
 
 
@@ -266,7 +284,7 @@ def report(rs):
                 if ch in ('tiktok', 'instagram'):
                     L += watch_compare(er)
                     L += system_decision(er, exp)
-                    L += pair_decision(er, exp, first_reads())
+                    fr = first_reads(); L += rotation_blocks(er, exp, fr) or pair_decision(er, exp, fr)
                 for num, label in (('saves', 'saves'), ('shares', 'shares')):
                     L += compare(er, 'arm', num, label)
             L.append('')

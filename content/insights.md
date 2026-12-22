@@ -4,10 +4,21 @@ Observations and hypotheses, each with its denominator. Nothing here is a FINDIN
 the monthly pack treats these as things to test, not rules.
 
 ## 2026-12-21 Instagram creative reassessment (Buffer metrics as of Dec 21)
-- observation: the eight Reels sent so far reached 3, 5, 7, 18, 23, 56, 102 and 110 people. The best (Dec 18, "too tired to pray", Matthew
-  11:28) also drew 23 likes from 110 people; the other seven drew 13 likes from 214.
-- hypothesis: one recognizable moment beats a topic. The Dec 18 Reel names a state people know; "Bible verses about strength" (Dec 14)
-  reached 7. Two posts, different days: a direction for the writing, not a finding. `ig-identity` pairs hold the moment equal.
+- observation: the eight Reels sent so far reached 3, 5, 7, 18, 23, 56, 102 and 110 people. The Dec 18 Reel (Matthew 11:28) reached 110
+  with 23 likes; the other seven drew 13 likes from 214.
+- correction (same day): "too tired to pray" was only in that Reel's caption. On screen it said "For the weary" and "Rest starts with
+  three words." Its watch time (2.45 s) was ordinary, with 0 saves and 0 shares. The likes are real; the cause is unknown.
+- observation: the strongest post on any channel is a TikTok, Dec 17, Psalm 147:3, "For a heart that’s been broken.": 204 reach, 53 likes,
+  3 shares, 4.76 s average watch. On Instagram the same verse under a different headline ("He bends down to broken hearts.") reached 18
+  but held 5.08 s, the longest of the four `ig-render` Reels.
+- hypothesis: both name a hurt in the reader's own terms, use a short verse (11 and 17 words) and the slow night piano. Against it: the
+  Dec 14 strength Reel (a short verse for tired people, brighter music) reached 7. To separate these, vary one at a time across the
+  coming weeks: named hurt or not, verse length, music. Two posts are a lead, not a pattern.
+- [vendor analysis, 2,200+ viral Christian Reels from accounts of 1,000-100,000 followers, Nov 2026, survivorship bias] daily prayers are
+  among the most common ideas and written-on-screen prayers appear in it; verse explainers show a face least often (41%). Supports our
+  faceless prayer and single-verse formats; most other ideas there depend on a person on camera, which is off-brand for us.
+- [YouVersion, 2026] Romans 12:2 was the most engaged verse, then Philippians 4:6; Psalm 91 was the top search, with anxiety, hope and
+  healing among the most common. Ideas: renewal of the mind as a New Year moment; Psalm 91 for one specific night, not as a topic.
 - observation: 2 saves and 0 shares across those eight Reels. No Reel so far was written for someone to send.
 - [industry reporting of Instagram's head, 2025-2026] watch time, likes per reach and sends per reach weigh most, sends most for
   reaching people who don't follow (Buffer guide, Oct 2026). Buffer's `shares` is the nearest number we get.

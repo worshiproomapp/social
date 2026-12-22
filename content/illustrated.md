@@ -28,7 +28,9 @@ Approved by the owner on 2026-12-15:
 - 49 paintings, each with its rotation rule. Feed is held; Toast runs on Tuesdays only (Central time).
 - The narrow exception, the disclosure approach and private storage.
 - The Instagram experiment. On 2026-12-21 the owner replaced `ig-painted` (against the old look, from Jan 25) with
-  `ig-identity` (against The Room, four weeks from Jan 4). Every approval, restriction and safeguard above stays.
+  `ig-identity` (against The Room, four weeks from Jan 4). Later that day he approved
+  `ig-rotation`, which keeps two painted Reels a week from Feb 1 with no end date. Every approval, restriction and safeguard
+  above stays.
 
 The switch stays OFF until `ig-identity`'s `starts_after` holds at a Wednesday build (CLAUDE.md step 4). That build turns it on
 in the same commit.

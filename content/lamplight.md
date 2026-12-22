@@ -1,7 +1,7 @@
 # The Room (`lamplight-2`): how to make it, check it and run it
 
 The owner approved The Room on 2026-12-15 as a limited challenger, never the default. It appears only as the challenger arm of a
-RUNNING experiment in `content/experiments.json` (`pin-paper`, `ig-identity`, `tt-room`), which list it under `lamplight_arms`.
+RUNNING experiment in `content/experiments.json` (`pin-paper`, `ig-identity`, `ig-rotation`, `tt-room`), which list it under `lamplight_arms`.
 `tools/build.py --check` rejects a lamplight spec anywhere else, and rejects a lamplight-arm post whose media is not one. To roll
 back, set the experiment's status to `paused`: every lamplight post then fails the check, and legacy output is untouched.
 

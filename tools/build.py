@@ -196,8 +196,10 @@ def weekday_plan_errors(pack, exps_running):
         monday = dt.date.fromisocalendar(int(y), int(w), 1)
         day = dt.datetime.fromisoformat(p['when']).astimezone(ZoneInfo(plan.get('tz', 'America/Chicago'))).date()
         i = (day - monday).days // 7; tag = p.get('id', p['media'])
-        if i < 0 or i >= len(plan['order']): errs.append(f"{tag}: {x['name']} runs {len(plan['order'])} weeks from {e['start_week']}; {day} is outside them"); continue
-        allowed = plan[plan['order'][i]].get(x.get('arm'), [])
+        if i >= 0 and plan.get('repeat'): i_plan = i % len(plan['order'])   # an open-ended rotation repeats its balanced weeks
+        else: i_plan = i
+        if i < 0 or i_plan >= len(plan['order']): errs.append(f"{tag}: {x['name']} runs {len(plan['order'])} weeks from {e['start_week']}; {day} is outside them"); continue
+        allowed = plan[plan['order'][i_plan]].get(x.get('arm'), [])
         if names[day.weekday()] not in allowed:
             errs.append(f"{tag}: {x['name']} week {i + 1} puts {x.get('arm')} on {'/'.join(allowed)} (Central time), not {names[day.weekday()]}")
         k = (x['name'], i, x.get('arm')); count[k] = count.get(k, 0) + 1
@@ -229,13 +231,26 @@ def pairing_errors(pack, exps_running):
         if e.get('replaces_default') and e.get('start_week'):
             import datetime as dt
             y, w = e['start_week'].split('-W'); first = dt.date.fromisocalendar(int(y), int(w), 1)
-            last = first + dt.timedelta(weeks=len((e.get('weekday_plan') or {}).get('order', [1])))
+            wp = e.get('weekday_plan') or {}
+            last = dt.date.max if wp.get('repeat') else first + dt.timedelta(weeks=len(wp.get('order', [1])))
             for p in pack['posts']:
                 if not first <= dt.datetime.fromisoformat(p['when']).date() < last: continue   # only its own weeks
                 if p['channel'] != e['channel'] or (p.get('experiment') or {}).get('name') == name: continue
                 if not str(p.get('fallback') or '').strip():
                     errs.append(f"{p.get('id', p['media'])}: while {name} runs, a {e['channel']} post outside it is an emergency fallback and must say why (\"fallback\": \"<reason>\")")
     return errs
+
+
+def look_errors(pack):
+    """The galaxy look is retired from regular Instagram publishing (content/cadence.json instagram_look): from that date an
+    Instagram post is The Room or an approved painting, or it names the emergency that made it a fallback."""
+    import datetime as dt
+    since = (CADENCE.get('instagram_look') or {}).get('galaxy_fallback_only_from')
+    if not since or str(pack.get('pack') or '').startswith('YYYY') or pack.get('reserve'): return []
+    new = {s['id'] for k in ('lamplight', 'illustrated') for s in pack.get(k, [])}
+    return [f"{p.get('id', p['media'])}: the galaxy look is an emergency fallback on Instagram from {since}; use The Room or a painting, or say why (\"fallback\": \"<reason>\")"
+            for p in pack['posts'] if p['channel'] == 'instagram' and p['media'] not in new and not str(p.get('fallback') or '').strip()
+            and dt.datetime.fromisoformat(p['when']).date() >= dt.date.fromisoformat(since)]
 
 
 def illustrated_errors(pack, exps_running):
@@ -431,7 +446,7 @@ def check(pack):
     if pack.get('lamplight') and pack.get('template', 1) < 4: errs.append('lamplight specs need a template-4 pack')
     errs += illustrated_errors(pack, running_now)
     errs += weekday_plan_errors(pack, running_now)
-    if pack.get('template', 1) >= 4: errs += pairing_errors(pack, running_now) + hold_errors(pack)
+    if pack.get('template', 1) >= 4: errs += pairing_errors(pack, running_now) + hold_errors(pack) + look_errors(pack)
     return errs
 
 
