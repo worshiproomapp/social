@@ -31,9 +31,10 @@
    "buffer_id": "6b2c2eaa3bd26f9f13f788ab"
   },
   "2026-W53-ig-02": {
-   "stage": "create-sent",
-   "at": "2026-12-23T20:27:30+00:00",
-   "error": "media by Pages URL"
+   "stage": "created",
+   "at": "2026-12-23T20:27:39+00:00",
+   "error": "media by Pages URL",
+   "buffer_id": "6b2c2eb82880381f191008a2"
   }
  },
  "preview_live_at": "2026-12-23T20:26:00Z"
