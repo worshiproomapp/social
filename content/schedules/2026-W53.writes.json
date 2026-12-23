@@ -19,9 +19,10 @@
    "buffer_id": "6b2c2e872880381f190ffe11"
   },
   "2026-W53-tt-02": {
-   "stage": "create-sent",
-   "at": "2026-12-23T20:26:57+00:00",
-   "error": "media by Pages URL"
+   "stage": "created",
+   "at": "2026-12-23T20:27:08+00:00",
+   "error": "media by Pages URL",
+   "buffer_id": "6b2c2e99ee91708c6ecdab15"
   }
  },
  "preview_live_at": "2026-12-23T20:26:00Z"
