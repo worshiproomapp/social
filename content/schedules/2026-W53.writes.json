@@ -11,6 +11,11 @@
    "at": "2026-12-23T20:26:35+00:00",
    "error": "upload_asset refused (connector permission); media by Pages URL",
    "buffer_id": "6b2c2e77a67e7d5caa4a8f21"
+  },
+  "2026-W53-tt-01": {
+   "stage": "create-sent",
+   "at": "2026-12-23T20:26:39+00:00",
+   "error": "media by Pages URL"
   }
  },
  "preview_live_at": "2026-12-23T20:26:00Z"
