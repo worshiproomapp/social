@@ -47,6 +47,7 @@ def guide_dates():
     """(channel, guide) -> [local datetimes] from every committed schedule except the reserve's standby copy."""
     out = {}
     for f in glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
+        if f.endswith('.writes.json'): continue  # write logs (CLAUDE.md step 8) are not schedules
         if os.path.basename(f) == 'reserve.json': continue  # standby copies; reserve-used.json (real uses) counts
         for p in json.load(open(f)):
             if p.get('pulled'): continue

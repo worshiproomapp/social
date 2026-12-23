@@ -26,6 +26,7 @@ COLS = ['measured_at', 'snapshot_at', 'age_days', 'buffer_id', 'post_id', 'chann
 def schedule_index():
     by_bid, by_asset = {}, {}
     for f in glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
+        if f.endswith('.writes.json'): continue  # write logs (CLAUDE.md step 8) are not schedules
         for p in json.load(open(f)):
             if p.get('buffer_id'): by_bid[p['buffer_id']] = p
             urls = [p['url']] if p.get('url') else [i['url'] for i in p.get('images', [])]

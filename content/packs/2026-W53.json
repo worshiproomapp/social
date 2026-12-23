@@ -1,0 +1,495 @@
+{
+ "pack": "2026-W53",
+ "template": 4,
+ "note": "Week of Dec 28, 2026 – Jan 3, 2027 (New Year week). No legacy posts fall in this week, so the pack fills 5/4/5. TikTok: 1 current-system video (tt-system current arm: a prayer for the end of a long year) and 4 payoff-first videos. Instagram: 4 payoff Reels, each its own Instagram render, untagged (ig-render counts posts through Dec 27; the galaxy look is still regular until Jan 4). Pinterest: 5 galaxy image pins, each on a guide not pinned in 14+ days (Jeremiah 29, morning prayer, the printable plans, guidance, Psalm 23). pin-paper NOT started: its gate includes the stage-3 delivery check (the last pin's page loads publicly), which this cloud run cannot perform (Pinterest refuses automated fetches; the check is by hand in a logged-out browser), so the week is built in the current look and pin-paper stays planned. Art store not attachable in this run (no illustrated posts; none were due before ig-identity). Improvement C1 (content/improvement.md) applied to every new post in every arm: the on-screen opening and the caption open on one recognizable moment. No passage used in the previous 6 weeks; no guide or passage held in content/holds.json. Analyzer (content/reports/2026-12-23.md): no findings.",
+ "payoff": [
+  {
+   "id": "p-quiet-house-john-14-18",
+   "kicker": "After the holidays",
+   "head": "Everyone went home. The house is quiet.",
+   "head_em": "quiet.",
+   "quote": "I will not leave you orphans. I will come to you.",
+   "key": "I will come to you.",
+   "ref": "John 14:18",
+   "verify": [
+    [
+     "JHN",
+     14,
+     18,
+     18
+    ]
+   ],
+   "go_deeper": "Bible verses about loneliness",
+   "music": "F",
+   "seconds": 9,
+   "desired_response": "save"
+  },
+  {
+   "id": "p-good-thing-psalm-65-11",
+   "kicker": "For New Year’s Eve",
+   "head": "Before this year ends, name one good thing.",
+   "head_em": "one good thing.",
+   "ig": {
+    "kicker": "The last day of the year",
+    "head": "What was good this year? Write one thing down.",
+    "head_em": "one thing"
+   },
+   "quote": "You crown the year with your bounty. Your carts overflow with abundance.",
+   "key": "You crown the year",
+   "ref": "Psalm 65:11",
+   "verify": [
+    [
+     "PSA",
+     65,
+     11,
+     11
+    ]
+   ],
+   "go_deeper": "How to start a prayer journal",
+   "music": "G",
+   "seconds": 9,
+   "desired_response": "answer-privately"
+  },
+  {
+   "id": "p-blessing-psalm-121-8",
+   "kicker": "Words to send",
+   "head": "For anyone starting this year with a lot ahead.",
+   "head_em": "a lot ahead.",
+   "quote": "Yahweh will keep your going out and your coming in, from this time forward, and forever more.",
+   "key": "from this time forward,",
+   "ref": "Psalm 121:8",
+   "verify": [
+    [
+     "PSA",
+     121,
+     8,
+     8
+    ]
+   ],
+   "go_deeper": "Encouraging Bible verses for hard days",
+   "music": "F",
+   "seconds": 10,
+   "desired_response": "send"
+  },
+  {
+   "id": "p-sunday-matthew-6-34",
+   "kicker": "Sunday night",
+   "head": "Holiday’s over. Work starts tomorrow.",
+   "head_em": "Work starts tomorrow.",
+   "ig": {
+    "kicker": "The last Sunday of the break",
+    "head": "Monday is already loud in your head.",
+    "head_em": "already loud"
+   },
+   "quote": "Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient.",
+   "key": "don’t be anxious for tomorrow,",
+   "ref": "Matthew 6:34",
+   "verify": [
+    [
+     "MAT",
+     6,
+     34,
+     34
+    ]
+   ],
+   "go_deeper": "Bible verses about anxiety",
+   "music": "D",
+   "seconds": 10,
+   "desired_response": "save"
+  },
+  {
+   "id": "p-first-day-joshua-1-9",
+   "kicker": "Words to send",
+   "head": "For someone with a first day coming up.",
+   "head_em": "a first day",
+   "quote": "Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for Yahweh your God is with you wherever you go.",
+   "key": "is with you wherever you go.",
+   "ref": "Joshua 1:9",
+   "verify": [
+    [
+     "JOS",
+     1,
+     9,
+     9
+    ]
+   ],
+   "go_deeper": "Bible verses about strength",
+   "music": "D",
+   "seconds": 11,
+   "desired_response": "send"
+  },
+  {
+   "id": "p-morning-mark-1-35",
+   "kicker": "A new year of mornings",
+   "head": "Before you check your phone tomorrow.",
+   "head_em": "check your phone",
+   "quote": "Early in the morning, while it was still dark, he rose up and went out, and departed into a deserted place, and prayed there.",
+   "key": "and prayed there.",
+   "ref": "Mark 1:35",
+   "verify": [
+    [
+     "MRK",
+     1,
+     35,
+     35
+    ]
+   ],
+   "go_deeper": "A morning prayer to start your day",
+   "music": "F",
+   "seconds": 11,
+   "desired_response": "save"
+  }
+ ],
+ "videos": [
+  {
+   "id": "v-long-year-isaiah-40-31",
+   "kicker": "A prayer for strength",
+   "hook": "Did this year take more than you had?",
+   "hook_em": "more than you had?",
+   "leadin": "For the last days of a long year:",
+   "pages": [
+    {
+     "chunks": [
+      "but those who wait",
+      "for Yahweh will renew",
+      "their strength.",
+      "They will mount up",
+      "with wings like eagles.",
+      "They will run,",
+      "and not be weary.",
+      "They will walk,",
+      "and not faint."
+     ],
+     "open": true,
+     "close": true,
+     "ref": "Isaiah 40:31"
+    },
+    {
+     "label": "A prayer for the end of the year",
+     "style": "prayer",
+     "chunks": [
+      "Lord, this year",
+      "took more than I had.",
+      "Thank You for",
+      "carrying me through it.",
+      "Renew my strength",
+      "for what comes next."
+     ]
+    }
+   ],
+   "go_deeper": "A prayer for strength in hard times",
+   "music": "D",
+   "verify": [
+    [
+     "ISA",
+     40,
+     31,
+     31
+    ]
+   ],
+   "link": "https://worshiproom.com/guides/prayer-for-strength",
+   "desired_response": "finish"
+  }
+ ],
+ "images": [
+  {
+   "id": "pin-jeremiah-29-12-13",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Jeremiah 29:11 meaning",
+   "headline": "Jeremiah 29:11 meaning: keep reading to verse 13.",
+   "headline_em": "keep reading",
+   "leadin": "The promise of a future comes with an invitation: call on me, pray to me, seek me with all your heart.",
+   "quote": "You shall call on me, and you shall go and pray to me, and I will listen to you. You shall seek me and find me, when you search for me with all your heart.",
+   "ref": "Jeremiah 29:12–13",
+   "verify": [
+    [
+     "JER",
+     29,
+     12,
+     13
+    ]
+   ],
+   "go_deeper": "Jeremiah 29:11 meaning and context",
+   "bg": 14000
+  },
+  {
+   "id": "pin-morning-psalm-118-24",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Morning prayer",
+   "headline": "A morning prayer to start your day with God.",
+   "headline_em": "with God.",
+   "leadin": "Psalm 118:24 also works as a one-line morning prayer.",
+   "quote": "This is the day that Yahweh has made. We will rejoice and be glad in it!",
+   "ref": "Psalm 118:24",
+   "verify": [
+    [
+     "PSA",
+     118,
+     24,
+     24
+    ]
+   ],
+   "go_deeper": "A morning prayer to start your day",
+   "bg": 26000
+  },
+  {
+   "id": "pin-printable-plan-psalm-19-7",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Free printable Bible reading plans",
+   "headline": "Free printable Bible reading plan for 2027 (PDF).",
+   "headline_em": "for 2027",
+   "leadin": "Start any day. You don't have to start on January 1.",
+   "quote": "Yahweh’s law is perfect, restoring the soul. Yahweh’s covenant is sure, making wise the simple.",
+   "ref": "Psalm 19:7",
+   "verify": [
+    [
+     "PSA",
+     19,
+     7,
+     7
+    ]
+   ],
+   "go_deeper": "Free printable Bible reading plans",
+   "bg": 38000
+  },
+  {
+   "id": "pin-wisdom-james-1-5",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "A prayer for guidance",
+   "headline": "A prayer for wisdom for the year ahead.",
+   "headline_em": "the year ahead.",
+   "leadin": "When you need direction, ask God for wisdom.",
+   "quote": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him.",
+   "ref": "James 1:5",
+   "verify": [
+    [
+     "JAS",
+     1,
+     5,
+     5
+    ]
+   ],
+   "go_deeper": "A prayer for guidance and wisdom",
+   "bg": 14000
+  },
+  {
+   "id": "pin-psalm-23-4",
+   "w": 1000,
+   "h": 1500,
+   "kicker": "Psalm 23 meaning",
+   "headline": "Psalm 23 meaning, verse by verse.",
+   "headline_em": "verse by verse.",
+   "leadin": "The psalm doesn't promise there will be no dark valleys. It promises you won't walk them alone.",
+   "quote": "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me.",
+   "ref": "Psalm 23:4",
+   "verify": [
+    [
+     "PSA",
+     23,
+     4,
+     4
+    ]
+   ],
+   "go_deeper": "Psalm 23 meaning, verse by verse",
+   "bg": 26000
+  }
+ ],
+ "carousels": [],
+ "posts": [
+  {
+   "id": "2026-W53-pin-01",
+   "channel": "pinterest",
+   "media": "pin-jeremiah-29-12-13",
+   "when": "2026-12-28T20:00:00-06:00",
+   "when_label": "Mon Dec 28, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/jeremiah-29-11-meaning",
+   "purpose": "visit",
+   "desired_response": "save",
+   "title": "Jeremiah 29:11 Meaning: Why Verses 12–13 Matter",
+   "board": "Bible Study & Reading Plans",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: Jeremiah 29:11 meaning. Heading: Jeremiah 29:11 meaning: keep reading to verse 13. On a parchment card: The promise of a future comes with an invitation: call on me, pray to me, seek me with all your heart. “You shall call on me, and you shall go and pray to me, and I will listen to you. You shall seek me and find me, when you search for me with all your heart.” Jeremiah 29:12–13. Footer: Go deeper: Jeremiah 29:11 meaning and context. Worship Room, worshiproom.com.",
+   "caption": "Jeremiah 29:11 is a favorite verse for a new year. The next two verses tell you what to do with it: “You shall call on me, and you shall go and pray to me, and I will listen to you. You shall seek me and find me, when you search for me with all your heart.” Jeremiah 29:12–13. The promise of a future comes with an invitation. What Jeremiah 29:11 meant to its first readers, and what it means for you, from Worship Room."
+  },
+  {
+   "id": "2026-W53-tt-01",
+   "channel": "tiktok",
+   "media": "p-quiet-house-john-14-18",
+   "when": "2026-12-29T19:30:00-06:00",
+   "when_label": "Tue Dec 29, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-loneliness",
+   "purpose": "discover",
+   "desired_response": "save",
+   "experiment": {
+    "name": "tt-system",
+    "arm": "payoff"
+   },
+   "caption": "Everyone went home, the dishes are done, and the house is quiet again. John 14:18: “I will not leave you orphans. I will come to you.” Jesus said this the night before the cross, to people who were about to feel very alone. He doesn’t leave when the guests do. More Bible verses about loneliness, from Worship Room: worshiproom.com/guides/bible-verses-about-loneliness #bibleverse #loneliness #afterchristmas #christiantiktok"
+  },
+  {
+   "id": "2026-W53-ig-01",
+   "channel": "instagram",
+   "media": "p-first-day-joshua-1-9",
+   "when": "2026-12-29T12:00:00-06:00",
+   "when_label": "Tue Dec 29, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-strength",
+   "purpose": "discover",
+   "desired_response": "send",
+   "series": "Words to send",
+   "caption": "For someone with a first day coming up: a new job, a new school, a new city, the first week back after a hard year.\n\nJoshua 1:9: “Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for Yahweh your God is with you wherever you go.”\n\nGod said this to Joshua on the edge of something new and frightening. If someone you love is standing there now, send it to them.\n\nMore Bible verses about strength, from Worship Room: worshiproom.com/guides/bible-verses-about-strength\n\n#bibleverse #newyear #courage #faith"
+  },
+  {
+   "id": "2026-W53-tt-02",
+   "channel": "tiktok",
+   "media": "v-long-year-isaiah-40-31",
+   "when": "2026-12-30T19:30:00-06:00",
+   "when_label": "Wed Dec 30, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/prayer-for-strength",
+   "purpose": "discover",
+   "desired_response": "finish",
+   "experiment": {
+    "name": "tt-system",
+    "arm": "current"
+   },
+   "caption": "When this year took more out of you than anyone knows. Isaiah 40:31: “but those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint.” A prayer for the last days of a long year: Lord, this year took more than I had. Thank You for carrying me through it. Renew my strength for what comes next. Amen. More prayers for strength, from Worship Room: worshiproom.com/guides/prayer-for-strength #prayer #strength #newyear #christiantiktok"
+  },
+  {
+   "id": "2026-W53-pin-02",
+   "channel": "pinterest",
+   "media": "pin-morning-psalm-118-24",
+   "when": "2026-12-30T20:00:00-06:00",
+   "when_label": "Wed Dec 30, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/morning-prayer",
+   "purpose": "visit",
+   "desired_response": "save",
+   "title": "A Morning Prayer to Start Your Day With God (Psalm 118:24)",
+   "board": "Prayers",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: Morning prayer. Heading: A morning prayer to start your day with God. On a parchment card: Psalm 118:24 also works as a one-line morning prayer. “This is the day that Yahweh has made. We will rejoice and be glad in it!” Psalm 118:24. Footer: Go deeper: A morning prayer to start your day. Worship Room, worshiproom.com.",
+   "caption": "The first mornings of a new year, before the phone and the news. “This is the day that Yahweh has made. We will rejoice and be glad in it!” Psalm 118:24 works as a one-line morning prayer. A good morning prayer thanks God for the new day, offers Him your plans, and asks for guidance and strength. A fuller morning prayer, short prayers for different kinds of mornings, and a simple five-minute routine, from Worship Room."
+  },
+  {
+   "id": "2026-W53-ig-02",
+   "channel": "instagram",
+   "media": "p-good-thing-psalm-65-11",
+   "when": "2026-12-31T12:00:00-06:00",
+   "when_label": "Thu Dec 31, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/how-to-start-a-prayer-journal",
+   "purpose": "save",
+   "desired_response": "answer-privately",
+   "caption": "The last day of the year. Before you look ahead, look back for a minute: what was one good thing?\n\nPsalm 65:11: “You crown the year with your bounty. Your carts overflow with abundance.”\n\nIt can be small. Write it down tonight, just for you and God, and read it again next December.\n\nA simple way to start a prayer journal, from Worship Room: worshiproom.com/guides/how-to-start-a-prayer-journal\n\n#newyearseve #gratitude #prayerjournal #faith"
+  },
+  {
+   "id": "2026-W53-tt-03",
+   "channel": "tiktok",
+   "media": "p-good-thing-psalm-65-11",
+   "when": "2026-12-31T21:00:00-06:00",
+   "when_label": "Thu Dec 31, 9:00 PM CT",
+   "link": "https://worshiproom.com/guides/how-to-start-a-prayer-journal",
+   "purpose": "discover",
+   "desired_response": "answer-privately",
+   "experiment": {
+    "name": "tt-system",
+    "arm": "payoff"
+   },
+   "caption": "The last night of the year. Before the countdown, think of one good thing God gave you in it, even a small one. Psalm 65:11: “You crown the year with your bounty. Your carts overflow with abundance.” Gratitude is easier to keep when it’s written down. A simple way to start a prayer journal, from Worship Room: worshiproom.com/guides/how-to-start-a-prayer-journal #newyearseve #gratitude #bibleverse #christiantiktok"
+  },
+  {
+   "id": "2026-W53-pin-03",
+   "channel": "pinterest",
+   "media": "pin-printable-plan-psalm-19-7",
+   "when": "2026-12-31T20:00:00-06:00",
+   "when_label": "Thu Dec 31, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/printable-bible-reading-plan",
+   "purpose": "visit",
+   "desired_response": "save",
+   "title": "Free Printable Bible Reading Plan 2027 (365-Day and 30-Day PDF)",
+   "board": "Bible Study & Reading Plans",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: Free printable Bible reading plans. Heading: Free printable Bible reading plan for 2027 (PDF). On a parchment card: Start any day. You don't have to start on January 1. “Yahweh’s law is perfect, restoring the soul. Yahweh’s covenant is sure, making wise the simple.” Psalm 19:7. Footer: Go deeper: Free printable Bible reading plans. Worship Room, worshiproom.com.",
+   "caption": "Want to read the Bible in 2027? Two printable plans: a 365-day plan through all 1,189 chapters, and a 30-day starter that reads Mark, then John 1–14, with one psalm a day. Start any day. You don't have to start on January 1. “Yahweh’s law is perfect, restoring the soul.” Psalm 19:7. Both PDFs are free to print, copy, and share with your family or small group. From Worship Room."
+  },
+  {
+   "id": "2026-W53-ig-03",
+   "channel": "instagram",
+   "media": "p-morning-mark-1-35",
+   "when": "2027-01-01T12:00:00-06:00",
+   "when_label": "Fri Jan 1, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/morning-prayer",
+   "purpose": "save",
+   "desired_response": "save",
+   "caption": "Most mornings start with the phone. What if the first few minutes of this year went to God instead?\n\nMark 1:35: “Early in the morning, while it was still dark, he rose up and went out, and departed into a deserted place, and prayed there.”\n\nJesus found a quiet place before the crowds found Him. One minute of quiet before your phone is a good place to begin.\n\nA morning prayer to start your day, from Worship Room: worshiproom.com/guides/morning-prayer\n\n#morningprayer #newyear #prayer #faith"
+  },
+  {
+   "id": "2026-W53-tt-04",
+   "channel": "tiktok",
+   "media": "p-blessing-psalm-121-8",
+   "when": "2027-01-01T19:30:00-06:00",
+   "when_label": "Fri Jan 1, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/encouraging-bible-verses",
+   "purpose": "discover",
+   "desired_response": "send",
+   "series": "Words to send",
+   "experiment": {
+    "name": "tt-system",
+    "arm": "payoff"
+   },
+   "caption": "For anyone starting this year with a lot ahead of them: a new job, a move, a long recovery, a hard conversation they keep putting off. Psalm 121:8: “Yahweh will keep your going out and your coming in, from this time forward, and forever more.” If someone you love is walking into something hard this year, send it to them. More encouraging Bible verses, from Worship Room: worshiproom.com/guides/encouraging-bible-verses #newyear #bibleverse #blessing #christiantiktok"
+  },
+  {
+   "id": "2026-W53-pin-04",
+   "channel": "pinterest",
+   "media": "pin-wisdom-james-1-5",
+   "when": "2027-01-01T20:00:00-06:00",
+   "when_label": "Fri Jan 1, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/prayer-for-guidance",
+   "purpose": "visit",
+   "desired_response": "save",
+   "title": "A Prayer for Wisdom and Guidance for the New Year (James 1:5)",
+   "board": "Prayers",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: A prayer for guidance. Heading: A prayer for wisdom for the year ahead. On a parchment card: When you need direction, ask God for wisdom. “But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him.” James 1:5. Footer: Go deeper: A prayer for guidance and wisdom. Worship Room, worshiproom.com.",
+   "caption": "A new year often starts with a decision you don't know how to make. When you need direction, you can pray James 1:5: “But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him.” A simple prayer: Lord, I don't know which way to go. Give me wisdom, make the path clear, and give me peace to follow You. Amen. More prayers for guidance and wisdom, from Worship Room."
+  },
+  {
+   "id": "2026-W53-ig-04",
+   "channel": "instagram",
+   "media": "p-sunday-matthew-6-34",
+   "when": "2027-01-03T12:00:00-06:00",
+   "when_label": "Sun Jan 3, 12:00 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-anxiety",
+   "purpose": "discover",
+   "desired_response": "save",
+   "caption": "The last Sunday of the break, and Monday is already loud in your head.\n\nMatthew 6:34: “Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient.”\n\nJesus isn’t dismissing tomorrow’s problems. He’s giving you permission to leave them in tomorrow.\n\nMore Bible verses about anxiety, from Worship Room: worshiproom.com/guides/bible-verses-about-anxiety\n\n#sundaynight #anxiety #bibleverse #faith"
+  },
+  {
+   "id": "2026-W53-tt-05",
+   "channel": "tiktok",
+   "media": "p-sunday-matthew-6-34",
+   "when": "2027-01-03T19:30:00-06:00",
+   "when_label": "Sun Jan 3, 7:30 PM CT",
+   "link": "https://worshiproom.com/guides/bible-verses-about-anxiety",
+   "purpose": "discover",
+   "desired_response": "save",
+   "experiment": {
+    "name": "tt-system",
+    "arm": "payoff"
+   },
+   "caption": "Holiday’s over, work starts tomorrow, and your mind is already there. Matthew 6:34: “Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient.” Jesus isn’t dismissing tomorrow’s problems. He’s giving you permission to leave them in tomorrow. More Bible verses about anxiety, from Worship Room: worshiproom.com/guides/bible-verses-about-anxiety #sundaynight #anxiety #bibleverse #christiantiktok"
+  },
+  {
+   "id": "2026-W53-pin-05",
+   "channel": "pinterest",
+   "media": "pin-psalm-23-4",
+   "when": "2027-01-03T20:00:00-06:00",
+   "when_label": "Sun Jan 3, 8:00 PM CT",
+   "link": "https://worshiproom.com/guides/psalm-23-meaning",
+   "purpose": "visit",
+   "desired_response": "save",
+   "title": "Psalm 23 Meaning: The Shepherd Psalm, Verse by Verse",
+   "board": "Bible Verses for Hard Days",
+   "alt": "Verse pin on a deep purple, starry galaxy background. Label: Psalm 23 meaning. Heading: Psalm 23 meaning, verse by verse. On a parchment card: The psalm doesn't promise there will be no dark valleys. It promises you won't walk them alone. “Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me.” Psalm 23:4. Footer: Go deeper: Psalm 23 meaning, verse by verse. Worship Room, worshiproom.com.",
+   "caption": "If you're walking into the new year through a valley, Psalm 23:4 was written for that road: “Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me.” The psalm doesn't promise there will be no dark valleys. It promises you won't walk them alone. Psalm 23 meaning, verse by verse, from Worship Room."
+  }
+ ]
+}

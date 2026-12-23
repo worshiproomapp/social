@@ -87,6 +87,7 @@ def cadence_errors(pack):
     posts = [(p['channel'], dt.datetime.fromisoformat(p['when']), guide_slug(p['link']), p.get('id', '?')) for p in pack['posts'] if p.get('id') not in pulled]
     other = []
     for f in _glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
+        if f.endswith('.writes.json'): continue  # write logs (CLAUDE.md step 8) are not schedules
         if os.path.basename(f)[:-5] in (me, 'reserve'): continue
         for p in json.load(open(f)):
             if p.get('pulled'): continue

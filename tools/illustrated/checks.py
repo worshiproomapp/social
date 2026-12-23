@@ -178,6 +178,7 @@ def repo_history(root, exclude=None):
     import glob
     rows = []
     for f in sorted(glob.glob(os.path.join(root, 'content', 'schedules', '*.json'))):
+        if f.endswith('.writes.json'): continue  # write logs (CLAUDE.md step 8) are not schedules
         name = os.path.basename(f)[:-5]
         if name == exclude: continue
         for r in json.load(open(f)):

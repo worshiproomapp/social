@@ -128,7 +128,7 @@ body{{background:#08051a url({bg}) center/cover no-repeat}}
 .foot{{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}}
 .deeper{{font-size:23px;line-height:1.4}}
 .wordmark{{font-size:{58 if kind=='ig' else 60}px;white-space:nowrap;flex-shrink:0}}
-#emw{{position:relative}}
+#emw{{position:relative;white-space:nowrap}}
 #emw svg{{position:absolute;left:-4%;bottom:-.2em;width:108%;height:.42em}}
 </style></head><body><div class=shade></div><div class=grain></div>
 <div class=wrap>
@@ -363,7 +363,7 @@ body{{background:#08051a url({bg}) center/cover no-repeat}}
 .sub{{font-family:WRLora;font-style:italic;font-size:{36 if tall else 33}px;line-height:1.4;color:rgba(242,237,248,.84);margin-top:34px;max-width:820px;text-wrap:balance}}
 .swipe{{margin-top:46px;font-family:WRInter;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:18px;color:#DDB872}}
 .swipe span{{letter-spacing:0}}
-#emw{{position:relative}}
+#emw{{position:relative;white-space:nowrap}}
 #emw svg{{position:absolute;left:-4%;bottom:-.2em;width:108%;height:.42em}}
 .mid{{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}}
 .slbl{{align-self:flex-start;font-size:19px;margin-bottom:30px}}

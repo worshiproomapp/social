@@ -3,6 +3,25 @@
 Observations and hypotheses, each with its denominator. Nothing here is a FINDING (see content/strategy.md for the rules);
 the monthly pack treats these as things to test, not rules.
 
+## 2026-12-23 weekly run (Buffer metrics as of Dec 23; report content/reports/2026-12-23.md)
+- No FINDINGS. `tt-system`: 1 judgeable post per arm (needs 4 per arm).
+- observation: the Dec 18 TikTok payoff video (Psalm 147:3, "For a heart that’s been broken.") is now 272 reach, 65 likes, 3 shares,
+  2 comments, 4.61 s average watch of 8 s; every other TikTok so far reached 57-152. One post: a lead, not a pattern.
+- observation: the Dec 21 TikTok (Psalm 42:11, "Tell your soul the truth.") drew 4 shares from 130 reach at 1 day old; before Dec 18 the
+  channel had 1 share in 877 reach. Too early to judge (under 3 days).
+- observation: Pinterest December pins published through Buffer remain at 0-3 impressions at 1-21 days (exception: the Dec 4 grief pin, 57).
+  The 30-day reads fall Jan 1-14 (`ops/pinterest-distribution.md`). Stage 3 (pin page public) could not be checked from the cloud run:
+  Pinterest refuses automated fetches (robots), so `pin-paper` did not start.
+- [reported, Bible Gateway 2026 via TheBlaze, Dec 2026] 44 of Bible Gateway's top 100 verses of 2026 were Psalms; Psalm 23:1-6 held the
+  first six places. YouVersion: Romans 12:2 verse of the year; Psalm 91 the most searched passage (as of October). Used: a Psalm 23 pin
+  in W53; Romans 12:2 stays an idea for a January "renewal" moment.
+- [verified, Buffer changelog "Buffer in 2026"] Buffer added Instagram music, collaborators and Trial Reels (Oct 2026; Trial Reels show a
+  Reel to non-followers first, and the connector warns publishing fails below Instagram's follower requirement), AI labels passed to
+  TikTok (Jun) and media uploads in the API/MCP (Dec). Trial Reels change how a Reel is distributed, so they are an idea for the owner
+  after `ig-identity`, never a change inside it.
+- [verified, Social Media Today] Pinterest Predicts 2027 is published (Pinterest claims 90% accuracy over seven years); the trend list is
+  in images and PDFs this run could not read. Revisit in the January monthly review.
+
 ## 2026-12-21 Instagram creative reassessment (Buffer metrics as of Dec 21)
 - observation: the eight Reels sent so far reached 3, 5, 7, 18, 23, 56, 102 and 110 people. The Dec 18 Reel (Matthew 11:28) reached 110
   with 23 likes; the other seven drew 13 likes from 214.
