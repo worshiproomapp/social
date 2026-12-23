@@ -37,9 +37,10 @@
    "buffer_id": "6b2c2eb82880381f191008a2"
   },
   "2026-W53-pin-03": {
-   "stage": "create-sent",
-   "at": "2026-12-23T20:27:44+00:00",
-   "error": "media by Pages URL"
+   "stage": "created",
+   "at": "2026-12-23T20:27:55+00:00",
+   "error": "media by Pages URL",
+   "buffer_id": "6b2c2ec8a67e7d5caa4aa15b"
   }
  },
  "preview_live_at": "2026-12-23T20:26:00Z"
