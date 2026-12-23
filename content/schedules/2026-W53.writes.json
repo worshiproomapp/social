@@ -1,9 +1,11 @@
 {
  "intents": {
   "2026-W53-pin-01": {
-   "stage": "create-sent",
-   "at": "2026-12-23T20:25:48+00:00",
-   "error": "upload_asset refused (connector permission); creating with media by Pages URL"
+   "stage": "created",
+   "at": "2026-12-23T20:26:10+00:00",
+   "error": "upload_asset refused (connector permission); creating with media by Pages URL",
+   "buffer_id": "6b2c2e580af4bcbb625ee572"
   }
- }
+ },
+ "preview_live_at": "2026-12-23T20:26:00Z"
 }
