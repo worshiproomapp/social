@@ -1,10 +1,7 @@
 {
-  "at": "2026-12-25T18:52:36Z",
-  "run": "scheduled probe",
-  "add_repo_tool": false,
-  "method": "existing clone (/home/claude/social-art, present at session start); git clone and gh api also worked",
+  "at": "2026-12-25T19:14:12Z",
+  "run": "weekly task access check",
+  "method": "existing clone (/home/claude/social-art, present at session start), fetched from origin and already up to date",
   "verified": "art store: verified 114/114 files; 49 approved, 1 held",
-  "errors": [
-    "add_repo: no such tool in this session (ToolSearch found no match)"
-  ]
+  "errors": []
 }
