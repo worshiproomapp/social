@@ -60,13 +60,21 @@ def rows_for(pack, store=None, source='pack', pulled=()):
                  art_id=None, family=None, illustrated=False, source=source, verses=frozenset())
         if kind == 'illustrated':
             pl = PLACE[p['channel']]; w = s.get(pl) or {}
-            r.update(illustrated=True, art_id=s['art_id'], guide=s.get('guide') or r['guide'],
+            r.update(illustrated=True, art_id=s['art_id'], layout=w.get('layout'), track=s.get('track'), guide=s.get('guide') or r['guide'],
                      family=None if pl == 'pin' or not store else store.family(s['track']),
                      verses=verses(spec_verses(s, pl)))
         elif s:
             r['verses'] = verses(_collect_verify(s, []))
         out.append(r)
     return out
+
+
+def item_row(x, store, source):
+    """A history row from a schedule item that carries its own painting, melody family and verses."""
+    from illustrated.checks import caption_refs
+    fam = None if x['channel'] == 'pinterest' else x.get('family') or (store.family(x['track']) if store and x.get('track') else None)
+    return dict(id=x['id'], channel=x['channel'], when=dt.datetime.fromisoformat(x['when']), guide=x.get('guide') or guide_of(x.get('link')), art_id=x.get('art_id'),
+                family=fam, illustrated=bool(x.get('art_id')), layout=x.get('layout'), track=x.get('track'), source=source, verses=verses((x.get('verses') or []) + caption_refs(x.get('caption', ''))))
 
 
 def history(root, store=None, exclude=None, extra=()):
@@ -79,11 +87,16 @@ def history(root, store=None, exclude=None, extra=()):
         sch = os.path.join(root, 'content', 'schedules', f'{name}.json')
         pulled = {x['id'] for x in json.load(open(sch)) if x.get('pulled')} if os.path.exists(sch) else set()
         rows += rows_for(pk, store, source=f'pack {name}', pulled=pulled)
+    for f in sorted(glob.glob(os.path.join(root, 'content', 'schedules', '*.json'))):   # posts recorded without a pack file
+        name = os.path.basename(f)[:-5]
+        if f.endswith('.writes.json') or name in ('reserve', 'reserve-used', exclude) or os.path.exists(os.path.join(root, 'content', 'packs', name + '.json')): continue
+        rows += [item_row(x, store, 'schedule ' + name) for x in json.load(open(f)) if not x.get('pulled')]
     used = os.path.join(root, 'content', 'schedules', 'reserve-used.json')
     if os.path.exists(used):
         res = media_index(json.load(open(os.path.join(root, 'content', 'reserve.json'))))
         for x in json.load(open(used)):
             if x.get('pulled'): continue
+            if x.get('art_id'): rows.append(item_row(x, store, 'reserve-used')); continue
             kind, s = res.get(x.get('media'), (None, {}))
             rows.append(dict(id=x['id'], channel=x['channel'], when=dt.datetime.fromisoformat(x['when']), guide=x.get('guide') or guide_of(x.get('link')),
                              art_id=None, family=None, illustrated=False, source='reserve-used', verses=verses(_collect_verify(s, []))))

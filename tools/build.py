@@ -99,6 +99,9 @@ def cadence_errors(pack):
         n = len(weeks[(ch, w.isocalendar()[:2])])
         cap = MAX_PER_WEEK.get(ch, 5)
         if n > cap: errs.append(f'{i}: {ch} has {n} posts in ISO week {w.isocalendar()[1]} (max {cap})')
+        if w.date().isoformat() >= LOOK.get('painted_only_from', '9999'):
+            clash = [i2 for ch2, w2, g2, i2 in allp if i2 != i and ch2 == ch and abs((w2 - w).total_seconds()) < 12 * 3600]
+            if clash: errs.append(f'{i}: {ch} already has {clash[0]} in that slot (a reserved or scheduled post is never doubled)')
         for ch2, w2, g2, i2 in allp:
             if i2 != i and ch2 == ch and g2 == g and abs((w2 - w).total_seconds()) < GUIDE_GAP_DAYS * 86400:
                 errs.append(f'{i}: {ch} already links {g} on {w2.date()} ({i2}); keep {GUIDE_GAP_DAYS}+ days between'); break
@@ -242,22 +245,32 @@ def pairing_errors(pack, exps_running):
     return errs
 
 
-def look_errors(pack):
-    """The galaxy look is retired from regular Instagram publishing (content/cadence.json instagram_look): from that date an
-    Instagram post is The Room or an approved painting, or it names the emergency that made it a fallback."""
+LOOK = CADENCE.get('look') or {}
+
+
+def retired_look(item):
+    """True for anything that is not an approved painting from the switch date on (owner's decision 2026-12-25). One rule for
+    packs, the backup set, schedules and recovery: the galaxy look and the drawn (lamplight) scenes have no way back in."""
     import datetime as dt
-    since = (CADENCE.get('instagram_look') or {}).get('galaxy_fallback_only_from')
-    if not since or str(pack.get('pack') or '').startswith('YYYY') or pack.get('reserve'): return []
-    new = {s['id'] for k in ('lamplight', 'illustrated') for s in pack.get(k, [])}
-    return [f"{p.get('id', p['media'])}: the galaxy look is an emergency fallback on Instagram from {since}; use The Room or a painting, or say why (\"fallback\": \"<reason>\")"
-            for p in pack['posts'] if p['channel'] == 'instagram' and p['media'] not in new and not str(p.get('fallback') or '').strip()
-            and dt.datetime.fromisoformat(p['when']).date() >= dt.date.fromisoformat(since)]
+    if not LOOK.get('painted_only_from') or str(item.get('when') or '').startswith('YYYY'): return False
+    if item.get('when') and dt.datetime.fromisoformat(item['when']).date() < dt.date.fromisoformat(LOOK['painted_only_from']): return False
+    return not (item.get('art_id') and item.get('ai_generated'))
+
+
+def look_errors(pack):
+    """Every post on every channel is one of the painted layouts. There is no emergency exception: when a painting is not
+    available the week uses an approved painted backup (tools/coverage.py --plan) or leaves the slot open and flags it."""
+    if str(pack.get('pack') or '').startswith('YYYY'): return []
+    own = os.path.join(ROOT, 'content', 'schedules', f"{pack.get('pack') or pack.get('month')}.json")
+    pulled = {x['id'] for x in json.load(open(own)) if x.get('pulled')} if os.path.exists(own) else set()
+    art = {s['id']: s.get('art_id') for s in pack.get('illustrated', [])}
+    return [f"{p.get('id', p['media'])}: only approved paintings are published from {LOOK['painted_only_from']} (galaxy and drawn scenes are retired); use an illustrated spec, a painted backup, or leave the slot open and flag it"
+            for p in pack['posts'] if p.get('id') not in pulled and retired_look(dict(when=p.get('when'), art_id=art.get(p['media']), ai_generated=True))]
 
 
 def illustrated_errors(pack, exps_running):
-    """Illustrated (painted masters, creative_version illustrated-1) is OFF unless content/illustrated.json enables it AND
-    WR_ART_STORE points at a verified private store AND every painting used is approved by Claude and the owner AND the post
-    sits in a RUNNING experiment's illustrated arm on its own channel. A pack without an `illustrated` key is untouched."""
+    """Painted posts need content/illustrated.json enabled, WR_ART_STORE pointing at the private store, unaltered files for every
+    painting and track used, both approvals, a layout, and spacing. In a running layout experiment the arm IS the layout."""
     specs = pack.get('illustrated')
     if not specs: return []
     from illustrated import store as IS, checks as IC
@@ -265,21 +278,28 @@ def illustrated_errors(pack, exps_running):
     if not IS.enabled(): return ['illustrated specs present but content/illustrated.json has "enabled": false (the redesign is not active)']
     try: st = IS.open_store()
     except Exception as e: return [f'illustrated store unavailable: {e}']
-    bad = st.verify()
+    bad = st.verify(sorted({s['art_id'] for s in specs} | {s['track'] for s in specs if s.get('track')}))   # what this pack uses; the planner skips other damage
     if bad: return [f'illustrated store failed its hash check: {", ".join(bad[:5])}']
     if pack.get('template', 1) < 4: errs.append('illustrated specs need a template-4 pack')
-    from illustrated import eligibility as IE, timeline as IT
+    from illustrated import eligibility as IE, timeline as IT, layouts as IL
+    for s in specs:
+        for pl in ('tt', 'ig', 'pin'):
+            if s.get(pl) and s[pl].get('layout') in IL.LAYOUTS[pl]:   # the real composer runs in the check: words that don't fit never ship
+                try: IL.still(st, s, pl)
+                except (IL.Fit, KeyError) as e: errs.append(f'layout: {e}')
     hist = IC.repo_history(ROOT, exclude=pack.get('pack'))
     by = {s['id']: s for s in specs}
     for s in specs: errs += IC.spec_errors(st, s, history=hist, when=None, draft=False)
-    arms = {n: set(e.get('illustrated_arms', [])) for n, e in exps_running.items()}
+    from illustrated.layouts import LAYOUTS
+    arms = {n: set(e.get('layout_arms', [])) for n, e in exps_running.items() if e.get('layout_arms')}
     for p in pack['posts']:
         x = p.get('experiment') or {}; tag = p.get('id', p['media'])
         if p['media'] in by:
             s = by[p['media']]; pl = PLACE[p['channel']]
             if not s.get(pl): errs.append(f"{tag}: illustrated spec {s['id']} has no {pl} composition"); continue
-            if x.get('name') not in arms or x.get('arm') not in arms[x['name']]:
-                errs.append(f"{tag}: illustrated media may appear only in a RUNNING experiment's illustrated arm (got {x or 'no experiment'})")
+            if s[pl].get('layout') not in LAYOUTS[pl]: errs.append(f"{tag}: {s['id']}/{pl} needs a layout ({', '.join(LAYOUTS[pl])})"); continue
+            if x.get('name') in arms and s[pl]['layout'] != x.get('arm'): errs.append(f"{tag}: arm {x.get('arm')} of {x['name']} must use the {x.get('arm')} layout, not {s[pl]['layout']}")
+            if not s.get('track') and pl != 'pin': errs.append(f'{tag}: a video needs a soundtrack')
             for k in ('caption', 'alt', 'title', 'board'):
                 v = s['posts'][pl].get(k)
                 if v and p.get(k) != v: errs.append(f"{tag}: post {k} must equal its illustrated spec's checked {k}")
@@ -289,8 +309,8 @@ def illustrated_errors(pack, exps_running):
             words += ' ' + s['posts'][pl].get('caption', '') + ' ' + (s['posts'][pl].get('title') or '')
             errs += [f'{tag}: {e}' for e in IE.copy_date_errors(words, p['when'])]
         elif x.get('name') in arms and x.get('arm') in arms[x['name']]:
-            errs.append(f"{tag}: arm {x['arm']} of {x['name']} is the illustrated arm but its media is not an illustrated spec")
-    errs += IT.spacing_errors(pack, st, ROOT)
+            errs.append(f"{tag}: arm {x['arm']} of {x['name']} needs a painted spec")
+    if not pack.get('reserve'): errs += IT.spacing_errors(pack, st, ROOT)   # backups are spaced when used (tools/coverage.py)
     return errs
 
 
@@ -478,7 +498,7 @@ def build(pack, month):
                     if r['errors']: raise SystemExit(f"lamplight render failed for {s_['id']}: {r['errors']}")
         b.close()
     if pack.get('illustrated'):  # gated by illustrated_errors in check(): enabled, verified store, approved paintings
-        from illustrated import store as IS, compose as IC
+        from illustrated import store as IS, layouts as IC
         st = IS.open_store()
         for s_ in pack['illustrated']:
             s_['_renders'] = {}
@@ -528,7 +548,11 @@ def schedule_and_preview(pack, month):
             if pl == 'pin': item.update(kind='image', format='illustrated', placement=pl, url=f"{base}{p['media']}-pin.png")
             else: item.update(kind='video', format='illustrated', placement=pl, url=f"{base}{p['media']}-{pl}.mp4",
                               thumbnail_ms=r.get('thumbnail_ms', 0), seconds=r.get('seconds', 13), track=sp['track'])
-            item.update(creative_version='illustrated-1', ai_generated=True, art_id=sp['art_id'])
+            from illustrated.checks import spec_verses
+            item.update(creative_version='painted-2', ai_generated=True, art_id=sp['art_id'], layout=sp[pl]['layout'], hook=sp[pl].get('hook') or sp[pl].get('title'), verses=spec_verses(sp, pl))
+            if pl != 'pin':
+                from illustrated import store as IS
+                item['family'] = IS.open_store().family(sp['track'])
         elif p['media'] in lls:
             sp = lls[p['media']]; pl = sp['place']
             if pl == 'pin': item.update(kind='image', format='lamplight', placement=pl, url=f"{base}{p['media']}-pin.png")

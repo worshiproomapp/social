@@ -7,10 +7,10 @@ limits below.
 
 | The run may do it, and log it | The run recommends; the owner decides |
 |---|---|
-| choose moments, themes, jobs, openings, captions, series labels | a new look, format family or arm; a change in the Room / painting split |
-| choose among approved paintings, Room scenes and cleared music | anything that costs money; a new channel; more posts |
+| choose moments, themes, jobs, openings, captions, series labels | a new look, layout or arm; a change in the Room / Immersive split |
+| choose among approved paintings, layouts and cleared music | anything that costs money; a new channel; more posts |
 | fix wording, readability, pacing or sound levels in posts not yet built | bios, pinned posts, ads, outreach, comments, DMs |
-| drop an idea that fails the craft review; ship fewer posts | a permanent switch on TikTok or Pinterest; a new experiment |
+| drop an idea that fails the craft review; ship fewer posts | new paintings or music that need approval; a new experiment |
 
 Queued posts are never rewritten because of numbers. A running experiment's rules never change midway.
 
@@ -28,10 +28,10 @@ Queued posts are never rewritten because of numbers. A running experiment's rule
 
 ## Improving while a test runs (owner's direction, 2026-12-21)
 
-Improvement starts with the Dec 23 build. Nothing waits for Feb 3.
+Nothing waits for the first formal read (Feb 3).
 
 - **Both arms, same week, same change.** A change to hooks, storytelling, emotion, pacing, music or asks goes into both halves of a
-  pair (on TikTok, both `tt-system` arms; on Pinterest, both `pin-paper` arms), or it isn't made. If it only makes sense in one look,
+  pair, or it isn't made. If it only makes sense in one look,
   save it as an idea for after the test.
 - **Never touched mid-test:** which look is in which slot, weekdays, times, pair matching, post counts, the reading day, the verdict
   rule, and what makes each look itself (layout family, art, its music library, its length range).
@@ -49,6 +49,7 @@ Improvement starts with the Dec 23 build. Nothing waits for Feb 3.
 | Id | From | Channels | Change | Should move | Check | Result |
 |---|---|---|---|---|---|---|
 | C1 | W53 (Dec 23 build) | all new posts, every arm | The on-screen opening names one recognizable moment or hurt, in the reader's own words; the caption opens there too | watch seconds; likes, saves and shares per 100 reached | 2027-01-13 | |
+| C2 | Dec 26 on | all channels | Original paintings replace the old looks; one complete thought on frame 0; closings vary | watch seconds; saves and shares per 100 reached (against the Dec 25 baselines in `content/strategy.md`; context, not proof) | 2027-01-20 | |
 
 Search list: Christian Reels and short prayers that travelled this month; illustrated, quiet or faceless formats; what people
 send to someone they love; sound and original music for calm video; platform changes; the church calendar and seasons six to
@@ -89,15 +90,8 @@ illness and waiting, friendship, church, sleep, ordinary good days. At least one
 Moments come from ordinary life, never from a real person's story, comment or prayer request. A private
 bank of starting points is in the art store (`specs/ideas.json`); add new ones as themes in the report, never as unpublished copy.
 
-## TikTok and Pinterest: recommended move to the new identity (a proposal, not approved)
+## The collection (every fourth Wednesday, or when the planner reports a shortage)
 
-The 2027-01-13 report carries the owner's version of this timeline, updated with the `tt-system` result. Nothing changes on
-either channel until he decides, and both current experiments finish first.
-
-| | TikTok | Pinterest |
-|---|---|---|
-| Now | `tt-system` (read from Jan 8) | `pin-paper` starts the week of Dec 28: light Room paper against galaxy pins |
-| First new look | Room videos in `tt-room`, earliest the week of Jan 18 | already in the paper arm |
-| Decision point | about Feb 10, after 4+ Room videos and Instagram's Feb 3 read | Feb 9 read of `pin-paper` (pins need 30 days) |
-| If the owner agrees | galaxy becomes fallback-only from about Feb 22; paintings on TikTok only as their own arm, with the AI label | galaxy becomes fallback-only from about Feb 22, or after the Mar 23 replication if the early read is poor; paintings carry the disclosure line |
-| Faster option | decide on brand grounds after the Feb 3 read, as on Instagram, giving up the comparison with the old look | same |
+Run `python3 tools/illustrated/plan_week.py --outlook <next pack> 12` and put one line in the report: how many weeks the approved paintings
+cover, which kinds of place or season are thin, and what the creative director should paint next (at most three requests, each with the
+moment it serves). The same for music. Never ask for more posts, channels or spending.

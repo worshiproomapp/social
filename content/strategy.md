@@ -3,27 +3,22 @@
 Owner of this file: the weekly pack task (it reads it before writing a pack; its first-Wednesday monthly review updates it)
 and the twice-monthly health check. "What we know" changes only on an analyzer finding that has been replicated. Last full review: 2026-12-07.
 
-## What governs the automated runs now (updated 2026-12-17; newest decision wins)
+## What governs the automated runs now (updated 2026-12-25; newest decision wins)
 
 When an older paragraph, report or proposal disagrees with this list, this list wins. Dated reports in `content/reports/`
 and the private redesign report are history, not instructions.
 
 1. Brand, Scripture and cadence rules in `CLAUDE.md` (cadence approved 2026-12-07: 5 TikTok / 4 Instagram Reels / 5 Pinterest
    per ISO week, ceilings, five-day review window measured from when previews are live, queue cap 10).
-2. Current look is the default everywhere (payoff-first videos, galaxy image pins). Owner's decision 2026-12-15: The Room
-   (`lamplight-2`) runs only as the challenger arm of the registered tests `pin-paper` (earliest W53, built Dec 23),
-   `ig-identity` (item 4) and `tt-room` (earliest W03, only if
-   `tt-system` formally closed). Anything beyond those tests is a separate owner decision.
-3. Running tests: `tt-system` (TikTok) and `ig-render` (Instagram); rules in `content/experiments.json`. One running test per
-   channel. A video-pin capability probe is planned for W02 (roadmap 2a).
-4. AI imagery stays out of every live post except owner-approved Worship Room paintings (AP-2026-12-15), used only in a
-   running experiment's illustrated arm under `content/illustrated.md`. Owner's decision 2026-12-21: `ig-identity`, one
-   head-to-head of The Room and the illustrated collection on Instagram, 2 + 2 Reels a week for four weeks from W01 (built
-   Dec 30, posts Jan 5-30), replaces `ig-room` and `ig-painted`. It gives up a same-week comparison with the old look to put
-   the new identity in public sooner; past galaxy Reels are context only. In those weeks the galaxy look is an emergency
-   fallback on Instagram, not a regular slot. Then (same day): `ig-rotation` keeps 2 + 2 a week from Feb 1 until the evidence
-   supports a decision, recorded apart from `ig-identity`; the galaxy look is retired from regular Instagram publishing for good
-   (fallback only, from Jan 4); improvement is continuous (`content/improvement.md`). TikTok and Pinterest stay on their current plans until their own tests close.
+2. **Original paintings are the standard on every channel, permanently** (owner's decision 2026-12-25), in the Room, Immersive, Daily and
+   Pinterest editorial layouts. The galaxy look and the drawn window scenes are retired with no exception; the build and the scheduler refuse
+   them. A missing painting means another painting, then a painted backup, then an open slot flagged for the owner.
+3. Running test: `ig-layout` on Instagram from Jan 5 (Room vs Immersive, both painted, 2 + 2 a week in matched pairs, repeating four-week
+   blocks, no forced winner). TikTok and Pinterest have no running test; their layouts rotate and are described, not judged. Closed or never
+   started, with results kept in `content/experiments.json`: `tt-system`, `ig-render`, `pin-paper`, `ig-identity`, `ig-rotation`, `tt-room`.
+4. Roles: the owner's ChatGPT creative director makes and directs the art and music; this operation composes, writes, animates, checks,
+   schedules and measures. Approvals AP-2026-12-15 (49 paintings) and AP-2026-12-25 (Collection 2.0: Crossing, Kingfisher, PlaceKept).
+   New paintings and music need an approval entry in the register before use. No other AI imagery.
 5. Duplicate safety (2026-12-15): a post is identified by recorded id, media file or unique full caption; an earlier write
    whose identity is uncertain is never repeated automatically (`tools/reconcile.py`, `CLAUDE.md` step 8).
 6. Open investigations that do not change the plan by themselves: Pinterest distribution (`ops/pinterest-distribution.md`)
@@ -103,18 +98,11 @@ audit doc): every TikTok got its own ~90–140 view test regardless of volume, s
 (Buffer's 11.4M-post study: steepest per-post gain at 2–5 a week); Instagram feed posts reached 1–2 people with no
 followers while Reels reach non-followers, so Instagram runs 4 Reels; Pinterest wants fresh pins weekly.
 
-**TikTok:** payoff-first videos (verse readable on frame 0, 8–12 s, loops); 1 current-system video a week while
-`tt-system` runs. Photo carousels paused (`tt-format` paused).
-
-**Instagram:** Reels only, each an Instagram render with its own headline (never the TikTok file). Feed images and
-carousels are PAUSED, not abandoned: revisit when the account has 300+ followers, or two consecutive Reels reach 500+
-people, or on 2027-03-01, with an `ig-carousel-revisit` test (cadence.json).
-
-**Pinterest:** fresh image pins; video pins after one is proven to publish through the Buffer MCP (then `pin-video`).
-Through January weight toward Bible in a year, printable plans and where to start (the printable-plan pin, a pin created natively on
-Pinterest on Nov 10, held 163 of all 441 pin impressions (27 pins) at 34 days, measured Dec 14, and 5 of the 9 pin clicks; it was 119 of 359 on Dec 7).
-(Corrected 2026-12-17: the "409" written on Dec 14 cannot be reproduced from the preserved Dec 14 snapshot, which gives 416 for the 18 native
-November pins, 440 for all November pins and 441 for all 27; 441 is the figure to use.) Buffer's Pinterest "clicks" are Pin clicks (closeups), not site visits: never report them as visits.
+**TikTok:** painted 13 s films, rotating Room, Immersive and Daily. **Instagram:** Reels only, each composed for Instagram (never the TikTok
+file, hook or caption). Feed images and carousels stay paused (revisit rule in cadence.json). **Pinterest:** painted editorial pins, each a complete
+useful page linking to a different guide. Through January weight toward Bible in a year, printable plans and where to start (the
+printable-plan pin made natively on Nov 10 held 163 of all 441 pin impressions at 34 days, measured Dec 14). Buffer's Pinterest "clicks" are
+closeups, not site visits: never report them as visits.
 
 **YouTube** (channel created 2026-12-03: "Worship Room App", @worshiproomapp; YouTube rejected the name "Worship Room").
 Profile, links and banner are set (banner source: `assets/brand/`). No posting yet: Buffer Free is full at 3 channels. When the
@@ -122,7 +110,7 @@ owner upgrades Buffer before launch and connects YouTube, every TikTok video als
 pack, YouTube's own title and description, tracked link `utm_source=youtube` in the description).
 
 **Backlog:** five prayer pins (healing, how to pray, strength, grief, guidance) were scheduled in Chrome before Buffer and never
-published. Their topics go to the front of the Pinterest queue, re-rendered in the current look.
+published. Their topics go to the front of the Pinterest queue.
 
 ## Content pillars (every post fits one)
 
@@ -139,23 +127,22 @@ The registry is `content/experiments.json` (one RUNNING experiment per channel; 
 300+ reach per arm and a 1.5x gap make a PRELIMINARY finding; it is adopted only when a replication (a second, later set)
 agrees. Video comparisons use several measures together (average watch seconds, watched % of length, reach, likes and
 shares per reach): watched % is not a completion rate, and shorter videos raise it mechanically, so it never decides alone.
-`tt-system` compares two creative systems (several variables at once); a win says which system, not why; follow-up tests
-isolate one variable each (opening frame, length, end card, loop).
+Running: `ig-layout` (Instagram). Planned: `pin-video` (a painted film pin, after a capability probe the owner hears about first), `sendable`
+(only if the owner chooses it instead). Paused: `tt-format`, `comment-prompt`. Everything else is retired with its result recorded.
 
-Running: `tt-system` (TikTok), `ig-render` (Instagram). Planned: `pin-video` (after the first video pin is proven),
-`sendable` (Instagram, after `ig-render`). Paused: `tt-format`, `comment-prompt`. Retired: `tt-pace`, `ig-feed-format`.
+**Baselines before the change** (read 2026-12-25, posts since Dec 1, all in the old looks): TikTok 15 posts, median reach 94, total 1,633,
+11.3 engagements per 100 reached, median average watch 2.45 s. Instagram 13 Reels, median reach 7, total 252, 15.9 per 100, 3.84 s. Pinterest 16
+pins, median 0.5 impressions, 90 in all, 73 of them from one pin. Dec 26 to Jan 3 is the transition: described, never pooled with a test.
+Before and after differ in season and account age as well as look, so a change is context, not proof.
 
 ## Roadmap and gates (the weekly run advances these on its own when a gate is met; log each step in ops/implementation-log.md)
 
 | Phase | Work | Gate to start | Gate to finish |
 |---|---|---|---|
 | 1 Basics | cadence 5/4/5, payoff-first, Instagram renders, reserve, safeguards, ledger | done 2026-12-07 | two weekly packs ship with no gap and no duplicates |
-| 2a Video-pin capability test | ONE payoff pin video (`pin` render) in a W02 slot (built 2027-01-06), on a guide not pinned in 14 days. It is a capability probe, not part of `pin-paper`: it takes one of the week's five pin slots and belongs to neither image arm. Moved from W53 (2026-12-17, owner's decision on The Room): W53 and W01 carry the `pin-paper` cohorts. Phase 1 must still be finished (two consecutive weekly packs, W51 and W52, fully scheduled, every item matched by `tools/reconcile.py`, no duplicates, `tools/coverage.py` at target or with a recorded `short`). Record connector acceptance, publication and positive impressions as three separate results; a pending or ambiguous create is reconciled before any retry; an eligible image pin is the fallback | Phase 1 finished and the W02 build | it shows `sent` with no error and impressions > 0 within 7 days; then `pin-video` may run after `pin-paper` concludes. If it errors, log why and keep image pins |
-| 2b January reading season | Bible in a year / printable plan / where to start weighted on Pinterest Dec 21 – Jan 17; the TikTok reading-plan lab trial is ON HOLD (2026-12-14): a one-post-a-week labeled trial has no control and cannot produce evidence (lab work stays inactive by default). The owner's creative decision came on 2026-12-15: new looks enter only through the registered tests in 2d. Pinterest topic weighting proceeds in the current look | Dec 16 pack (Pinterest weighting only) | through Jan 17 |
-| 2c Next experiments | when `tt-system` has a preliminary result: replicate it (4 more per arm); then `tt-room` (2d), then a single-variable follow-up or `tt-format`. When `ig-render` closes: `ig-identity` (2e), then `ig-rotation` | analyzer output | replication agrees |
-| 2d The Room, conditional tests (owner's decision 2026-12-15) | The Room (`lamplight-2`, `tools/lamplight/`, runbook `content/lamplight.md`) enters ONLY as the challenger arm of a registered experiment; the current approved look stays the default everywhere else. `pin-paper`: W53 (3 paper + 2 galaxy) and W01 (2 paper + 3 galaxy). On Instagram, The Room runs in `ig-identity` (2e). `tt-room`: earliest W03 (built Jan 13), only once `tt-system` has formally closed; nothing is pre-scheduled on TikTok. Each experiment's `starts_after`, cohorts, calculation, zero handling, review date, extension, replication and fallback are in `content/experiments.json`; the run that starts one sets `status: running` and `since`, and logs it. A permanent switch, a new channel, more posts or an account redesign are the owner's separate decisions | each experiment's `starts_after` | its replication or fallback |
-| 2e Instagram identity (owner's decision 2026-12-21) | `ig-identity`: The Room vs the illustrated collection, two matched pairs a week, W01-W04. W01-W02 Reels are written (private store); W03-W04 have briefs. Weekly reports add a creative read, hypotheses only. At today's reach a formal winner is unlikely (see `expected_power`), so results inform the choice and never force one. `ig-rotation` continues 2 + 2 from W05, read in separate four-week blocks | `ig-render` closed, art store verified, whole pack passes (Dec 30 build) | `ig-identity` read 2027-02-03; `ig-rotation` block reads from 2027-03-03 |
-| 3 Scale | apply replicated findings; Lent from Feb 10 and Easter Mar 28, 2027 with existing guides; lab formats one at a time as experiment arms | at least one replicated finding | spring |
+| 2 Painted standard | paintings on every channel, automated planner, painted backups, `ig-layout` | done 2026-12-25 | two weekly packs ship with no gap, no duplicate and no old look |
+| 2a Video-pin probe | ONE painted film pin as a capability probe | 10 painted pins published; not before the 2027-01-27 build; the owner told first | it publishes and shows impressions |
+| 3 Scale | apply replicated findings; Lent from Feb 10 and Easter Mar 28, 2027 with existing guides; new Lent and Easter paintings when the owner approves them | at least one replicated finding | spring |
 | 4 Pre-launch | Buffer upgrade is the owner's decision (YouTube Shorts, first comments, larger queue); launch-week plan | owner approves the cost | launch |
 
 ## What we know (FINDINGS only)

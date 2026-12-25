@@ -1,8 +1,8 @@
 {
-  "enabled": false,
+  "enabled": true,
   "store_env": "WR_ART_STORE",
-  "creative_version": "illustrated-1",
-  "note": "Painted masters (generated with AI through ChatGPT for Worship Room) with Worship Room's own words, type and light. OFF until the owner approves it. Turning it on also needs: a private art store reachable by the run (WR_ART_STORE), every painting used approved in its provenance register (review.claude = pass AND review.owner = approved), and a RUNNING experiment whose illustrated_arms names the arm. See content/illustrated.md.",
+  "creative_version": "painted-2",
+  "note": "The permanent look on every channel (owner's decision 2026-12-25): approved original paintings (made with ChatGPT for Worship Room) in four layouts (Room, Immersive, Daily, Pinterest editorial) with Worship Room's own words, light and music. Needs the private art store (WR_ART_STORE). See content/illustrated.md.",
   "disclosure": {
     "tiktok": "metadata.tiktok.isAiGenerated = true (TikTok shows its AI-generated label; video posts only)",
     "instagram": "metadata.instagram.isAiGenerated = true (Instagram shows its AI info label; mobile only)",

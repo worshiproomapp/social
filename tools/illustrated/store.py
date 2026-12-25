@@ -35,6 +35,8 @@ class Store:
         self.path = path
         self.scenes = {s['id']: s for s in json.load(open(os.path.join(path, 'catalog', 'scenes.json')))}
         self.register = {r['id']: r for r in json.load(open(os.path.join(path, 'register', 'provenance.json')))}
+        comp = os.path.join(path, 'catalog', 'compositions.json')   # crops, tints and motion regions per painting (painted-2)
+        self.comps = json.load(open(comp)) if os.path.exists(comp) else {}
 
     def file(self, *parts):
         return os.path.join(self.path, *parts)
@@ -51,7 +53,7 @@ class Store:
     def verify(self, ids=None):
         """Hash check of every painting and soundtrack against the register. Returns a list of problems (empty = ok)."""
         errs = []
-        for k in ids or self.register:
+        for k in (self.register if ids is None else ids):
             r = self.register.get(k)
             if not r: errs.append(f'{k}: not in the provenance register'); continue
             if k not in self.scenes: errs.append(f'{k}: not in catalog/scenes.json')
@@ -59,6 +61,10 @@ class Store:
                 if not os.path.exists(path): errs.append(f'{k}: missing {os.path.relpath(path, self.path)}'); continue
                 if _sha(path) != want: errs.append(f'{k}: hash mismatch for {os.path.relpath(path, self.path)}')
         return errs
+
+    def damaged(self):
+        """Paintings whose master or soundtrack is missing or altered: the planner skips them instead of stopping the week."""
+        return {k for k in self.register if self.verify([k])}
 
     def approved(self, art_id):
         """A painting is usable in a live post only after BOTH reviews pass (the owner's is per image, by his rule)."""

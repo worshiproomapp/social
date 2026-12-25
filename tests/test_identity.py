@@ -19,7 +19,7 @@ REHOST = 'https://buffer-media.example/{}.mp4'
 
 def item(i, ch='instagram', when='2099-01-13T12:00:00-06:00', caption=None, **kw):
     return dict(id=f'2099-W02-{ch[:2]}-{i:02d}', channel=ch, when=when, url=f'{M}v-{i}-{ch[:2]}.mp4',
-                caption=caption or f'What to pray when the night is long, number {i}. Psalm 4:8 and a short prayer.', **kw)
+                caption=caption or f'What to pray when the night is long, number {i}. Psalm 4:8 and a short prayer.', art_id='Lamp', ai_generated=True, **kw)
 
 
 def node(nid, it, text=None, due=None, created='2099-01-07T21:00:00Z', status='scheduled', rehost=True):

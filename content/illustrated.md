@@ -1,51 +1,30 @@
-# Illustrated (`illustrated-1`): painted masters with Worship Room's own words
+# Painted posts (`painted-2`): original paintings with Worship Room's own words
 
-OFF by default (`content/illustrated.json` → `"enabled": false`). Nothing in a weekly pack changes while it is off: a pack
-without an `illustrated` list builds byte-identically, and a pack that has one fails `--check` with "not active".
+The permanent look on every channel since 2026-12-26 (owner's decision 2026-12-25). `content/illustrated.json` is on; a run also needs the
+private store (`WR_ART_STORE`).
 
 ## What it is
 
-50 paintings generated with AI (ChatGPT image generation, for Worship Room) and 50 soundtrack mixes, each painting used
-many times with **new** words: a hook, a short prayer, reflection or guide-sourced instruction, an optional exact-WEB verse,
-and a close. Motion is limited to the painting's own light (a warm pool at its lamp, sun or window, from the catalog's
-`motion.focus`) and the hand-drawn underline. No particles, overlays or procedural drawing over the paintings.
+53 paintings (52 approved, Feed held) made with ChatGPT for Worship Room, each with a soundtrack: 50 from the first collection
+(AP-2026-12-15) and Collection 2.0 (AP-2026-12-25): **Crossing** (First Crossing, cold weather only: Dec 1 to Feb 28), **Kingfisher** (Small
+Stillness) and **PlaceKept** (A Place Kept). Each is used many times with new words. Layouts and what they are for: `content/playbook.md`.
 
-Three compositions from one spec (`tools/illustrated/compose.py`):
+`tools/illustrated/layouts.py` renders all four. Crops, wall tint, light and water regions, and the kind of place come from the store's
+`catalog/compositions.json`; a spec may override `at`, `zoom`, `arch`, `ah`, `tint` or `motion`. The build check runs the real composer, so words that don't
+fit fail before anything renders. `tools/illustrated/compose.py` (illustrated-1) is history.
 
-- **TikTok** (1080×1920, 13 s): the painting across the top, fading into ink, then words. This is the supplied films' geometry.
-- **Instagram** (1080×1920, 13 s): its own opening line, with the painting framed and inset. Everything sits inside the
-  profile grid's 3:4 crop, and the bottom stays clear for the Reels caption overlay.
-- **Pinterest** (1000×1500 PNG): a keyword title, a useful body (a prayer or guide text) and an optional verse. It carries
-  the IPTC DigitalSourceType for AI-generated media in XMP.
+## Disclosure and rights
 
-Wide (5:4) and tall (9:16) paintings both work. Tall paintings are fit by width with an edge fade on TikTok and Pinterest,
-and cropped to their top square in the Instagram frame.
+TikTok and Instagram: the native AI label (`isAiGenerated`), always. Pinterest: the description line plus IPTC metadata in the PNG. The words are
+ours; never call the art or music human-made. Rights basis for paintings and Collection 2.0 music: OpenAI's Terms of Use (effective
+2026-01-01, read 2026-12-25) assign output to the account owner and don't restrict commercial use; output may not be unique. Recorded per item in
+the register. Not legal advice; re-check before any paid promotion.
 
-## Status (AP-2026-12-15)
+## Watching the reaction
 
-Approved by the owner on 2026-12-15:
-
-- 49 paintings, each with its rotation rule. Feed is held; Toast runs on Tuesdays only (Central time).
-- The narrow exception, the disclosure approach and private storage.
-- The Instagram experiment. On 2026-12-21 the owner replaced `ig-painted` (against the old look, from Jan 25) with
-  `ig-identity` (against The Room, four weeks from Jan 4). Later that day he approved
-  `ig-rotation`, which keeps two painted Reels a week from Feb 1 with no end date. Every approval, restriction and safeguard
-  above stays.
-
-The switch stays OFF until `ig-identity`'s `starts_after` holds at a Wednesday build (CLAUDE.md step 4). That build turns it on
-in the same commit.
-
-## Activation and monitoring
-
-- **Activation:** CLAUDE.md step 4. The art store must attach and verify (`tools/illustrated/verify_store.py`), and the whole
-  mixed pack must pass `--check`.
-- **Monitoring:** `content/experiments.json` → `ig-identity.monitoring`.
-  - An isolated objection to AI imagery is logged in `ops/ai-feedback.md` (date, post id, a paraphrase; never a handle, name or
-    quote), investigated, and the test continues.
-  - The test pauses for: recurring objections (2+ people during the test, or 3+ in 7 days); an objection that draws clear
-    agreement; any platform restriction; a disclosure failure; or a credible trust concern.
-  - Pausing means no new painted Reels and the owner told at once. Already-scheduled painted Reels are pulled only for a
-    disclosure failure, a platform restriction or a credible trust concern.
+An isolated objection to AI art is logged in `ops/ai-feedback.md` (date, post id, a paraphrase; never a handle, name or quote). Tell the
+owner at once, and hold new painted posts for his answer, on: recurring objections (3+ in 7 days), an objection that draws clear
+agreement, a platform restriction, a label that didn't show, or a credible trust concern. Don't replace held posts with an older look.
 
 ## Where the art lives
 
@@ -107,21 +86,19 @@ Per placement (`tt`, `ig`, `pin`):
 - **Sensitive paintings:** care paintings need `care_reviewed`, occasion paintings need a window, and supplied-draft flags
   must be cleared.
 - **No repeats:** hooks, bodies, captions and media are compared against history.
-- **Live gate:** the switch is on, the store's hashes match, the painting is eligible (above), and the post sits in a
-  RUNNING experiment's `illustrated_arms` on its own channel.
+- **Live gate:** the switch is on, the files used match their hashes, the painting is eligible, the layout exists for that channel, and in a
+  running layout test the arm is the layout.
 - **Pinterest disclosure:** a Pin description must carry the line in `content/illustrated.json` `disclosure.fallback_line`,
   because Buffer has no AI flag for Pinterest.
 
 ## When a slot can't be filled
 
-1. Try other suitable guides for the slot's topic.
-2. Then care paintings, if the topic is a care topic and the post will be care-reviewed.
-3. If still nothing, the slot becomes a current-look post with no experiment tag, the pack's `short` says why, and that
-   week's pair is left out of the read.
+1. Another eligible painting (the planner does this by itself).
+2. Care paintings, only for a care topic, with a care-reviewed spec.
+3. An approved painted backup (`content/reserve.json`; `tools/coverage.py --plan`).
+4. An open slot, listed in `ops/open-slots.json` and reported. Spacing, seasons and holds are never relaxed, and no older look fills in.
 
-Spacing, seasons and holds are never relaxed to fill a slot.
-
-## Selection (`tools/illustrated/select.py`)
+## Selection (`tools/illustrated/plan_week.py`; `select.py` holds the older single-slot picker)
 
 `pick()` chooses assets for a slot, never words. It keeps these gaps:
 
@@ -149,8 +126,8 @@ The same duplicate-safe loop (CLAUDE.md step 8). Illustrated items carry `ai_gen
 carries the disclosure line. After the first painted Reel publishes, confirm that `get_post` shows the flag and the label shows on
 mobile. If either is missing, stop and tell the owner.
 
-## Rollback
+## Pausing
 
-Set `"enabled": false`. Then mark any unpublished illustrated items `pulled` in `content/schedules/<pack>.json` and delete
-those Buffer posts by their recorded ids. Reconcile never recreates a pulled post. The weekly run builds the current look the
-next Wednesday. Nothing else changes.
+To stop: set `content/illustrated.json` `"enabled": false` in one commit and tell the owner. The next build then refuses every new post (nothing older
+takes the slots). Posts already in Buffer keep their recorded ids; pull them only for a missing AI label, a platform restriction or a credible
+trust concern, and reconcile never recreates a pulled post.

@@ -12,7 +12,7 @@ M = 'https://worshiproomapp.github.io/social/media/2099-W01/'
 
 
 def item(i, ch='tiktok', when='2099-01-05T19:30:00-06:00', **kw):
-    return dict(id=f'2099-W01-{ch[:2]}-{i:02d}', channel=ch, when=when, url=f'{M}v-{i}-{ch[:2]}.mp4', caption=f'Caption number {i} about prayer', **kw)
+    return dict(id=f'2099-W01-{ch[:2]}-{i:02d}', channel=ch, when=when, url=f'{M}v-{i}-{ch[:2]}.mp4', caption=f'Caption number {i} about prayer', art_id='Lamp', ai_generated=True, **kw)
 
 
 def node(nid, it, url=None, text=None, created='2099-01-01T00:00:00Z', status='scheduled', due=None):

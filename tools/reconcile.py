@@ -37,12 +37,15 @@ Output (JSON on stdout) and exit code:
   held         pack posts that once had a Buffer id that is gone: never recreated (the owner may have pulled it)
   duplicates   pack post id -> extra Buffer ids, only when every copy matched on strong evidence: delete the extras
   suspect      pack post id -> Buffer ids that look like copies on weak evidence only: reported, never deleted
+  retired      pack posts in a retired look (galaxy, drawn scenes) dated after the switch: never created, by any run
   exit 0 = consistent, 3 = deletable duplicates (resolve before creating anything)
 """
 import datetime as dt, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIRM_GAP = dt.timedelta(minutes=30)
 NEAR = dt.timedelta(days=7)
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from build import retired_look as retired  # noqa: E402  the one look rule
 
 
 def nodes_from(path):
@@ -83,7 +86,7 @@ def reconcile(items, nodes, writes=None, now=None, cadence=None):
     writes = writes or {}
     log = writes.get('intents', {})
     by_id = {n['id']: n for n in nodes}
-    out = {'matched': {}, 'to_create': [], 'moved': {}, 'window': [], 'ambiguous': {}, 'held': [], 'duplicates': {}, 'suspect': {}}
+    out = {'matched': {}, 'to_create': [], 'moved': {}, 'window': [], 'ambiguous': {}, 'held': [], 'duplicates': {}, 'suspect': {}, 'retired': []}
     live = [it for it in items if not it.get('pulled')]
 
     # caption ownership: a full caption counts as identity only when one pack post and one Buffer post (per channel) hold it
@@ -150,6 +153,8 @@ def reconcile(items, nodes, writes=None, now=None, cadence=None):
                 out['ambiguous'][it['id']] = f'a create was sent at {w["at"]} with no answer, and unexplained post(s) appeared since: {", ".join(fresh)}'; continue
             if not confirmed:
                 out['ambiguous'][it['id']] = f'a create was sent at {w["at"]} with no answer; absence not yet confirmed ({len(checks)} of 2 listings, 30+ minutes apart)'; continue
+        if retired(it):
+            out['retired'].append(it['id']); continue
         out['to_create'].append(it['id'])
 
     # review window, measured from when the previews were actually live

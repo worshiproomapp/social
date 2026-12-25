@@ -1,3 +1,11 @@
+# RETIRED 2026-12-25: The Room as drawn scenes (`lamplight-2`)
+
+The owner retired the procedurally drawn window scenes. **The Room** now means the framed-arch layout around an original painting
+(`tools/illustrated/layouts.py`). `tools/build.py --check` and `tools/reconcile.py` refuse drawn scenes on every channel. Everything below is history, kept
+so older records can be read; it instructs nothing.
+
+---
+
 # The Room (`lamplight-2`): how to make it, check it and run it
 
 The owner approved The Room on 2026-12-15 as a limited challenger, never the default. It appears only as the challenger arm of a

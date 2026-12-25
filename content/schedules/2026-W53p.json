@@ -21,7 +21,17 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "tt",
-  "buffer_id": "6b22f0465ee1b74468d69079"
+  "buffer_id": "6b22f0465ee1b74468d69079",
+  "family": "melody-8",
+  "verses": [
+   [
+    "PSA",
+    32,
+    8,
+    8
+   ]
+  ],
+  "hook": "Not sure which way to go?"
  },
  {
   "id": "2026-W53p-pin-01",
@@ -44,7 +54,10 @@
   "ai_generated": true,
   "title": "Where to Start Reading the Bible as a Beginner",
   "board": "Bible Study & Reading Plans",
-  "buffer_id": "6b22f051c1701d6494a40c7c"
+  "buffer_id": "6b22f051c1701d6494a40c7c",
+  "family": null,
+  "verses": [],
+  "hook": "New to the Bible? Don’t start at page one"
  },
  {
   "id": "2026-W53p-ig-01",
@@ -68,7 +81,10 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "ig",
-  "buffer_id": "6b22f05a5ee1b74468d6983e"
+  "buffer_id": "6b22f05a5ee1b74468d6983e",
+  "family": "Pew",
+  "verses": [],
+  "hook": "You don’t have to start at page one."
  },
  {
   "id": "2026-W53p-tt-02",
@@ -92,7 +108,10 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "tt",
-  "buffer_id": "6b05f313700a24460ebb814a"
+  "buffer_id": "6b05f313700a24460ebb814a",
+  "family": "melody-4",
+  "verses": [],
+  "hook": "It’s smaller than it sounds."
  },
  {
   "id": "2026-W53p-pin-02",
@@ -115,7 +134,17 @@
   "ai_generated": true,
   "title": "Jeremiah 29:11 Meaning: Don’t Miss Verses 12 and 13",
   "board": "Bible Study & Reading Plans",
-  "buffer_id": "6b2c2e580af4bcbb625ee572"
+  "buffer_id": "6b2c2e580af4bcbb625ee572",
+  "family": null,
+  "verses": [
+   [
+    "JER",
+    29,
+    12,
+    13
+   ]
+  ],
+  "hook": "Don’t stop at verse 11"
  },
  {
   "id": "2026-W53p-ig-02",
@@ -139,7 +168,17 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "ig",
-  "buffer_id": "6b2c2e77a67e7d5caa4a8f21"
+  "buffer_id": "6b2c2e77a67e7d5caa4a8f21",
+  "family": "melody-5",
+  "verses": [
+   [
+    "JOS",
+    1,
+    9,
+    9
+   ]
+  ],
+  "hook": "For someone with a first day coming up."
  },
  {
   "id": "2026-W53p-tt-03",
@@ -163,7 +202,17 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "tt",
-  "buffer_id": "6b2c2e872880381f190ffe11"
+  "buffer_id": "6b2c2e872880381f190ffe11",
+  "family": "melody-1",
+  "verses": [
+   [
+    "JHN",
+    14,
+    18,
+    18
+   ]
+  ],
+  "hook": "Everyone went home. Now the house is quiet."
  },
  {
   "id": "2026-W53p-tt-04",
@@ -187,7 +236,17 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "tt",
-  "buffer_id": "6b2c2e99ee91708c6ecdab15"
+  "buffer_id": "6b2c2e99ee91708c6ecdab15",
+  "family": "melody-12",
+  "verses": [
+   [
+    "ISA",
+    40,
+    31,
+    31
+   ]
+  ],
+  "hook": "This year took more than you had."
  },
  {
   "id": "2026-W53p-pin-03",
@@ -210,7 +269,10 @@
   "ai_generated": true,
   "title": "A Morning Prayer to Start Your Day With God",
   "board": "Prayers",
-  "buffer_id": "6b2c2eaa3bd26f9f13f788ab"
+  "buffer_id": "6b2c2eaa3bd26f9f13f788ab",
+  "family": null,
+  "verses": [],
+  "hook": "A morning prayer before the noise starts"
  },
  {
   "id": "2026-W53p-ig-03",
@@ -234,7 +296,17 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "ig",
-  "buffer_id": "6b2c2eb82880381f191008a2"
+  "buffer_id": "6b2c2eb82880381f191008a2",
+  "family": "melody-6",
+  "verses": [
+   [
+    "PSA",
+    65,
+    11,
+    11
+   ]
+  ],
+  "hook": "Finish this line before midnight."
  },
  {
   "id": "2026-W53p-pin-04",
@@ -257,7 +329,10 @@
   "ai_generated": true,
   "title": "Free Printable Bible Reading Plan for 2027 (365 Days, PDF)",
   "board": "Bible Study & Reading Plans",
-  "buffer_id": "6b2c2ec8a67e7d5caa4aa15b"
+  "buffer_id": "6b2c2ec8a67e7d5caa4aa15b",
+  "family": null,
+  "verses": [],
+  "hook": "A Bible reading plan you can print"
  },
  {
   "id": "2026-W53p-tt-05",
@@ -281,7 +356,17 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "tt",
-  "buffer_id": "6b2c2ed7c060091c44878f24"
+  "buffer_id": "6b2c2ed7c060091c44878f24",
+  "family": "Night",
+  "verses": [
+   [
+    "PSA",
+    31,
+    15,
+    15
+   ]
+  ],
+  "hook": "Not ready for a new year?"
  },
  {
   "id": "2026-W53p-ig-04",
@@ -305,7 +390,10 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "ig",
-  "buffer_id": "6b2c2ee9ee91708c6ecdbb8d"
+  "buffer_id": "6b2c2ee9ee91708c6ecdbb8d",
+  "family": "melody-2",
+  "verses": [],
+  "hook": "One minute, before your phone."
  },
  {
   "id": "2026-W53p-tt-06",
@@ -329,7 +417,17 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "tt",
-  "buffer_id": "6b2c2ef7a67e7d5caa4aacf4"
+  "buffer_id": "6b2c2ef7a67e7d5caa4aacf4",
+  "family": "melody-11",
+  "verses": [
+   [
+    "PSA",
+    121,
+    8,
+    8
+   ]
+  ],
+  "hook": "For someone walking into something hard this year."
  },
  {
   "id": "2026-W53p-pin-05",
@@ -352,7 +450,10 @@
   "ai_generated": true,
   "title": "A Prayer for Guidance When You Don’t Know What to Decide",
   "board": "Prayers",
-  "buffer_id": "6b2c2f070af4bcbb625f1020"
+  "buffer_id": "6b2c2f070af4bcbb625f1020",
+  "family": null,
+  "verses": [],
+  "hook": "When you don’t know what to decide"
  },
  {
   "id": "2026-W53p-ig-05",
@@ -371,12 +472,15 @@
   "creative_version": "collection2-1",
   "layout": "room",
   "art_id": "Crossing",
-  "track": "01-Before-the-Town-Wakes.wav",
+  "track": "Crossing",
   "ai_generated": true,
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "ig",
-  "buffer_id": "6b2c2f172880381f19101368"
+  "buffer_id": "6b2c2f172880381f19101368",
+  "family": "c2-before-the-town-wakes",
+  "verses": [],
+  "hook": "Back to work tomorrow?"
  },
  {
   "id": "2026-W53p-tt-07",
@@ -400,7 +504,10 @@
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "tt",
-  "buffer_id": "6b2c2f2a0af4bcbb625f1294"
+  "buffer_id": "6b2c2f2a0af4bcbb625f1294",
+  "family": "melody-10",
+  "verses": [],
+  "hook": "What can wait until morning?"
  },
  {
   "id": "2026-W53p-pin-06",
@@ -423,6 +530,16 @@
   "ai_generated": true,
   "title": "Psalm 23 Meaning, Line by Line: The Lord Is My Shepherd",
   "board": "Bible Verses for Hard Days",
-  "buffer_id": "6b2c2f3a2880381f19102354"
+  "buffer_id": "6b2c2f3a2880381f19102354",
+  "family": null,
+  "verses": [
+   [
+    "PSA",
+    23,
+    1,
+    6
+   ]
+  ],
+  "hook": "Psalm 23, one line at a time"
  }
 ]

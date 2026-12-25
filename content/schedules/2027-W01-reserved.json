@@ -16,14 +16,18 @@
   "creative_version": "collection2-1",
   "layout": "immersive",
   "art_id": "Kingfisher",
-  "track": "02-Between-Messages.wav",
+  "track": "Kingfisher",
   "ai_generated": true,
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "tt",
   "buffer_id": "6b2ed3e320526577bb7db6cf",
   "reserved": true,
-  "utm_note": "tracked link not used on TikTok"
+  "utm_note": "tracked link not used on TikTok",
+  "family": "c2-between-messages",
+  "verses": [],
+  "hook": "I checked my phone again.",
+  "reserved_note": "Owner approved 2026-12-25. Already in Buffer. Counts toward W01 and is never rebuilt, moved or doubled."
  },
  {
   "id": "2027-W01-tt-r2",
@@ -42,13 +46,17 @@
   "creative_version": "collection2-1",
   "layout": "daily",
   "art_id": "PlaceKept",
-  "track": "03-An-Open-Seat.wav",
+  "track": "PlaceKept",
   "ai_generated": true,
   "seconds": 13,
   "thumbnail_ms": 0,
   "placement": "tt",
   "buffer_id": "6b2ed3e41190b2fe84bc89fc",
   "reserved": true,
-  "utm_note": "tracked link not used on TikTok"
+  "utm_note": "tracked link not used on TikTok",
+  "family": "c2-an-open-seat",
+  "verses": [],
+  "hook": "Going to church alone?",
+  "reserved_note": "Owner approved 2026-12-25. Already in Buffer. Counts toward W01 and is never rebuilt, moved or doubled."
  }
 ]

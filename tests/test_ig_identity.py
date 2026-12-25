@@ -1,4 +1,4 @@
-"""ig-identity (The Room vs the illustrated collection): the registry, the pairing and fallback gates, the holds that keep
+"""ig-identity (never started; its gates and rules now serve ig-layout: The Room vs Immersive): the registry, the pairing and fallback gates, the holds that keep
 earlier packs off guides and passages already written for, the two-sided decision rule, and rollback.
 
     python3 tests/test_ig_identity.py
@@ -24,12 +24,13 @@ def pair(**k): return [post(1, 'painted', '2027-01-05', 'how-to-read-the-bible-i
 class Registry(unittest.TestCase):
     def test_one_experiment_replaces_two(self):
         self.assertEqual((REG['ig-room']['status'], REG['ig-painted']['status']), ('retired', 'retired'))
-        self.assertEqual((E['lamplight_arms'], E['illustrated_arms'], sorted(E['arms'])), (['room'], ['painted'], ['painted', 'room']))
+        self.assertEqual((E['status'], REG['ig-rotation']['status'], REG['ig-layout']['status'], REG['ig-layout']['arms']), ('retired', 'retired', 'running', ['room', 'immersive']))
         run = [e['channel'] for e in REG.values() if e['status'] == 'running']; self.assertEqual(len(run), len(set(run)))
 
     def test_equal_weekdays(self):
-        w = E['weekday_plan']
-        for arm in E['arms']: self.assertEqual(sorted(d for k in w['order'] for d in w[k][arm]), sorted(['Tue', 'Wed', 'Thu', 'Sat'] * 2))
+        for x in (E, REG['ig-layout']):
+          w = x['weekday_plan']
+          for arm in x['arms']: self.assertEqual(sorted(d for k in w['order'] for d in w[k][arm]), sorted(['Tue', 'Wed', 'Thu', 'Sat'] * 2))
 
 
 class Pairing(unittest.TestCase):
@@ -68,10 +69,12 @@ class Rotation(unittest.TestCase):
 
 
 class Retired(unittest.TestCase):
-    def e(self, **k): return B.look_errors(dict(pack='2027-W06', lamplight=[{'id': 'room'}], illustrated=[{'id': 'art'}], posts=[dict(dict(id='x', channel='instagram', media='galaxy', when='2027-02-09T12:00:00-06:00'), **k)]))
-    def test_galaxy_needs_an_emergency(self):
-        self.assertTrue(self.e()); self.assertEqual(self.e(fallback='render failed') + self.e(media='room') + self.e(media='art'), [])
-        self.assertEqual(self.e(when='2027-01-03T12:00:00-06:00') + self.e(channel='tiktok') + self.e(channel='pinterest'), [])
+    def e(self, **k): return B.look_errors(dict(pack='2027-W06', lamplight=[{'id': 'room'}], illustrated=[{'id': 'art', 'art_id': 'Lamp'}], posts=[dict(dict(id='x', channel='instagram', media='galaxy', when='2027-02-09T12:00:00-06:00'), **k)]))
+    def test_no_way_back_for_the_old_looks(self):
+        for ch in ('instagram', 'tiktok', 'pinterest'):
+            for m in ('galaxy', 'room'): self.assertTrue(self.e(channel=ch, media=m)); self.assertTrue(self.e(channel=ch, media=m, fallback='render failed'))
+            self.assertEqual(self.e(channel=ch, media='art'), [])
+        self.assertEqual(self.e(when='2026-12-25T12:00:00-06:00'), [])   # history is never re-judged
 
 
 class Holds(unittest.TestCase):

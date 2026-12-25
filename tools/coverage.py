@@ -15,13 +15,18 @@ cadence allows is never a gap. Fewer than 7 posts a week means some days are mea
   - it publishes at least 24 h from now, on a day with no post on that channel, at the channel's usual time;
   - its guide hasn't run on that channel within 14 days either side, and the item wasn't used in the last 56 days;
   - the channel's Buffer queue stays at or under 10 scheduled posts.
-Output: JSON {weeks: [...], plan: [...]} on stdout. Exit 0 = no shortfall, 4 = shortfall (with or without a plan).
+  - it is an approved painted post, and its painting (35 days on the channel, 5 days across channels) and melody family
+    (10 days on the channel) are free on that date.
+When no backup fits, the slot is NOT filled with anything else: it is listed under `shortages` with its exact time and the
+reason, stays open, and the run reports it (CLAUDE.md step 9).
+Output: JSON {weeks, plan, shortages} on stdout. Exit 0 = no shortfall, 4 = shortfall (with or without a plan), 5 = at least
+one slot has no suitable painted backup.
 """
 import datetime as dt, glob, json, os, sys
 from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from reconcile import nodes_from
+from reconcile import nodes_from, retired
 
 CAD = json.load(open(os.path.join(ROOT, 'content', 'cadence.json')))
 TZ = ZoneInfo(CAD['timezone'])
@@ -55,8 +60,39 @@ def guide_dates():
     return out
 
 
+def verse_set(p):
+    from illustrated.timeline import verses
+    from illustrated.checks import caption_refs
+    return verses((p.get('verses') or []) + caption_refs(p.get('caption', '')) + caption_refs(p.get('title') or ''))
+
+
+def art_dates():
+    """Every committed use of a painting or melody family (standby copies excluded)."""
+    out = []
+    for f in glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
+        if f.endswith('.writes.json') or os.path.basename(f) == 'reserve.json': continue
+        for p in json.load(open(f)):
+            if p.get('pulled'): continue
+            vs = verse_set(p)
+            if p.get('art_id') or vs: out.append((p['channel'], p.get('art_id'), None if p['channel'] == 'pinterest' else p.get('family') or p.get('track'), local(p['when']), vs))
+    return out
+
+
+def blocked(r, ch, s, uses):
+    """Why a backup cannot run in this slot, or None."""
+    if retired(dict(r, when=s.isoformat())): return 'not an approved painted post'
+    mine = verse_set(r)
+    for u in uses:
+        c, art, fam, d = u[:4]; gap = abs((d - s).total_seconds()) / 86400
+        if mine and len(u) > 4 and mine & u[4] and gap < 42: return f"its passage is used {d.date()} on {c}"
+        if art and art == r.get('art_id') and gap < (35 if c == ch else 5): return f"painting {art} is used {d.date()} on {c}"
+        if c == ch and fam and ch != 'pinterest' and fam in (r.get('family'), r.get('track')) and gap < 10: return f"its melody is used {d.date()}"
+    return None
+
+
 def analyze(nodes, now, plan=False):
-    weeks, proposals = [], []
+    weeks, proposals, shortages = [], [], []
+    uses = art_dates()
     this = week_start(now)
     posts = [n for n in nodes if n.get('status') in ('scheduled', 'sent', 'sending') and n.get('dueAt')]
     queued = {ch: sum(1 for n in posts if n['channelService'] == ch and n['status'] == 'scheduled') for ch in CAD['channels']}
@@ -86,20 +122,28 @@ def analyze(nodes, now, plan=False):
             # prefer the free day farthest from that channel's other posts
             slots.sort(key=lambda s: -min([abs((s - d).total_seconds()) for d in days] or [1e9]))
             vis = dt.datetime.fromisoformat(state['visible_since']).astimezone(TZ) if state.get('visible_since') else None
+            why = {}
             for s in slots:
                 if gap == 0 or queued[ch] >= CAD['buffer_queue_cap']: break
-                if not vis or s < vis + dt.timedelta(days=CAD['veto_days']): continue
+                if not vis or s < vis + dt.timedelta(days=CAD['veto_days']): why[s] = 'the backups have not been reviewable for 5 days yet'; continue
+                why[s] = 'every backup for this channel is used, resting or repeats a recent guide'
                 for r in reserve:
                     if r['channel'] != ch or r.get('pulled') or any(p['id'] == r['id'] for p in proposals): continue
                     if any(u['id'] == r['id'] and abs((local(u['when']) - s).days) < REUSE_DAYS for u in state.get('used', [])): continue
                     if any(abs((d - s).days) < GAP_DAYS for d in gd.get((ch, r['guide']), [])): continue
+                    b = blocked(r, ch, s, uses)
+                    if b: why[s] = f"{r['id']}: {b}"; continue
                     use = dict(r, reserve_id=r['id'], id=f"{r['id']}@{s.date().isoformat()}", when=s.isoformat(),
                                when_label=s.strftime('%a %b %-d, %-I:%M %p CT'))
                     use.pop('buffer_id', None)
                     proposals.append(use)
                     gap -= 1; queued[ch] += 1; gd.setdefault((ch, r['guide']), []).append(s)
+                    uses.append((ch, r.get('art_id'), None if ch == 'pinterest' else r.get('family'), s, verse_set(r))); why.pop(s, None)
                     break
-    return {'now': now.isoformat(), 'queued': queued, 'weeks': weeks, 'plan': proposals}
+            for s in [x for x in slots if x in why][:gap]:
+                shortages.append({'channel': ch, 'when': s.isoformat(), 'why': why[s], 'status': 'open for review: needs a new painted post, never an old look'})
+            if gap > len([x for x in slots if x in why]): shortages.append({'channel': ch, 'when': None, 'why': f"{gap} missing and not enough free days 24+ hours away this week", 'status': 'open for review'})
+    return {'now': now.isoformat(), 'queued': queued, 'weeks': weeks, 'plan': proposals, 'shortages': shortages}
 
 
 if __name__ == '__main__':
@@ -112,4 +156,4 @@ if __name__ == '__main__':
     for p in args: nodes += nodes_from(p)
     res = analyze(nodes, now, '--plan' in sys.argv)
     print(json.dumps(res, indent=1))
-    sys.exit(4 if any(w['short_by'] for w in res['weeks']) else 0)
+    sys.exit(5 if res['shortages'] else 4 if any(w['short_by'] for w in res['weeks']) else 0)

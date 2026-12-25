@@ -140,11 +140,11 @@ class Gate(unittest.TestCase):
 
 class Window(unittest.TestCase):
     def test_monday_noon_is_inside_the_review_window(self):
-        e = B.review_window_errors(pack([post('2026-W53-pin-01', '2026-12-28T12:00:00-06:00')]))
+        e = B.review_window_errors(pack([post('2026-W53-pin-91', '2026-12-28T12:00:00-06:00')]))
         self.assertEqual(len(e), 1)
 
     def test_monday_evening_clears_five_full_days(self):
-        self.assertEqual(B.review_window_errors(pack([post('2026-W53-pin-01', '2026-12-28T20:00:00-06:00')])), [])
+        self.assertEqual(B.review_window_errors(pack([post('2026-W53-pin-91', '2026-12-28T20:00:00-06:00')])), [])
 
 
 class YearBoundary(unittest.TestCase):

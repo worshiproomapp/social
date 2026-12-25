@@ -101,7 +101,7 @@ COPY_OCCASIONS = [
     (r'\bEaster\b|\bresurrection morning\b|\bempty tomb\b', 'easter', {'rule': 'easter', 'from': -7, 'to': 14}),
     (r'\bGood Friday\b|\bHoly Week\b|\bPalm Sunday\b', 'holy-week', {'rule': 'easter', 'from': -7, 'to': -1}),
     (r'\bLent\b|\bAsh Wednesday\b', 'lent', {'rule': 'easter', 'from': -46, 'to': -1}),
-    (r'\bThanksgiving\b', 'thanksgiving', {'rule': 'fixed', 'from': '11-01', 'to': '11-30'}),
+    (r'\bThanksgiving\b(?!:)', 'thanksgiving', {'rule': 'fixed', 'from': '11-01', 'to': '11-30'}),
     (r'\bnew year\b', 'new-year', {'rule': 'fixed', 'from': '12-26', 'to': '01-31'}),
     (r'\bback to school\b|\bfirst day of school\b|\bmove-in\b|\bdorm\b', 'school', {'rule': 'fixed', 'from': '07-25', 'to': '09-15'}),
     (r"\bValentine", 'valentine', {'rule': 'fixed', 'from': '02-01', 'to': '02-14'}),

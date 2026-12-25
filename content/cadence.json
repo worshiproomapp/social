@@ -12,39 +12,78 @@
    "time": "19:30",
    "night_time": "21:00",
    "formats": [
-    "payoff",
-    "video",
-    "carousel"
+    "room",
+    "immersive",
+    "daily"
    ],
-   "max_gap_days": 3
+   "max_gap_days": 3,
+   "days": [
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sun"
+   ]
   },
   "instagram": {
    "per_week": 4,
    "time": "12:00",
    "formats": [
-    "payoff",
-    "video"
+    "room",
+    "immersive",
+    "daily"
    ],
-   "max_gap_days": 3
+   "max_gap_days": 3,
+   "days": [
+    "Tue",
+    "Wed",
+    "Thu",
+    "Sat"
+   ]
   },
   "pinterest": {
    "per_week": 5,
    "time": "20:00",
    "formats": [
-    "image",
-    "payoff"
+    "pin"
    ],
-   "max_gap_days": 3
+   "max_gap_days": 3,
+   "days": [
+    "Mon",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sun"
+   ]
   }
- },
- "instagram_look": {
-  "galaxy_fallback_only_from": "2027-01-04",
-  "why": "Owner's decision 2026-12-21: the galaxy look is retired from regular Instagram publishing. It stays available only as an emergency fallback, and each use names its reason."
  },
  "instagram_feed": {
   "status": "paused",
   "since": "2026-12-07",
   "why": "5 feed posts (images and carousels) reached 1-2 people each with almost no followers; feed posts mostly reach followers.",
   "revisit_when": "Instagram has 300+ followers, OR two consecutive Reels each reach 500+ people, OR 2027-03-01 (whichever comes first). Then run ig-carousel-revisit: 4 carousels vs 4 Reels on the same topics, judged on reach and saves per 100 reach."
+ },
+ "look": {
+  "painted_only_from": "2026-12-26",
+  "layouts": {
+   "instagram": [
+    "room",
+    "immersive",
+    "daily"
+   ],
+   "tiktok": [
+    "room",
+    "immersive",
+    "daily"
+   ],
+   "pinterest": [
+    "pin"
+   ]
+  },
+  "retired": [
+   "galaxy (payoff, videos, images, carousels, lab)",
+   "drawn scenes (lamplight)"
+  ],
+  "why": "Owner's decision 2026-12-25: original paintings are the permanent standard on every channel. The galaxy look and the drawn window scenes are retired with no emergency exception: a missing painting is covered by an approved painted backup, and if none fits, the slot stays open and is flagged for review."
  }
 }

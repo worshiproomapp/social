@@ -18,7 +18,9 @@ PASSAGE_WINDOW = 42                     # 13 s at 180 wpm with 1.5 s to orient a
 BOOK = {'Psalm': 'PSA', 'Psalms': 'PSA', 'Proverbs': 'PRO', 'Isaiah': 'ISA', 'Jeremiah': 'JER', 'Lamentations': 'LAM', 'Matthew': 'MAT',
         'Mark': 'MRK', 'Luke': 'LUK', 'John': 'JHN', 'Romans': 'ROM', '1 Corinthians': '1CO', '2 Corinthians': '2CO', 'Galatians': 'GAL',
         'Ephesians': 'EPH', 'Philippians': 'PHP', 'Colossians': 'COL', 'Hebrews': 'HEB', 'James': 'JAS', '1 Peter': '1PE', '1 John': '1JN',
-        'Genesis': 'GEN', 'Exodus': 'EXO', 'Deuteronomy': 'DEU', 'Joshua': 'JOS', 'Zephaniah': 'ZEP', 'Micah': 'MIC', 'Nahum': 'NAM', 'Revelation': 'REV'}
+        'Genesis': 'GEN', 'Exodus': 'EXO', 'Deuteronomy': 'DEU', 'Joshua': 'JOS', 'Zephaniah': 'ZEP', 'Numbers': 'NUM', 'Leviticus': 'LEV', 'Judges': 'JDG', 'Ruth': 'RUT', '1 Samuel': '1SA', '2 Samuel': '2SA', '1 Kings': '1KI', '2 Kings': '2KI', '1 Chronicles': '1CH', '2 Chronicles': '2CH',
+        'Nehemiah': 'NEH', 'Job': 'JOB', 'Ecclesiastes': 'ECC', 'Song of Solomon': 'SNG', 'Ezekiel': 'EZK', 'Daniel': 'DAN', 'Hosea': 'HOS', 'Joel': 'JOL', 'Amos': 'AMO', 'Jonah': 'JON', 'Habakkuk': 'HAB', 'Zechariah': 'ZEC', 'Malachi': 'MAL',
+        'Acts': 'ACT', '1 Thessalonians': '1TH', '2 Thessalonians': '2TH', '1 Timothy': '1TI', '2 Timothy': '2TI', 'Titus': 'TIT', '2 Peter': '2PE', '2 John': '2JN', '3 John': '3JN', 'Jude': 'JUD', 'Micah': 'MIC', 'Nahum': 'NAM', 'Revelation': 'REV'}
 
 
 def banned():
@@ -60,6 +62,9 @@ def spec_verses(spec, place=None):
     for pl in ([place] if place else ['tt', 'ig', 'pin']):
         w = spec.get(pl) or {}
         if w.get('verse') and ref_to_verify(w['verse'].get('ref', '')): out.append(ref_to_verify(w['verse']['ref']))
+        if w.get('body_ref') and ref_to_verify(w['body_ref']): out.append(ref_to_verify(w['body_ref']))
+        if w.get('verify'): out.append(list(w['verify']))
+        out += [v for v in (ref_to_verify(r[1]) for r in w.get('rows', []) if r[0] == 'ref') if v]
         post = (spec.get('posts') or {}).get(pl) or {}
         out += caption_refs(post.get('caption', '')) + caption_refs(post.get('title') or '')
     return out
@@ -76,6 +81,26 @@ def verse_errors(tag, v):
         if normal(have) not in normal(src): errs.append(f'{tag}: excerpt is not a contiguous part of {v["ref"]} (WEB): {have}')
     elif normal(have) != normal(src):
         errs.append(f'{tag}: verse text != WEB {v["ref"]}\n   have: {have}\n   WEB:  {src}')
+    return errs
+
+
+def row_errors(tag, w, guide):
+    """Pinterest rows: a paragraph is Scripture (its passage is in `verify` or a `ref` row) or the linked guide's own words; a verse
+    row quotes Scripture and explains it in the guide's words; a table cell with a number must be in the guide. Tips are ours."""
+    import build
+    vs = [w['verify']] if w.get('verify') else []
+    vs += [v for v in (ref_to_verify(r[1]) for r in w.get('rows', []) if r[0] == 'ref') if v]
+    web = normal(' '.join(passage(*v) for v in vs)); f = os.path.join(ROOT, 'content', 'guides-text', f'{guide}.txt')
+    gt = open(f).read() if os.path.exists(f) else ''; flat = re.sub(r'\W+', '', gt).lower(); errs = []
+    for r in w.get('rows', []):
+        if r[0] == 'p' and not (web and normal(r[1]) in web) and build.unsourced(r[1], gt): errs.append(f'{tag}: not Scripture and not in the linked guide: "{r[1][:70]}"')
+        if r[0] == 'v':
+            if normal(r[1]) not in web: errs.append(f'{tag}: verse row is not WEB text of its passage: "{r[1][:70]}"')
+            if build.unsourced(r[2], gt): errs.append(f'{tag}: explanation not in the linked guide: "{r[2][:70]}"')
+        if r[0] == 't':
+            for c in r[2:4]:
+                if re.search(r'\d', c) and re.sub(r'\W+', '', c).lower() not in flat: errs.append(f'{tag}: table cell not in the linked guide: "{c}"')
+        if r[0] not in ('p', 'v', 't', 'ref', 'tip'): errs.append(f'{tag}: unknown row kind {r[0]}')
     return errs
 
 
@@ -108,7 +133,7 @@ def spec_errors(store, spec, *, history=(), when=None, draft=False):
     art, track = spec.get('art_id'), spec.get('track')
     scene = store.scenes.get(art)
     if not scene: return [f'{tag}: unknown painting {art}']
-    if track not in store.scenes: errs.append(f'{tag}: unknown soundtrack {track}')
+    if track not in store.scenes and any(spec.get(p) for p in ('tt', 'ig')): errs.append(f'{tag}: unknown soundtrack {track}')
     rv = (store.register.get(art) or {}).get('review', {})
     from illustrated.eligibility import eligible
     rot = (store.register.get(art) or {}).get('rotation') or {}
@@ -124,14 +149,16 @@ def spec_errors(store, spec, *, history=(), when=None, draft=False):
     rules = banned()
     for p in places:
         w = spec[p]; t = f'{tag}/{p}'
-        if w.get('body') and w.get('body_kind') not in ('prayer', 'reflection', 'instruction'):
-            errs.append(f'{t}: body_kind must say whether the body is a prayer, a reflection or an instruction (never Scripture)')
+        if w.get('body') and w.get('body_kind') not in ('prayer', 'reflection', 'instruction', 'scripture'):
+            errs.append(f'{t}: body_kind must be prayer, reflection, instruction or scripture (scripture needs body_ref)')
+        if w.get('body_kind') == 'scripture': errs += verse_errors(t, dict(text=w['body'], ref=w.get('body_ref'), excerpt=w.get('excerpt')))
+        if p == 'pin' and w.get('rows'): errs += row_errors(t, w, spec.get('guide'))
         if w.get('verse'): errs += verse_errors(t, w['verse'])
         if w.get('body_kind') == 'instruction' and spec.get('guide') in GUIDES:
             import build
             gt = open(os.path.join(ROOT, 'content', 'guides-text', spec['guide'] + '.txt')).read()
             for b in build.unsourced(w['body'], gt): errs.append(f'{t}: instruction not in the linked guide (use the guide\'s own words): "{b}"')
-        screen = ' '.join(filter(None, [w.get('label'), w.get('hook') or w.get('title'), w.get('body'), w.get('close'), (w.get('verse') or {}).get('text'), (w.get('verse') or {}).get('ref')]))
+        screen = ' '.join([x for x in [w.get('label'), w.get('hook') or w.get('title'), w.get('body'), w.get('close'), (w.get('verse') or {}).get('text'), (w.get('verse') or {}).get('ref'), w.get('body_ref')] if x] + [' '.join(r[1:4]) for r in w.get('rows', []) if isinstance(r[1], str) and r[0] != 'p'] + [r[1] for r in w.get('rows', []) if r[0] == 'p']).replace('|', ' ')
         if p != 'pin' and len(screen.split()) > WPM_WORDS: errs.append(f'{t}: {len(screen.split())} words on screen; 13 s holds about {WPM_WORDS}')
         post = (spec.get('posts') or {}).get(p) or {}
         cap = post.get('caption', '')

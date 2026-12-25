@@ -2,250 +2,407 @@
  "pack": "reserve",
  "template": 4,
  "reserve": true,
- "note": "Evergreen reserve: pre-rendered, pre-checked posts the gap guard may schedule when a week would otherwise fall short (a failed run, an empty pack). Visible here at least 5 days before any use, so the review window still applies: reply \"pull reserve #N\" to retire one. Never used twice in 8 weeks; replaced from the next pack after use.",
- "payoff": [
-  {
-   "id": "r-psalm-23-1",
-   "kicker": "Psalm 23, line by line",
-   "head": "The whole psalm rests on its first sentence.",
-   "head_em": "first sentence.",
-   "ig": {
-    "kicker": "Read it slowly",
-    "head": "Six words to carry through today.",
-    "head_em": "through today."
-   },
-   "quote": "Yahweh is my shepherd; I shall lack nothing.",
-   "key": "I shall lack nothing.",
-   "ref": "Psalm 23:1",
-   "verify": [
-    [
-     "PSA",
-     23,
-     1,
-     1
-    ]
-   ],
-   "go_deeper": "Psalm 23 explained verse by verse",
-   "music": "D",
-   "seconds": 8
-  },
-  {
-   "id": "r-psalm-46-1",
-   "kicker": "When you’re running on empty",
-   "head": "A verse short enough for a sticky note.",
-   "head_em": "sticky note.",
-   "ig": {
-    "kicker": "Bible verses about strength",
-    "head": "Refuge and strength, for the next hour.",
-    "head_em": "the next hour."
-   },
-   "quote": "God is our refuge and strength, a very present help in trouble.",
-   "key": "a very present help in trouble.",
-   "ref": "Psalm 46:1",
-   "verify": [
-    [
-     "PSA",
-     46,
-     1,
-     1
-    ]
-   ],
-   "go_deeper": "Bible verses about strength",
-   "music": "G",
-   "seconds": 9
-  },
-  {
-   "id": "r-psalm-119-105",
-   "kicker": "Where to start reading the Bible",
-   "head": "You don’t need to understand everything at once.",
-   "head_em": "everything at once.",
-   "ig": {
-    "kicker": "Light for the next step",
-    "head": "Light for the next step is enough.",
-    "head_em": "is enough."
-   },
-   "quote": "Your word is a lamp to my feet, and a light for my path.",
-   "key": "a light for my path.",
-   "ref": "Psalm 119:105",
-   "verify": [
-    [
-     "PSA",
-     119,
-     105,
-     105
-    ]
-   ],
-   "go_deeper": "Where to start reading the Bible",
-   "music": "G",
-   "seconds": 9
-  }
- ],
+ "note": "Painted backups: approved paintings, finished and checked, used only when a week would fall short (a failed run, a missing painting). Visible at least 5 days before any use: reply \"pull backup #N\" to retire one. Never twice in 8 weeks; the next run replaces each one it uses.",
+ "payoff": [],
  "videos": [],
- "images": [
+ "images": [],
+ "carousels": [],
+ "illustrated": [
   {
-   "id": "pin-r-psalm-23-1",
-   "w": 1000,
-   "h": 1500,
-   "kicker": "Psalm 23 meaning",
-   "headline": "What does “The Lord is my shepherd” mean?",
-   "headline_em": "my shepherd” mean?",
-   "leadin": "Nothing essential is missing:",
-   "quote": "Yahweh is my shepherd; I shall lack nothing.",
-   "ref": "Psalm 23:1",
-   "verify": [
-    [
-     "PSA",
-     23,
-     1,
-     1
-    ]
-   ],
-   "go_deeper": "Psalm 23 explained verse by verse",
-   "bg": 14000
+   "id": "b-refuge",
+   "art_id": "Bakery",
+   "guide": "psalm-91-meaning",
+   "purpose": "discover",
+   "desired_response": "replay",
+   "track": "Bakery",
+   "tt": {
+    "layout": "immersive",
+    "label": "When it’s all too loud",
+    "hook": "Too much news|for one day?",
+    "hook_em": "for one day?",
+    "body": "He is my refuge and my fortress; my God, in whom I trust.",
+    "body_kind": "scripture",
+    "body_ref": "Psalm 91:2",
+    "excerpt": true,
+    "close": "Say it once, slowly."
+   },
+   "posts": {
+    "tt": {
+     "caption": "Some days there is more news than one heart can hold. Put the phone down and say this instead: “He is my refuge and my fortress; my God, in whom I trust.” Psalm 91:2. What Psalm 91 means, verse by verse, from Worship Room: worshiproom.com/guides/psalm-91-meaning #psalm91 #prayer #bibleverse #christiantiktok",
+     "alt": "A painting: chairs are up on cafe tables and a broom leans against the counter. Text: When it’s all too loud. Too much news for one day? He is my refuge and my fortress; my God, in whom I trust. Psalm 91:2. Say it once, slowly. Worship Room."
+    }
+   }
   },
   {
-   "id": "pin-r-psalm-46-1",
-   "w": 1000,
-   "h": 1500,
-   "kicker": "Bible verses about strength",
-   "headline": "A Bible verse for when you’re running on empty.",
-   "headline_em": "running on empty.",
-   "leadin": "A place to hide and the power to stand:",
-   "quote": "God is our refuge and strength, a very present help in trouble.",
-   "ref": "Psalm 46:1",
-   "verify": [
-    [
-     "PSA",
-     46,
-     1,
-     1
-    ]
-   ],
-   "go_deeper": "Bible verses about strength",
-   "bg": 26000
+   "id": "b-everlasting",
+   "art_id": "Raincoat",
+   "guide": "gods-love-bible-verses",
+   "purpose": "discover",
+   "desired_response": "send",
+   "track": "Raincoat",
+   "tt": {
+    "layout": "room",
+    "label": "After a day you regret",
+    "hook": "You don’t have to|earn it back.",
+    "hook_em": "earn it back.",
+    "body": "Yes, I have loved you with an everlasting love.",
+    "body_kind": "scripture",
+    "body_ref": "Jeremiah 31:3",
+    "excerpt": true,
+    "close": "Come in and hang up your coat."
+   },
+   "posts": {
+    "tt": {
+     "caption": "You said the wrong thing, or missed the day, or fell back into it. God already knew, and he hasn’t moved. “Yes, I have loved you with an everlasting love.” Jeremiah 31:3. Bible verses about God’s love, from Worship Room: worshiproom.com/guides/gods-love-bible-verses #godslove #grace #bibleverse #christiantiktok",
+     "alt": "A painting: two yellow raincoats hang side by side in a lamplit hall. Text: After a day you regret. You don’t have to earn it back. Yes, I have loved you with an everlasting love. Jeremiah 31:3. Come in and hang up your coat. Worship Room."
+    }
+   }
   },
   {
-   "id": "pin-r-psalm-119-105",
-   "w": 1000,
-   "h": 1500,
-   "kicker": "Where to start reading the Bible",
-   "headline": "Where should I start reading the Bible?",
-   "headline_em": "start reading",
-   "leadin": "Light for the next step is enough:",
-   "quote": "Your word is a lamp to my feet, and a light for my path.",
-   "ref": "Psalm 119:105",
-   "verify": [
-    [
-     "PSA",
-     119,
-     105,
-     105
+   "id": "b-firstline",
+   "art_id": "Reply",
+   "guide": "the-lords-prayer",
+   "purpose": "save",
+   "desired_response": "save",
+   "track": "Reply",
+   "tt": {
+    "layout": "daily",
+    "label": "When you don’t know what to say",
+    "hook": "Borrow the first line.",
+    "hook_em": "first line.",
+    "body": "Our Father in heaven, may your name be kept holy.",
+    "body_kind": "scripture",
+    "body_ref": "Matthew 6:9",
+    "excerpt": true,
+    "close": "Then tell him about today."
+   },
+   "posts": {
+    "tt": {
+     "caption": "When his disciples asked how to pray, Jesus gave them words to borrow. “Our Father in heaven, may your name be kept holy.” Matthew 6:9. You can borrow them too. The Lord’s Prayer, line by line, from Worship Room: worshiproom.com/guides/the-lords-prayer #lordsprayer #howtopray #prayer #christiantiktok",
+     "alt": "A painting: morning breaks over village rooftops. A gold pen lies on a journal beside a blue mug. Text: When you don’t know what to say. Borrow the first line. Our Father in heaven, may your name be kept holy. Matthew 6:9. Then tell him about today. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "b-slowminute",
+   "art_id": "Time",
+   "guide": "bible-verses-about-peace",
+   "purpose": "save",
+   "desired_response": "save",
+   "track": "Time",
+   "ig": {
+    "layout": "daily",
+    "label": "One slow minute",
+    "hook": "You can be a minute late.",
+    "hook_em": "a minute late.",
+    "body": "Peace I leave with you. My peace I give to you.",
+    "body_kind": "scripture",
+    "body_ref": "John 14:27",
+    "excerpt": true,
+    "close": "Take one breath and hear it."
+   },
+   "posts": {
+    "ig": {
+     "caption": "You’ve been hurrying since you woke up. The next thing can wait sixty seconds.\n\n“Peace I leave with you. My peace I give to you; not as the world gives, I give to you.” John 14:27\n\nBible verses about peace, from Worship Room: worshiproom.com/guides/bible-verses-about-peace\n\n#peace #quiettime #john14",
+     "alt": "A painting: sunlight glitters on the sea beyond a clock, a closed book and a yellow coffee cup. Text: One slow minute. You can be a minute late. Peace I leave with you. My peace I give to you. John 14:27. Take one breath and hear it. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "b-firstloved",
+   "art_id": "Piano",
+   "guide": "gods-love-bible-verses",
+   "purpose": "discover",
+   "desired_response": "send",
+   "track": "Piano",
+   "ig": {
+    "layout": "daily",
+    "label": "For someone who feels behind",
+    "hook": "You were loved before|you got it right.",
+    "hook_em": "loved before",
+    "body": "We love him, because he first loved us.",
+    "body_kind": "scripture",
+    "body_ref": "1 John 4:19",
+    "close": "Even on the days you don’t sing."
+   },
+   "posts": {
+    "ig": {
+     "caption": "Maybe you walked in late, or didn’t sing, or almost didn’t go. You were loved before any of it.\n\n“We love him, because he first loved us.” 1 John 4:19\n\nBible verses about God’s love, from Worship Room: worshiproom.com/guides/gods-love-bible-verses\n\n#godslove #worship #1john4",
+     "alt": "A painting: stained glass colors fall over an upright piano and closed hymnal. Text: For someone who feels behind. You were loved before you got it right. We love him, because he first loved us. 1 John 4:19. Even on the days you don’t sing. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "b-nextthing",
+   "art_id": "Citrus",
+   "guide": "prayer-for-guidance",
+   "purpose": "save",
+   "desired_response": "save",
+   "track": "Citrus",
+   "ig": {
+    "layout": "daily",
+    "label": "A prayer for this morning",
+    "hook": "Too many things,|one of you.",
+    "hook_em": "one of you.",
+    "body": "Lord, show me the next right thing.",
+    "body_kind": "prayer",
+    "close": "I can leave the rest with you."
+   },
+   "posts": {
+    "ig": {
+     "caption": "The list is long, and you’re only one person at a kitchen table. Pray for the next thing. Then do that one.\n\nLord, show me the next right thing. I can leave the rest with you.\n\nMore prayers for guidance, from Worship Room: worshiproom.com/guides/prayer-for-guidance\n\n#morningprayer #guidance #prayer",
+     "alt": "A painting: two mugs and half an orange sit in an open attic window. Text: A prayer for this morning. Too many things, one of you. Lord, show me the next right thing. I can leave the rest with you. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "b-peace",
+   "art_id": "Time",
+   "guide": "bible-verses-about-peace",
+   "purpose": "save",
+   "desired_response": "save",
+   "pin": {
+    "layout": "pin",
+    "label": "Bible verses about peace",
+    "title": "Two verses for a mind that won’t slow down",
+    "title_em": "won’t slow down",
+    "ah": 262,
+    "rows": [
+     [
+      "v",
+      "“Peace I leave with you. My peace I give to you; not as the world gives, I give to you.”",
+      "Jesus said this the night before the cross. His peace held even then."
+     ],
+     [
+      "ref",
+      "John 14:27"
+     ],
+     [
+      "v",
+      "“You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you.”",
+      "Perfect peace, literally “peace, peace” in Hebrew, for a mind that stays on God."
+     ],
+     [
+      "ref",
+      "Isaiah 26:3"
+     ]
     ]
-   ],
-   "go_deeper": "Where to start reading the Bible",
-   "bg": 38000
+   },
+   "posts": {
+    "pin": {
+     "caption": "What does the Bible say about peace? Two verses for a mind that won’t slow down, with what each one means. More Bible verses about peace, from Worship Room. Illustration made with AI.",
+     "alt": "A painting: sunlight glitters on the sea beyond a clock, a closed book and a yellow coffee cup. Text: Bible verses about peace. Two verses for a mind that won’t slow down. “Peace I leave with you. My peace I give to you; not as the world gives, I give to you.” Jesus said this the night before the cross. His peace held even then. John 14:27. “You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you.” Perfect peace, literally “peace, peace” in Hebrew, for a mind that stays on God. Isaiah 26:3. Worship Room, worshiproom.com.",
+     "title": "Bible Verses About Peace for an Anxious Mind",
+     "board": "Bible Verses for Hard Days"
+    }
+   }
+  },
+  {
+   "id": "b-overwhelmed",
+   "art_id": "Raincoat",
+   "guide": "prayer-for-anxiety",
+   "purpose": "save",
+   "desired_response": "save",
+   "pin": {
+    "layout": "pin",
+    "label": "Prayers for anxiety",
+    "title": "Short prayers for anxious moments",
+    "title_em": "anxious moments",
+    "rows": [
+     [
+      "tip",
+      "When anxiety hits suddenly"
+     ],
+     [
+      "p",
+      "Jesus, I’m overwhelmed. Be close. Slow my breathing, slow my thoughts, and remind me You’re here.",
+      16
+     ],
+     [
+      "tip",
+      "When anxiety comes at night"
+     ],
+     [
+      "p",
+      "Father, I can’t solve anything tonight, and You never sleep. Watch over everything I’m worried about, and let me rest.",
+      16
+     ]
+    ]
+   },
+   "posts": {
+    "pin": {
+     "caption": "A short prayer for anxiety you can pray right now, and one for the night. More prayers for specific anxious moments, and verses to pray, from Worship Room. Illustration made with AI.",
+     "alt": "A painting: two yellow raincoats hang side by side in a lamplit hall. Text: Prayers for anxiety. Short prayers for anxious moments. When anxiety hits suddenly. Jesus, I’m overwhelmed. Be close. Slow my breathing, slow my thoughts, and remind me You’re here. When anxiety comes at night. Father, I can’t solve anything tonight, and You never sleep. Watch over everything I’m worried about, and let me rest. Worship Room, worshiproom.com.",
+     "title": "Short Prayers for Anxiety You Can Pray Right Now",
+     "board": "Prayers"
+    }
+   }
+  },
+  {
+   "id": "b-acts",
+   "art_id": "Reply",
+   "guide": "how-to-start-a-prayer-journal",
+   "purpose": "save",
+   "desired_response": "save",
+   "pin": {
+    "layout": "pin",
+    "label": "Prayer journal",
+    "title": "The ACTS method, on one page",
+    "title_em": "one page",
+    "rows": [
+     [
+      "p",
+      "Adoration: praise God for who He is.",
+      14.6
+     ],
+     [
+      "p",
+      "Confession: name what you need forgiveness for.",
+      14.6
+     ],
+     [
+      "p",
+      "Thanksgiving: thank Him for specific things from today.",
+      14.6
+     ],
+     [
+      "p",
+      "Supplication: bring your requests, for yourself and for others.",
+      14.6
+     ],
+     [
+      "tip",
+      "Start with one honest sentence tonight."
+     ]
+    ]
+   },
+   "posts": {
+    "pin": {
+     "caption": "Not sure what to write in a prayer journal? The ACTS method gives you four simple parts: praise, confession, thanks and asking. How to start a prayer journal, step by step, from Worship Room. Illustration made with AI.",
+     "alt": "A painting: morning breaks over village rooftops. A gold pen lies on a journal beside a blue mug. Text: Prayer journal. The ACTS method, on one page. Adoration: praise God for who He is. Confession: name what you need forgiveness for. Thanksgiving: thank Him for specific things from today. Supplication: bring your requests, for yourself and for others. Start with one honest sentence tonight. Worship Room, worshiproom.com.",
+     "title": "The ACTS Prayer Method for Your Prayer Journal",
+     "board": "Prayers"
+    }
+   }
   }
  ],
- "carousels": [],
  "posts": [
   {
-   "id": "reserve-tt-01",
+   "id": "backup-tt-01",
    "channel": "tiktok",
-   "media": "r-psalm-23-1",
-   "when": "2099-01-01T19:30:00-06:00",
-   "when_label": "standby",
-   "link": "https://worshiproom.com/guides/psalm-23-meaning",
+   "when": "2027-01-04T19:30:00-06:00",
+   "when_label": "Standby: used only if a week would fall short",
+   "media": "b-refuge",
    "purpose": "discover",
-   "caption": "What does Psalm 23:1 mean? “Yahweh is my shepherd; I shall lack nothing.” David was a shepherd before he was a king, so he knew what sheep need: food, water, rest, protection, and someone to lead them. With this Shepherd, nothing essential is missing. Psalm 23 explained verse by verse, from Worship Room: worshiproom.com/guides/psalm-23-meaning #psalm23 #bibleverse #christian"
+   "desired_response": "replay",
+   "link": "https://worshiproom.com/guides/psalm-91-meaning",
+   "caption": "Some days there is more news than one heart can hold. Put the phone down and say this instead: “He is my refuge and my fortress; my God, in whom I trust.” Psalm 91:2. What Psalm 91 means, verse by verse, from Worship Room: worshiproom.com/guides/psalm-91-meaning #psalm91 #prayer #bibleverse #christiantiktok",
+   "alt": "A painting: chairs are up on cafe tables and a broom leans against the counter. Text: When it’s all too loud. Too much news for one day? He is my refuge and my fortress; my God, in whom I trust. Psalm 91:2. Say it once, slowly. Worship Room."
   },
   {
-   "id": "reserve-ig-01",
-   "channel": "instagram",
-   "media": "r-psalm-23-1",
-   "when": "2099-01-01T19:30:00-06:00",
-   "when_label": "standby",
-   "link": "https://worshiproom.com/guides/psalm-23-meaning",
-   "purpose": "discover",
-   "caption": "What does Psalm 23:1 mean? “Yahweh is my shepherd; I shall lack nothing.” David was a shepherd before he was a king, so he knew what sheep need: food, water, rest, protection, and someone to lead them. With this Shepherd, nothing essential is missing. Psalm 23 explained verse by verse, from Worship Room: worshiproom.com/guides/psalm-23-meaning #psalm23 #bibleverse #christian"
-  },
-  {
-   "id": "reserve-pin-01",
-   "channel": "pinterest",
-   "media": "pin-r-psalm-23-1",
-   "when": "2099-01-01T20:00:00-06:00",
-   "when_label": "standby",
-   "link": "https://worshiproom.com/guides/psalm-23-meaning",
-   "purpose": "visit",
-   "title": "What does Psalm 23:1 mean? “The Lord is my shepherd” explained",
-   "board": "Bible Verses for Hard Days",
-   "alt": "Purple galaxy background. Heading: What does “The Lord is my shepherd” mean? A parchment card reads: Nothing essential is missing: “Yahweh is my shepherd; I shall lack nothing.” Psalm 23:1. Footer: Go deeper: Psalm 23 explained verse by verse. Worship Room, worshiproom.com.",
-   "caption": "What does Psalm 23:1 mean? “Yahweh is my shepherd; I shall lack nothing.” David was a shepherd before he was a king, so he knew what sheep need: food, water, rest, protection, and someone to lead them. With this Shepherd, nothing essential is missing. Psalm 23 explained verse by verse, from Worship Room: worshiproom.com/guides/psalm-23-meaning"
-  },
-  {
-   "id": "reserve-tt-02",
+   "id": "backup-tt-02",
    "channel": "tiktok",
-   "media": "r-psalm-46-1",
-   "when": "2099-01-02T19:30:00-06:00",
-   "when_label": "standby",
-   "link": "https://worshiproom.com/guides/bible-verses-about-strength",
+   "when": "2027-01-04T19:30:00-06:00",
+   "when_label": "Standby: used only if a week would fall short",
+   "media": "b-everlasting",
    "purpose": "discover",
-   "caption": "A Bible verse for when you’re running on empty: “God is our refuge and strength, a very present help in trouble.” Psalm 46:1. Refuge and strength: a place to hide and the power to stand. Start small. One verse in the morning is enough. More verses about strength, from Worship Room: worshiproom.com/guides/bible-verses-about-strength #bibleverse #strength #faith"
+   "desired_response": "send",
+   "link": "https://worshiproom.com/guides/gods-love-bible-verses",
+   "caption": "You said the wrong thing, or missed the day, or fell back into it. God already knew, and he hasn’t moved. “Yes, I have loved you with an everlasting love.” Jeremiah 31:3. Bible verses about God’s love, from Worship Room: worshiproom.com/guides/gods-love-bible-verses #godslove #grace #bibleverse #christiantiktok",
+   "alt": "A painting: two yellow raincoats hang side by side in a lamplit hall. Text: After a day you regret. You don’t have to earn it back. Yes, I have loved you with an everlasting love. Jeremiah 31:3. Come in and hang up your coat. Worship Room."
   },
   {
-   "id": "reserve-ig-02",
-   "channel": "instagram",
-   "media": "r-psalm-46-1",
-   "when": "2099-01-02T19:30:00-06:00",
-   "when_label": "standby",
-   "link": "https://worshiproom.com/guides/bible-verses-about-strength",
-   "purpose": "discover",
-   "caption": "A Bible verse for when you’re running on empty: “God is our refuge and strength, a very present help in trouble.” Psalm 46:1. Refuge and strength: a place to hide and the power to stand. Start small. One verse in the morning is enough. More verses about strength, from Worship Room: worshiproom.com/guides/bible-verses-about-strength #bibleverse #strength #faith"
-  },
-  {
-   "id": "reserve-pin-02",
-   "channel": "pinterest",
-   "media": "pin-r-psalm-46-1",
-   "when": "2099-01-02T20:00:00-06:00",
-   "when_label": "standby",
-   "link": "https://worshiproom.com/guides/bible-verses-about-strength",
-   "purpose": "visit",
-   "title": "Bible verse for strength when you’re running on empty: Psalm 46:1",
-   "board": "Bible Verses for Hard Days",
-   "alt": "Purple galaxy background. Heading: A Bible verse for when you’re running on empty. A parchment card reads: A place to hide and the power to stand: “God is our refuge and strength, a very present help in trouble.” Psalm 46:1. Footer: Go deeper: Bible verses about strength. Worship Room, worshiproom.com.",
-   "caption": "A Bible verse for when you're running on empty: “God is our refuge and strength, a very present help in trouble.” Psalm 46:1. Refuge and strength: a place to hide and the power to stand. Start small. One verse in the morning is enough. More verses about strength, from Worship Room: worshiproom.com/guides/bible-verses-about-strength"
-  },
-  {
-   "id": "reserve-tt-03",
+   "id": "backup-tt-03",
    "channel": "tiktok",
-   "media": "r-psalm-119-105",
-   "when": "2099-01-03T19:30:00-06:00",
-   "when_label": "standby",
-   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
-   "purpose": "discover",
-   "caption": "Where should I start reading the Bible? “Your word is a lamp to my feet, and a light for my path.” Psalm 119:105. You don’t need to understand everything at once. Light for the next step is enough. A simple place to start, from Worship Room: worshiproom.com/guides/where-to-start-reading-the-bible #bible #biblereading #christian"
+   "when": "2027-01-04T19:30:00-06:00",
+   "when_label": "Standby: used only if a week would fall short",
+   "media": "b-firstline",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/the-lords-prayer",
+   "caption": "When his disciples asked how to pray, Jesus gave them words to borrow. “Our Father in heaven, may your name be kept holy.” Matthew 6:9. You can borrow them too. The Lord’s Prayer, line by line, from Worship Room: worshiproom.com/guides/the-lords-prayer #lordsprayer #howtopray #prayer #christiantiktok",
+   "alt": "A painting: morning breaks over village rooftops. A gold pen lies on a journal beside a blue mug. Text: When you don’t know what to say. Borrow the first line. Our Father in heaven, may your name be kept holy. Matthew 6:9. Then tell him about today. Worship Room."
   },
   {
-   "id": "reserve-ig-03",
+   "id": "backup-ig-01",
    "channel": "instagram",
-   "media": "r-psalm-119-105",
-   "when": "2099-01-03T19:30:00-06:00",
-   "when_label": "standby",
-   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
-   "purpose": "discover",
-   "caption": "Where should I start reading the Bible? “Your word is a lamp to my feet, and a light for my path.” Psalm 119:105. You don’t need to understand everything at once. Light for the next step is enough. A simple place to start, from Worship Room: worshiproom.com/guides/where-to-start-reading-the-bible #bible #biblereading #christian"
+   "when": "2027-01-04T12:00:00-06:00",
+   "when_label": "Standby: used only if a week would fall short",
+   "media": "b-slowminute",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/bible-verses-about-peace",
+   "caption": "You’ve been hurrying since you woke up. The next thing can wait sixty seconds.\n\n“Peace I leave with you. My peace I give to you; not as the world gives, I give to you.” John 14:27\n\nBible verses about peace, from Worship Room: worshiproom.com/guides/bible-verses-about-peace\n\n#peace #quiettime #john14",
+   "alt": "A painting: sunlight glitters on the sea beyond a clock, a closed book and a yellow coffee cup. Text: One slow minute. You can be a minute late. Peace I leave with you. My peace I give to you. John 14:27. Take one breath and hear it. Worship Room.",
+   "fallback": "painted backup"
   },
   {
-   "id": "reserve-pin-03",
+   "id": "backup-ig-02",
+   "channel": "instagram",
+   "when": "2027-01-04T12:00:00-06:00",
+   "when_label": "Standby: used only if a week would fall short",
+   "media": "b-firstloved",
+   "purpose": "discover",
+   "desired_response": "send",
+   "link": "https://worshiproom.com/guides/gods-love-bible-verses",
+   "caption": "Maybe you walked in late, or didn’t sing, or almost didn’t go. You were loved before any of it.\n\n“We love him, because he first loved us.” 1 John 4:19\n\nBible verses about God’s love, from Worship Room: worshiproom.com/guides/gods-love-bible-verses\n\n#godslove #worship #1john4",
+   "alt": "A painting: stained glass colors fall over an upright piano and closed hymnal. Text: For someone who feels behind. You were loved before you got it right. We love him, because he first loved us. 1 John 4:19. Even on the days you don’t sing. Worship Room.",
+   "fallback": "painted backup"
+  },
+  {
+   "id": "backup-ig-03",
+   "channel": "instagram",
+   "when": "2027-01-04T12:00:00-06:00",
+   "when_label": "Standby: used only if a week would fall short",
+   "media": "b-nextthing",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/prayer-for-guidance",
+   "caption": "The list is long, and you’re only one person at a kitchen table. Pray for the next thing. Then do that one.\n\nLord, show me the next right thing. I can leave the rest with you.\n\nMore prayers for guidance, from Worship Room: worshiproom.com/guides/prayer-for-guidance\n\n#morningprayer #guidance #prayer",
+   "alt": "A painting: two mugs and half an orange sit in an open attic window. Text: A prayer for this morning. Too many things, one of you. Lord, show me the next right thing. I can leave the rest with you. Worship Room.",
+   "fallback": "painted backup"
+  },
+  {
+   "id": "backup-pin-01",
    "channel": "pinterest",
-   "media": "pin-r-psalm-119-105",
-   "when": "2099-01-03T20:00:00-06:00",
-   "when_label": "standby",
-   "link": "https://worshiproom.com/guides/where-to-start-reading-the-bible",
-   "purpose": "visit",
-   "title": "Where to start reading the Bible (a simple first step)",
-   "board": "Bible Study & Reading Plans",
-   "alt": "Purple galaxy background. Heading: Where should I start reading the Bible? A parchment card reads: Light for the next step is enough: “Your word is a lamp to my feet, and a light for my path.” Psalm 119:105. Footer: Go deeper: Where to start reading the Bible. Worship Room, worshiproom.com.",
-   "caption": "Where should I start reading the Bible? “Your word is a lamp to my feet, and a light for my path.” Psalm 119:105. You don't need to understand everything at once. Light for the next step is enough. A simple place to start, from Worship Room: worshiproom.com/guides/where-to-start-reading-the-bible"
+   "when": "2027-01-04T20:00:00-06:00",
+   "when_label": "Standby: used only if a week would fall short",
+   "media": "b-peace",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/bible-verses-about-peace",
+   "caption": "What does the Bible say about peace? Two verses for a mind that won’t slow down, with what each one means. More Bible verses about peace, from Worship Room. Illustration made with AI.",
+   "alt": "A painting: sunlight glitters on the sea beyond a clock, a closed book and a yellow coffee cup. Text: Bible verses about peace. Two verses for a mind that won’t slow down. “Peace I leave with you. My peace I give to you; not as the world gives, I give to you.” Jesus said this the night before the cross. His peace held even then. John 14:27. “You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you.” Perfect peace, literally “peace, peace” in Hebrew, for a mind that stays on God. Isaiah 26:3. Worship Room, worshiproom.com.",
+   "title": "Bible Verses About Peace for an Anxious Mind",
+   "board": "Bible Verses for Hard Days"
+  },
+  {
+   "id": "backup-pin-02",
+   "channel": "pinterest",
+   "when": "2027-01-04T20:00:00-06:00",
+   "when_label": "Standby: used only if a week would fall short",
+   "media": "b-overwhelmed",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/prayer-for-anxiety",
+   "caption": "A short prayer for anxiety you can pray right now, and one for the night. More prayers for specific anxious moments, and verses to pray, from Worship Room. Illustration made with AI.",
+   "alt": "A painting: two yellow raincoats hang side by side in a lamplit hall. Text: Prayers for anxiety. Short prayers for anxious moments. When anxiety hits suddenly. Jesus, I’m overwhelmed. Be close. Slow my breathing, slow my thoughts, and remind me You’re here. When anxiety comes at night. Father, I can’t solve anything tonight, and You never sleep. Watch over everything I’m worried about, and let me rest. Worship Room, worshiproom.com.",
+   "title": "Short Prayers for Anxiety You Can Pray Right Now",
+   "board": "Prayers"
+  },
+  {
+   "id": "backup-pin-03",
+   "channel": "pinterest",
+   "when": "2027-01-04T20:00:00-06:00",
+   "when_label": "Standby: used only if a week would fall short",
+   "media": "b-acts",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/how-to-start-a-prayer-journal",
+   "caption": "Not sure what to write in a prayer journal? The ACTS method gives you four simple parts: praise, confession, thanks and asking. How to start a prayer journal, step by step, from Worship Room. Illustration made with AI.",
+   "alt": "A painting: morning breaks over village rooftops. A gold pen lies on a journal beside a blue mug. Text: Prayer journal. The ACTS method, on one page. Adoration: praise God for who He is. Confession: name what you need forgiveness for. Thanksgiving: thank Him for specific things from today. Supplication: bring your requests, for yourself and for others. Start with one honest sentence tonight. Worship Room, worshiproom.com.",
+   "title": "The ACTS Prayer Method for Your Prayer Journal",
+   "board": "Prayers"
   }
  ]
 }

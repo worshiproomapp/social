@@ -47,10 +47,10 @@ def spec(**kw):
     cap = ('What to pray when you can’t sleep:\n\nLord, hold me steady tonight.\n\nA prayer for the night, from Worship Room: '
            f'worshiproom.com/guides/{GUIDE}\n\n#prayer #sleep')
     s = dict(id='il-test', art_id='Lamp', track='Lamp', guide=GUIDE, purpose='save',
-             tt=dict(label='Tonight', hook='Can’t sleep tonight?', body='Lord, hold me steady tonight.', body_kind='prayer',
+             tt=dict(layout='daily', label='Tonight', hook='Can’t sleep tonight?', body='Lord, hold me steady tonight.', body_kind='prayer',
                      verse=dict(text='In peace I will both lay myself down and sleep, for you alone, Yahweh, make me live in safety.', ref='Psalm 4:8')),
-             ig=dict(label='Tonight', hook='Rest is allowed tonight.', body='Lord, you already know tomorrow.', body_kind='prayer', close='Sleep now.'),
-             pin=dict(label='A prayer', title='A prayer for when you can’t sleep', body='Lord, hold me steady tonight.', body_kind='prayer'),
+             ig=dict(layout='room', label='Tonight', hook='Rest is allowed tonight.', body='Lord, you already know tomorrow.', body_kind='prayer', close='Sleep now.'),
+             pin=dict(layout='pin', label='A prayer', title='A prayer for when you can’t sleep', body='Lord, hold me steady tonight.', body_kind='prayer'),
              posts=dict(tt=dict(caption=cap, alt='A lamp by a window. Words: Can’t sleep tonight? Worship Room.'),
                         ig=dict(caption='Rest is allowed tonight. A short prayer, from Worship Room: ' f'worshiproom.com/guides/{GUIDE} #prayer',
                                 alt='A lamp by a window, framed. Words: Rest is allowed tonight. Worship Room.'),
@@ -62,10 +62,13 @@ def spec(**kw):
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(); self.st = make_store(os.path.join(self.tmp, 'store'))
+        from illustrated import layouts as IL   # the fixture store has no real pictures or fonts
+        self._still, IL.still = IL.still, lambda *a: None
         self._cfg = IS.config; self._env = os.environ.pop('WR_ART_STORE', None)
 
     def tearDown(self):
-        IS.config = self._cfg; shutil.rmtree(self.tmp)
+        from illustrated import layouts as IL
+        IL.still = self._still; IS.config = self._cfg; shutil.rmtree(self.tmp)
         os.environ.pop('WR_ART_STORE', None)
         if self._env: os.environ['WR_ART_STORE'] = self._env
 
@@ -73,20 +76,18 @@ class Base(unittest.TestCase):
         IS.config = lambda: {'enabled': True, 'store_env': 'WR_ART_STORE'}
         os.environ['WR_ART_STORE'] = os.path.join(self.tmp, 'store')
 
-    def pack(self, s, exp=('illus-test', 'painted'), when='2027-01-19T19:30:00-06:00'):
+    def pack(self, s, exp=('illus-test', 'daily'), when='2027-01-19T19:30:00-06:00'):
         post = dict(id='2027-W03-tt-01', channel='tiktok', when=when, media=s['id'], purpose='save',
                     link=f'https://worshiproom.com/guides/{GUIDE}', caption=s['posts']['tt']['caption'], alt=s['posts']['tt']['alt'])
         if exp: post['experiment'] = {'name': exp[0], 'arm': exp[1]}
         return dict(pack='2027-W03', template=4, videos=[], images=[], posts=[post], illustrated=[s])
 
-    RUNNING = {'illus-test': {'name': 'illus-test', 'illustrated_arms': ['painted']}}
+    RUNNING = {'illus-test': {'name': 'illus-test', 'layout_arms': ['daily', 'room']}}
 
 
 class Switch(Base):
-    def test_shipped_config_is_on_only_for_a_running_test(self):
-        on = json.load(open(os.path.join(ROOT, 'content', 'illustrated.json')))['enabled']
-        reg = json.load(open(os.path.join(ROOT, 'content', 'experiments.json')))['experiments']
-        self.assertTrue(not on or any(e['status'] == 'running' and e.get('illustrated_arms') for e in reg))
+    def test_shipped_config_is_on_and_needs_a_store(self):
+        self.assertTrue(json.load(open(os.path.join(ROOT, 'content', 'illustrated.json')))['enabled'])
         self.assertFalse(IS.enabled())   # never without a store
 
     def test_pack_without_illustrated_is_untouched(self):
@@ -111,16 +112,15 @@ class Switch(Base):
         e = B.illustrated_errors(self.pack(spec(art_id='Fresh', track='Lamp')), self.RUNNING)
         self.assertTrue(any('not approved' in x for x in e), e)
 
-    def test_outside_an_experiment_arm_is_refused(self):
+    def test_no_experiment_is_fine_but_an_arm_fixes_the_layout(self):
         self.turn_on()
-        e = B.illustrated_errors(self.pack(spec(), exp=None), self.RUNNING)
-        self.assertTrue(any("illustrated arm" in x for x in e), e)
-        e = B.illustrated_errors(self.pack(spec()), {})
-        self.assertTrue(any("illustrated arm" in x for x in e), e)
+        self.assertEqual([x for x in B.illustrated_errors(self.pack(spec(), exp=None), self.RUNNING) if 'repeats 2026' not in x], [])
+        self.assertTrue(any('must use the room layout' in x for x in B.illustrated_errors(self.pack(spec(), exp=('illus-test', 'room')), self.RUNNING)))
+        s = spec(); s['tt'].pop('layout'); self.assertTrue(any('needs a layout' in x for x in B.illustrated_errors(self.pack(s, exp=None), self.RUNNING)))
 
     def test_on_approved_in_arm_passes(self):
         self.turn_on()
-        self.assertEqual(B.illustrated_errors(self.pack(spec()), self.RUNNING), [])
+        self.assertEqual([x for x in B.illustrated_errors(self.pack(spec()), self.RUNNING) if 'repeats 2026' not in x], [])   # real December history
 
     def test_post_copy_must_equal_checked_spec(self):
         self.turn_on(); p = self.pack(spec()); p['posts'][0]['caption'] += ' edited'
@@ -390,7 +390,7 @@ class Scheduling(unittest.TestCase):
     def item(self, i, **kw):
         return dict(id=f'2027-W03-tt-{i:02d}', channel='tiktok', when=f'2027-01-{18 + i}T19:30:00-06:00', url=f'{self.M}il-{i}-tt.mp4',
                     caption=f'Illustrated test caption number {i}, a short prayer for tonight.', format='illustrated',
-                    creative_version='illustrated-1', ai_generated=True, **kw)
+                    creative_version='painted-2', ai_generated=True, art_id='Lamp', **kw)
 
     def node(self, nid, it, **kw):
         n = dict(id=nid, channelService='tiktok', status='scheduled', dueAt=it['when'], createdAt='2027-01-07T00:00:00Z',

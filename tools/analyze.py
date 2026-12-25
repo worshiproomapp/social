@@ -167,11 +167,11 @@ def system_decision(er, exp):
     return L
 
 
-PAIR_RULES = {'ig-identity': ('room', 'painted'), 'ig-rotation': ('room', 'painted')}   # two new systems, neither is a control (content/experiments.json)
+PAIR_RULES = {'ig-layout': ('room', 'immersive'), 'ig-identity': ('room', 'painted'), 'ig-rotation': ('room', 'painted')}   # two new systems, neither is a control (content/experiments.json)
 
 
 def pair_decision(er, exp, first_read=None):
-    """The registered two-sided rule for ig-identity. Reach: 6+ Reels and 300+ reach per arm; median AND pooled reach 1.5x, the
+    """The registered two-sided rule for ig-layout (and the never-started ig-identity). Reach: 6+ Reels and 300+ reach per arm; median AND pooled reach 1.5x, the
     pooled lead still 1.5x without each arm's biggest Reel, ahead in 6+ of the pairs, watch seconds no more than 20% lower.
     Response (likes+comments+saves+shares per 100 reached) is judged separately. `first_read` maps a post id to its first
     3+ day reading, so every Reel is read once at a comparable age."""
