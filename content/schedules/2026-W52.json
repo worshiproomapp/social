@@ -135,7 +135,10 @@
   "thumbnail_ms": 13990,
   "seconds": 30.25,
   "creative_version": "current-1",
-  "buffer_id": "6b22f0465ee1b74468d69079"
+  "buffer_id": "6b22f0465ee1b74468d69079",
+  "pulled": true,
+  "replaced_by": "2026-W53p",
+  "pulled_why": "owner 2026-12-25: galaxy look retired; Buffer post edited in place"
  },
  {
   "id": "2026-W52-pin-03",
@@ -155,7 +158,10 @@
   "kind": "image",
   "url": "https://worshiproomapp.github.io/social/media/2026-W52/pin-start-2-timothy-3-16-17.png",
   "creative_version": "image-1",
-  "buffer_id": "6b22f051c1701d6494a40c7c"
+  "buffer_id": "6b22f051c1701d6494a40c7c",
+  "pulled": true,
+  "replaced_by": "2026-W53p",
+  "pulled_why": "owner 2026-12-25: galaxy look retired; Buffer post edited in place"
  },
  {
   "id": "2026-W52-ig-02",
@@ -180,6 +186,9 @@
   "thumbnail_ms": 2200,
   "seconds": 10,
   "creative_version": "payoff-1",
-  "buffer_id": "6b22f05a5ee1b74468d6983e"
+  "buffer_id": "6b22f05a5ee1b74468d6983e",
+  "pulled": true,
+  "replaced_by": "2026-W53p",
+  "pulled_why": "owner 2026-12-25: galaxy look retired; Buffer post edited in place"
  }
 ]
