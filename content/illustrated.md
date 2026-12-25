@@ -30,7 +30,7 @@ agreement, a platform restriction, a label that didn't show, or a credible trust
 
 The art lives in a private store outside this repo, named by `WR_ART_STORE`. It holds `masters/`, `audio/`, `fonts/`,
 `catalog/scenes.json`, `register/provenance.json`, `specs/` (reviewed specs ready to use) and `SHA256SUMS`. It is the PRIVATE
-repository `worshiproomapp/social-art`, cloned to /home/claude/art by the weekly run. The register holds one record per painting: hashes, the prompt and its
+repository `worshiproomapp/social-art`, cloned by the weekly run (find it by its git remote). The register holds one record per painting: hashes, the prompt and its
 source file, generator, C2PA presence, soundtrack and credit, and review state. Masters never enter this repo, `media/` or
 Pages. Only finished renders of approved posts are published, like every other post.
 

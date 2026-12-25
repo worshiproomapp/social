@@ -165,7 +165,8 @@ def spec_errors(store, spec, *, history=(), when=None, draft=False):
         blob = screen + ' ' + cap + ' ' + post.get('title', '') + ' ' + post.get('alt', '')
         for rx, why, cs in rules:
             if re.search(rx, blob, 0 if cs else re.I): errs.append(f'{t}: breaks rule: {why}')
-        if blob.count('!') > 1: errs.append(f'{t}: more than one exclamation point')
+        if (screen + ' ' + cap + ' ' + (post.get('title') or '')).count('!') > 1:   # the alt text repeats the screen; it is not counted again
+            errs.append(f'{t}: more than one exclamation point')
         if not post.get('alt'): errs.append(f'{t}: missing alt text')
         if p in ('tt', 'ig'):
             if not cap: errs.append(f'{t}: missing caption')

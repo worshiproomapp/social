@@ -44,6 +44,20 @@ class NoWayBack(unittest.TestCase):
         self.assertTrue(any('already has' in e for e in B.cadence_errors(dict(pack='2027-W01', posts=[p]))))
 
 
+class Listing(unittest.TestCase):
+    """Found by the cloud dry run of 2026-12-25: a saved listing in an unknown shape must stop the run, never read as an empty queue."""
+    def read(self, x):
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f: json.dump(x, f)
+        return R.nodes_from(f.name)
+    def test_every_shape_the_connector_saves(self):
+        n = {'id': 'a', 'channelService': 'tiktok', 'dueAt': '2027-01-01T00:00:00Z'}; e = {'edges': [{'cursor': 'x', 'node': n}], 'pageInfo': {'hasNextPage': False}}
+        for x in ([n], e, {'posts': e}, [e, {'rateLimit': [], 'credits': {}}]): self.assertEqual([p['id'] for p in self.read(x)], ['a'])
+        self.assertEqual(self.read([]), [])
+    def test_unreadable_or_partial_stops(self):
+        for x in ({'error': 'timeout'}, 'text', [{'foo': 1}], {'edges': [], 'pageInfo': {'hasNextPage': True}}):
+            with self.assertRaises(SystemExit): self.read(x)
+
+
 class Backups(unittest.TestCase):
     NOW = dt.datetime(2027, 3, 1, 14, 0, tzinfo=TZ)
     def test_a_short_week_uses_painted_backups_then_flags(self):
@@ -82,6 +96,11 @@ class Planner(unittest.TestCase):
             for b in rs[i + 1:]:
                 if a['art_id'] == b['art_id'] and max(a['when'], b['when']).date() > dt.date(2027, 1, 10):
                     self.assertGreaterEqual(abs((a['when'] - b['when']).total_seconds()) / 86400, 35 if a['channel'] == b['channel'] else 5, (a['id'], b['id']))
+
+    def test_first_choice_guides_never_repeat_in_a_week(self):
+        for w in (1, 2, 3, 4):
+            for ch in ('tiktok', 'instagram', 'pinterest'):
+                g = [s['guides'][0] for s in self.go(f'2027-W{w:02d}')[0] if s['channel'] == ch]; self.assertEqual(len(g), len(set(g)), (w, ch, g))
 
     def test_same_answer_twice(self): self.assertEqual(self.go('2027-W03')[0], self.go('2027-W03')[0])
 

@@ -443,7 +443,7 @@ def check(pack):
         for field in ('caption', 'alt', 'title'):
             t = p.get(field, '')
             for q in re.findall(r'“([^”]+)”', t):
-                if len(q.split()) >= 6 and norm(q) not in norm(allsrc):
+                if len(q.split()) >= 6 and norm(q).rstrip('….,;: ') not in norm(allsrc):   # a partial quotation may close with its own punctuation
                     errs.append(f'{tag}: quoted text in {field} not found in this pack\'s WEB passages: “{q[:60]}…”')
             for rx, why, cs in BANNED:
                 if re.search(rx, t, 0 if cs else re.I): errs.append(f'{tag}: {field} breaks rule: {why}')
@@ -626,7 +626,7 @@ if __name__ == '__main__':
     errs = check(pack)
     if errs:
         print('CHECK FAILED:'); [print(' -', x) for x in errs]; sys.exit(1)
-    print('checks passed:', len(pack.get('payoff', [])), 'payoff videos,', len(pack['videos']), 'videos,', len(pack['images']), 'images,', len(pack.get('carousels', [])), 'carousels,', len(pack['posts']), 'posts')
+    print('checks passed:', len(pack.get('illustrated', [])), 'painted specs,', len(pack.get('payoff', [])), 'payoff videos,', len(pack['videos']), 'videos,', len(pack['images']), 'images,', len(pack.get('carousels', [])), 'carousels,', len(pack['posts']), 'posts')
     if '--check' in sys.argv: sys.exit(0)
     build(pack, month)
     schedule_and_preview(pack, month)

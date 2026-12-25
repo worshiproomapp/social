@@ -107,7 +107,7 @@ applies); say why in the log if you do. Write the words for that painting: the p
 Everything is idempotent. Never call `create_post` outside step 8's loop.
 
 1. Get this repo (push access) and the private store `worshiproomapp/social-art` (both are attached to the scheduled task; otherwise
-   `add_repo` with read access for the store). `export WR_ART_STORE=<store path>`. `pip install --break-system-packages --no-deps
+   `add_repo` with read access for the store). Set `WR_ART_STORE=<store path>` in every shell call (it does not carry over). `pip install --break-system-packages --no-deps
    tinysoundfont`; confirm `ffmpeg`, Pillow, numpy and `cv2` (opencv-python-headless). Run every suite: `for t in tests/test_*.py; do python3 $t; done`
    (all must pass) and `python3 tools/illustrated/verify_store.py` (log its line).
    A damaged file: the planner skips that painting; go on and report it. No store at all: skip steps 4-8, go to step 9 (painted backups
@@ -119,15 +119,15 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
    (`content/improvement.md`), written once the pack is built, and its "Creative read" is your own: look at each new post at phone size next
    to its numbers. **What we saw** (counts), **What we think** (lines start "Hypothesis:" and name the posts), **What we'll try next** (goes into
    both arms). Never say a layout is winning unless the verdict line does. First Wednesday of a month: also `content/reports/<YYYY-MM>-review.md`.
-4. `python3 tools/illustrated/plan_week.py <pack>`. Copy posts marked `written` from the store's `specs/ig-layout.json` (both the specs and
+4. `python3 tools/illustrated/plan_week.py <pack>` BEFORE writing the pack file. Copy posts marked `written` from the store's `specs/ig-layout.json` (both the specs and
    the posts; W02 may be improved in both halves of a pair). Write the rest. Instagram: two matched pairs, each one Room and one Immersive
    Reel with the same theme, job, purpose and desired response on different guides, on the plan's weekdays; briefs for W03 and W04 are in the
    same file, later pairs are yours. Write `content/packs/<pack>.json`; `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
    A slot the plan marks `backup`: leave it for step 9. A slot marked `shortage`: leave it open, name it in `"short"`, report it.
    Every guide you link must open: fetch each `https://worshiproom.com/guides/<slug>` once (WebFetch or the browser; if neither can reach it, say
-   "links not checked").
+   "links not checked"; try each once, never wait on a permission nobody can answer).
 5. `python3 tools/build.py content/packs/<pack>.json` renders `media/<pack>/`, `previews/<pack>/`, the schedules and `build/<pack>/schedule.json`
-   (about a minute per video).
+   (seconds per video).
 6. QA (`content/playbook.md`): Read every pin; pull frames at 0 s, midpoint and the last frame of every video, at 360 px wide and at the Instagram
    3:4 grid crop. Is the painting clear, the subject uncovered, every word easy to read, the week varied side by side? Then the craft review.
    Measure loudness (about -18.5 LUFS, peaks under -1.5 dBFS) and that first and last frames match. Fix and rebuild anything off.
@@ -136,7 +136,7 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
    post: `{stage, at}` with stages `create-sent` (called, answer pending or lost), `created` (id known), `refused` (Buffer clearly rejected it).
    Write the entry BEFORE the call; commit and push after every attempt. `preview_live_at` = the push time plus 2 minutes, set once,
    confirmed by the first create that Buffer accepts (it fetches the media from Pages); never earlier. Loop:
-   a. `list_posts` with status scheduled, sending, sent, error, draft, needs_approval since last Monday → `ops/buffer-now.json`;
+   a. `list_posts` with status scheduled, sending, sent, error, draft, needs_approval since last Monday, every page → `ops/buffer-now.json` (as saved by the connector; the tools read its shapes and stop on anything else);
       `python3 tools/reconcile.py build/<pack>/schedule.json ops/buffer-now.json --record content/schedules/<pack>.json --writes
       content/schedules/<pack>.writes.json --now <listing time, ISO UTC>`.
    b. Exit 3 (`duplicates`): delete only the listed extra ids, then a. `suspect` ids: never delete; report.

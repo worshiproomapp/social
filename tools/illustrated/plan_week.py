@@ -34,7 +34,7 @@ def written(st):
     d = json.load(open(f)); packs = {p['id'][:8] for p in d['posts']}
     out = []
     for k in sorted(packs):
-        if os.path.exists(os.path.join(ROOT, 'content', 'packs', k + '.json')): continue
+        if os.path.exists(os.path.join(ROOT, 'content', 'schedules', k + '.json')): continue   # built: its own records count from here
         out += T.rows_for(dict(pack=k, illustrated=d['illustrated'], posts=[p for p in d['posts'] if p['id'].startswith(k)]), st, source='written')
     return out
 
@@ -98,6 +98,7 @@ def choose(st, s, layout, rows, keep, bad, holds, me):
         if best is None or score < best[0]: best = (score, a, track)
     if not best: return None, '; '.join(f'{n} {k}' for k, n in sorted(why.items(), key=lambda x: -x[1]))
     a, sc = best[1], st.scenes[best[1]]   # the painting's own guide first, then the guides rested longest on this channel
+    taken = {r['guide'] for r in rows if r['channel'] == ch and r.get('source') == 'plan' and gap(r) < T.GUIDE}; free = [g for g in free if g not in taken] or free
     rest = lambda g: min([gap(r) for r in rows if r['channel'] == ch and r['guide'] == g] or [999]); free.sort(key=lambda g: (g != sc['guide'], -rest(g), g))
     return dict(art_id=a, track=best[2], guides=free[:8]), None
 
@@ -118,7 +119,7 @@ def plan(week, st, rows=None, fail=(), cad=None, exps=None, backups=None):
             layout = min([L for L in cad['look']['layouts'][ch] if L != prev], key=n)
         got, why = choose(st, s, layout, rows, keep, bad, holds, week) if st else (None, 'the private art store is unavailable')
         item = dict(channel=ch, when=when, layout=layout, experiment=dict(name=s['experiment'][0], arm=s['experiment'][1]) if s['experiment'] else None)
-        if got: item.update(source='painting', **got); art, tr, fam, guide = got['art_id'], got['track'], st.family(got['track']) if got['track'] else None, None
+        if got: item.update(source='painting', **got); art, tr, fam, guide = got['art_id'], got['track'], st.family(got['track']) if got['track'] else None, got['guides'][0]
         else:
             uses = [(r['channel'], r['art_id'], r['family'], r['when'], r['verses']) for r in rows if r.get('art_id') or r['verses']]
             gd = guides_free(ch, when, rows, holds, week)

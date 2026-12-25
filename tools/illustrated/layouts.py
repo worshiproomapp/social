@@ -136,7 +136,7 @@ def _compose(sp):
     if L=='room':
         g=grad_mask(1080,1920,[(0,1),(420,.25),(640,0)]); c.im.paste(Image.new('RGB',(1080,1920),tint),(0,0),g)
         aw,ah=sp.get('arch',(252,236)); hl=lines(sp,'hook',25,290*S); 
-        y=74; c.label(sp['label'],180,66,center=True)
+        y=96; c.label(sp['label'],180,88,center=True)
         for l in hl: y+=29; c.line(l,25,180,y-3,TEXT,True)
         x0,y0=(360-aw)/2,y+14; box=(round(x0*S),round(y0*S),round(aw*S),round(ah*S))
         m=Image.new('L',(box[2]*2,box[3]*2),0); d=ImageDraw.Draw(m); r=min(box[2],box[3]*1.3)
@@ -153,10 +153,10 @@ def _compose(sp):
         if sft:
             q=Image.new('RGB',(1080,1920)); q.paste(pic,(0,-sft)); tail=pic.crop((0,1920-sft,1080,1920)).transpose(Image.FLIP_TOP_BOTTOM); q.paste(tail,(0,1920-sft)); pic=q; box=(0,-sft,1080,1920)
         c.im=pic 
-        sh=grad_mask(1080,1920,sp.get('shade',[(0,.62),(150,.45),(215,0),(330,0),(415,.72),(640,.9)])); c.im.paste(Image.new('RGB',c.im.size,INK),(0,0),sh); c.d=ImageDraw.Draw(c.im)
+        sh=grad_mask(1080,1920,sp.get('shade',[(0,.62),(172,.45),(237,0),(330,0),(415,.72),(640,.9)])); c.im.paste(Image.new('RGB',c.im.size,INK),(0,0),sh); c.d=ImageDraw.Draw(c.im)
         mask=Image.fromarray(255-np.asarray(sh))
         if sp.get('head','top')=='top':
-            c.label(sp['label'],180,66,center=True); y=74
+            c.label(sp['label'],180,88,center=True); y=96
             for l in lines(sp,'hook',25,290*S): y+=29; c.line(l,25,180,y-3,TEXT,True)
             blocks(sp,['body','close','verse'],292,sp.get('top',408),522,c,180,True); sig=(180,548,True)
         else:
@@ -254,7 +254,7 @@ def still(store, spec, place):
     """(PIL image, art info). Room tries smaller windows before it refuses the words."""
     use(store); sp = params(store, spec, place); err = None
     tries = [sp]
-    if sp['layout'] == 'room' and 'arch' not in spec[place]: tries = [dict(sp, arch=x) for x in ((276, 250), (276, 236), (270, 222), (256, 206))]
+    if sp['layout'] == 'room' and 'arch' not in spec[place]: tries = [dict(sp, arch=x) for x in ((276, 236), (276, 224), (270, 212), (256, 198), (244, 188))]
     if sp['layout'] == 'daily' and 'ah' not in spec[place]: tries = [dict(sp, ah=x) for x in (378, 360, 345, 330, 315)]
     if sp['layout'] == 'pin' and 'ah' not in spec[place]: tries = [dict(sp, ah=x) for x in (330, 315, 300, 285, 270)]
     for t in tries:

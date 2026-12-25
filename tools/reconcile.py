@@ -49,9 +49,24 @@ from build import retired_look as retired  # noqa: E402  the one look rule
 
 
 def nodes_from(path):
-    d = json.load(open(path))
-    if isinstance(d, dict): d = [e.get('node', e) for e in d.get('edges', [])]
-    return [n.get('node', n) for n in d]
+    """Posts from a saved list_posts answer, in any shape the connector saves: a list of posts, {"edges": [{"node": ...}]}, the raw
+    answer around it, or a list holding that object and a rate-limit object. Anything else stops the run: a listing that can't be
+    read must never look like an empty queue."""
+    def walk(x):
+        if isinstance(x, dict):
+            if 'edges' in x: return [e['node'] for e in x['edges']]
+            if 'id' in x and ('channelService' in x or 'dueAt' in x): return [x]
+            for k in ('posts', 'nodes', 'data', 'result'):
+                if k in x: return walk(x[k])
+            if set(x) <= {'rateLimit', 'credits', 'pageInfo'}: return []
+        if isinstance(x, list): return [n for y in x for n in walk(y)]
+        raise SystemExit(f'{path}: not a Buffer listing (unexpected {type(x).__name__}); stop, nothing was planned')
+    with open(path) as f: raw = json.load(f)
+    out = walk(raw)
+    if any(not n.get('id') for n in out): raise SystemExit(f'{path}: a post without an id; stop')
+    more = [y for y in (raw if isinstance(raw, list) else [raw]) if isinstance(y, dict) and (y.get('pageInfo') or {}).get('hasNextPage')]
+    if more: raise SystemExit(f'{path}: the listing has more pages; list them all first')
+    return out
 
 
 def base(u):
