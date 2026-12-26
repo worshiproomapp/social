@@ -138,5 +138,5 @@ trust concern, and reconcile never recreates a pulled post.
 - **Stories:** `tt` block with `layout: "story"`, `seconds: 18` and `scenes`. Eligibility, care, companions and the 35-day and 5-day rests apply to every painting in it.
 - **Tracks without a painting, rests and repairs** live in the store's `catalog/tracks.json`; measured checks in `register/audio-qa.json`
   (refresh with `python3 tools/illustrated/audio_qa.py --store --write` after any new or changed track).
-- **Rollback:** both repositories carry the tag `pre-expansion-20261225`. To undo one part: set a track or painting back to its earlier state, or set
+- **Rollback:** the state before this change is commit `ee94f7e` here and `a3db570` in the art store. To undo one part: set a track or painting back to its earlier state, or set
   `tt-story` to `paused`. Files and history are never deleted.
