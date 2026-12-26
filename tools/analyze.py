@@ -331,8 +331,8 @@ def report(rs):
 
 
 if __name__ == '__main__':
-    nodes = json.load(open(sys.argv[1]))
-    if isinstance(nodes, dict): nodes = [e['node'] for e in nodes.get('edges', [])]
+    from reconcile import nodes_from
+    nodes = nodes_from(sys.argv[1])   # every shape the connector saves
     md = report(rows(nodes, dt.datetime.now(dt.timezone.utc)))
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
     if out:

@@ -76,7 +76,7 @@ For each video pull frames at 0 s, 1.5 s, the midpoint and the last frame; for e
 to 360 px wide (roughly a phone held in the hand). Check:
 - Readability: every word readable at 360 px over the brightest part of the painting behind it.
 - The painting: its main subject is uncovered and whole; the crop looks chosen, not cut.
-- Safe zones: TikTok and Reels keep text inside x 90–930, y 236–1500 (captions and buttons cover the rest). Instagram also
+- Safe zones: TikTok and Reels keep the words inside x 90–930 (Reels 950), y 250–1566. Only the wordmark sits lower; a long caption may cover it. Instagram also
   keeps the words inside the 3:4 profile-grid crop (y 240–1680). Pinterest: nothing within 70 px of an edge.
 - References correct and present; wordmark on one line.
 - Continuity: frame 0 and the last frame match closely enough that the loop doesn't jump.

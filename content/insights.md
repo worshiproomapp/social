@@ -72,6 +72,10 @@ the monthly pack treats these as things to test, not rules.
   pack. Safeguards since: gap guard, reserve, Thursday recovery.
 
 ## External research log (evidence level in brackets)
+- [reported, 2026-12-25] Instagram's head again names watch time, likes per reach and sends per reach as the main signals
+  (Search Engine Journal, Social Media Today, Sprout Social). It is why shares per reach leads our tests. Whether it carries over to TikTok is a hypothesis.
+- [verified, 2026-12-25] Real nature sound: National Park Service sound libraries are public domain with credit requested (nps.gov/subjects/sound).
+  Freesound files marked CC0 allow commercial use without attribution; check each file's license. Nothing downloaded; any use needs the owner's approval.
 - [verified, platform statement] Instagram's head says watch time, likes per reach and sends per reach weigh most; sends
   matter more for reaching non-followers (Social Media Today, 2025).
 - [industry analysis] TikTok: watch time and completion carry the most weight (Hootsuite 2026, citing TikTok's help pages).

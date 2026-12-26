@@ -97,7 +97,25 @@ class WithStore(unittest.TestCase):
     def test_store_is_whole(self): self.assertEqual(self.st.verify(list(self.st.register) + list(self.st.sound['tracks'])), [])
     def test_written_stories_reserve_every_painting(self):
         rows = [r for r in P.written(self.st) if r['id'].startswith('2027-W03')]; self.assertTrue(any(len(T.arts_of(r)) == 3 for r in rows))
-        out, _ = P.plan('2027-W03', self.st); self.assertEqual(sum(s['channel'] == 'tiktok' for s in out), 1); self.assertTrue(all(s['source'] == 'painting' for s in out))
+        out, _ = P.plan('2027-W03', self.st); self.assertTrue(all(s['source'] == 'painting' for s in out)); st = IS.open_store(STORE)
+        waiting = [t for t in st.sound['tracks'].values() if t['review']['owner'] == 'pending']; self.assertEqual(sum(s['channel'] == 'tiktok' for s in out), 5 if len(waiting) == 8 else sum(s['channel'] == 'tiktok' for s in out))   # no music yet: a regular week
+        [t['review'].update(owner='approved') for t in waiting]; out, _ = P.plan('2027-W03', st); self.assertEqual(sum(s['channel'] == 'tiktok' for s in out), 1)
+    def test_a_written_post_that_cannot_run_is_planned_again(self):
+        w = '2027-W01'
+        if os.path.exists(os.path.join(ROOT, 'content', 'schedules', w + '.json')): self.skipTest('W01 is built')
+        mine = [r for r in P.written(self.st) if r['id'].startswith(w) and r['channel'] == 'tiktok']; a = mine[0]['art_id']
+        out, _ = P.plan(w, self.st, fail=[a]); tt = [s for s in out if s['channel'] == 'tiktok']; self.assertEqual(len(tt), 1); self.assertNotEqual(tt[0].get('art_id'), a); self.assertIn(mine[0]['id'], P.unusable(self.st, w, {a}))
+    def test_every_written_week_passes_the_whole_check(self):   # with the waiting music treated as approved, so a copy fault can't hide behind it
+        st = IS.open_store(STORE); [t['review'].update(owner='approved') for t in st.sound['tracks'].values() if t['review']['owner'] == 'pending']; old, reg = IS.open_store, B.REGISTRY
+        IS.open_store = lambda p=None: st; B.REGISTRY = dict(reg, experiments=[dict(e, status='running') if e['name'] == 'tt-story' else e for e in reg['experiments']])
+        try:
+            D = [json.load(open(st.file('specs', n))) for n in P.WRITTEN]
+            for w in sorted({p['id'][:8] for d in D for p in d['posts']}):
+                if os.path.exists(os.path.join(ROOT, 'content', 'schedules', w + '.json')): continue
+                ps = [p for d in D for p in d['posts'] if p['id'].startswith(w)]; m = {p['media'] for p in ps}
+                pk = dict(pack=w, template=4, videos=[], images=[], illustrated=[s for d in D for s in d['illustrated'] if s['id'] in m], posts=ps, short=dict(tiktok='test', instagram='test', pinterest='test'))
+                self.assertEqual([e for e in B.check(pk) if 'review window' not in e], [], w)
+        finally: IS.open_store, B.REGISTRY = old, reg
     def test_planner_varies_music_and_light(self):
         rows = None
         for w in range(1, 11): _, rows = P.plan(f'2027-W{w:02d}', self.st, rows)

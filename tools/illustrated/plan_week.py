@@ -41,6 +41,26 @@ def written(st):
     return out
 
 
+def unusable(st, week, bad=()):
+    """Written posts of this week that cannot run as written: {post id: why}. Their slots are planned again."""
+    from illustrated.checks import spec_errors
+    out = {}
+    if not st: return out
+    for name in WRITTEN:
+        f = st.file('specs', name)
+        if not os.path.exists(f): continue
+        with open(f) as h: d = json.load(h)
+        specs = {s['id']: s for s in d['illustrated']}
+        for p in d['posts']:
+            if not p['id'].startswith(week): continue
+            s = specs[p['media']]; pl = T.PLACE[p['channel']]; hurt = [a for a in T.spec_arts(s, pl) if a in bad] + ([s['track']] if s.get('track') in bad else [])
+            why = f"file missing or altered: {', '.join(hurt)}" if hurt else s.get('track') and st.track_blocked(s['track'], s[pl].get('seconds', 13)) and f"soundtrack {s['track']}: {st.track_blocked(s['track'], s[pl].get('seconds', 13))}"
+            for a in T.spec_arts(s, pl):
+                ok, r = eligible(st, a, p['when'], p['channel'], care_ok=bool(s.get('care_reviewed')), manual=bool(s.get('manual_pick')), beside=T.spec_arts(s, pl)); why = why or (None if ok else r)
+            if why: out[p['id']] = why
+    return out
+
+
 def monday(week):
     y, w = week.split('-W'); return dt.date.fromisocalendar(int(y), int(w), 1)
 
@@ -116,9 +136,10 @@ def plan(week, st, rows=None, fail=(), cad=None, exps=None, backups=None):
     from coverage import blocked
     cad = cad or J('content', 'cadence.json'); exps = exps if exps is not None else J('content', 'experiments.json')['experiments']; holds = J('content', 'holds.json')['holds']
     rows = list(T.history(ROOT, st, exclude=week) if rows is None else rows)
-    rows += [w for w in written(st) if w['id'] not in {r['id'] for r in rows}]
+    bad = set(fail) | (st.damaged() if st else set()); broken = unusable(st, week, bad)
+    rows += [w for w in written(st) if w['id'] not in {r['id'] for r in rows} and w['id'] not in broken]
     backups = J('content', 'schedules', 'reserve.json') if backups is None else backups; keep = {b.get('art_id') for b in backups}
-    bad = set(fail) | (st.damaged() if st else set()); out, last = [], {}
+    out, last = [], {}
     for s in slots(week, cad, exps, rows):
         ch, when = s['channel'], s['when']; d = dt.datetime.fromisoformat(when)
         note = None
@@ -157,6 +178,8 @@ if __name__ == '__main__':
     if arg('--json'): json.dump(out, open(arg('--json'), 'w'), indent=1)
     for s in out:
         print(f"{s['when'][:16]} {s['channel']:<10}{s['layout']:<10}{s['source']:<9}", f"{s['art_id']} / {s.get('track') or 'silent'} / {', '.join(s['guides'][:3])}" if s['source'] == 'painting' else s.get('backup') or '', f"[{s['why']}]" if s.get('why') else '')
+    no = unusable(st, sys.argv[1], set(filter(None, (arg('--fail') or '').split(','))) | (st.damaged() if st else set()))
+    for i, why in no.items(): print(f'NOT USABLE AS WRITTEN {i}: {why}. Its slot is planned again above; in a test, leave its pair out of the read.')
     for w in (written(st) if st else []):
-        if w['id'].startswith(sys.argv[1]): print(f"{w['when'].isoformat()[:16]} {w['channel']:<10}{w['layout']:<10}written  {w['art_id']} / {w['track']} / {w['guide']}  (written: {w['id']})")
+        if w['id'].startswith(sys.argv[1]) and w['id'] not in no: print(f"{w['when'].isoformat()[:16]} {w['channel']:<10}{w['layout']:<10}written  {w['art_id']} / {w['track']} / {w['guide']}  (written: {w['id']})")
     sys.exit(5 if any(s['source'] == 'shortage' for s in out) else 0)

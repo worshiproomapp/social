@@ -28,6 +28,8 @@ def facts(nodes, now, rows=None):
     R = RD.readings(rows); wk = now.date() - dt.timedelta(days=7); by, _ = schedule_index(); L = []
     sent = sorted((n for n in nodes if n['status'] == 'sent' and wk <= t(n.get('sentAt') or n['dueAt']).date()), key=lambda n: n['dueAt']); nxt = sorted((n for n in nodes if n['status'] == 'scheduled'), key=lambda n: n['dueAt'])
     name = lambda n: (lambda p: f"{p.get('id', n['id'])}: {' '.join((p.get('hook') or '').replace('|', ' ').split()) or n['text'][:50]}")(by.get(n['id'], {}))
+    have = min([t(n.get('sentAt') or n['dueAt']).date() for n in nodes if n['status'] == 'sent'], default=None)
+    if have is None or have > wk: L += [f'_The listing starts {have}; posts between {wk} and then are not shown. List sent posts eight days back._', '']
     L += ['## Published in the last seven days', ''] + ([f"- {t(n.get('sentAt') or n['dueAt']):%a %b %-d}, {n['channelService']}, {name(n)}" for n in sent] or ['- nothing']) + ['', '## Scheduled next', ''] + ([f"- {t(n['dueAt']):%a %b %-d %-I:%M %p}, {n['channelService']}, {name(n)}" for n in nxt] or ['- nothing']) + ['']
     L += ['## This week against before (each post read at day 3)', '', 'Week = posts 3 to 10 days old. Before = the week before that. Baseline = the four weeks before both. A difference is a description, not a cause.', '', '| Channel | Period | Posts read | Reached | Median reach | Median watch | Likes | Comments | Shares | Saves | Shares per 100 |', '|---|---|---|---|---|---|---|---|---|---|---|']
     ago = lambda p: (now - t(p['sent'])).total_seconds() / 86400

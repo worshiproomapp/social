@@ -122,7 +122,7 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
    A damaged file: the planner skips that painting; go on and report it. No store at all: skip steps 4-8, go to step 9 (painted backups
    need only this repo), and start the message with ACTION NEEDED.
 2. `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run holds it: stop and report nothing.
-3. Buffer: `get_account`; `list_channels`; `list_posts` scheduled AND sent since last Monday → `ops/buffer-<date>.json` (not committed).
+3. Buffer: `get_account`; `list_channels`; `list_posts` scheduled AND sent in the last 9 days → `ops/buffer-<date>.json` (not committed).
    `list_posts` with `includeMetrics` (sent, last 8 weeks) → `metrics/<date>.json`; `python3 tools/ledger.py metrics/<date>.json`;
    `python3 tools/weekly.py ops/buffer-<date>.json --out content/reports/<date>-facts.md` (published, next, this week against before);
    `python3 tools/analyze.py metrics/<date>.json --out content/reports/<date>.md`. The report opens with the Wednesday brief
@@ -181,7 +181,9 @@ Thursday 1:17 PM CT. Read-only unless something is wrong:
 5. Then step 9: painted backups, then flagged open slots. Nothing else may fill a slot.
 6. Release the lock. Notify only if it repaired something, or could not.
 
-## Metrics snapshot (the third scheduled task: Monday and Saturday)
+## Metrics snapshot (PROPOSED third scheduled task, Monday and Saturday: not created, waits for the owner's approval)
+
+Until it exists, readings are taken on Wednesday and Thursday only, so some posts have no day-3 reading. Report those as "not read", never as zero.
 
 Read-only in Buffer, about two minutes: `list_posts` (sent, last 21 days, `includeMetrics`) → `metrics/<date>.json` → `tools/ledger.py` with
 `--snapshot-at <now>` → commit, push. If another run holds the lock, wait ten minutes once, then stop. No message unless it fails twice running.

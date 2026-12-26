@@ -21,7 +21,7 @@ Audited 2026-12-25 against live data (70 sent posts) on the free Buffer plan. **
 ## Reading every post at the same age
 
 `metrics/ledger.csv` keeps every observation with the post's age. `tools/readings.py` picks **day 3** (2 to 5 days old) and **day 14** (12 to 17).
-Snapshots run on Monday and Saturday (short task), Wednesday (weekly run) and Thursday (recovery), so every post gets both. A post with no
+Snapshots run on Wednesday (weekly run) and Thursday (recovery). A Monday and Saturday snapshot is proposed, not created; until then some posts miss the day-3 reading. A post with no
 observation in a window is "not read". Pins are judged at 30 days or more.
 
 Every row also says what the viewer saw: objective, ask, opening, feeling, theme, job, layout, paintings, setting, brightness, color,

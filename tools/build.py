@@ -275,7 +275,7 @@ def illustrated_errors(pack, exps_running):
     if not specs: return []
     from illustrated import store as IS, checks as IC
     errs = []
-    if not IS.enabled(): return ['illustrated specs present but content/illustrated.json has "enabled": false (the redesign is not active)']
+    if not IS.enabled(): return ['illustrated specs present but ' + ('no art store was given (set WR_ART_STORE), so the painted look is not active' if IS.config().get('enabled') else 'content/illustrated.json has "enabled": false (the redesign is not active)')]
     try: st = IS.open_store()
     except Exception as e: return [f'illustrated store unavailable: {e}']
     from illustrated.timeline import spec_arts

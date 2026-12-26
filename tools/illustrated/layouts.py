@@ -138,7 +138,7 @@ def _compose(sp,words=True):
     if L=='room':
         g=grad_mask(1080,1920,[(0,1),(420,.25),(640,0)]); c.im.paste(Image.new('RGB',(1080,1920),tint),(0,0),g)
         aw,ah=sp.get('arch',(252,236)); hl=lines(sp,'hook',25,290*S); 
-        y=96; c.label(sp['label'],180,88,center=True)
+        y=101; c.label(sp['label'],180,93,center=True)
         for l in hl: y+=29; c.line(l,25,180,y-3,TEXT,True)
         x0,y0=(360-aw)/2,y+14; box=(round(x0*S),round(y0*S),round(aw*S),round(ah*S))
         m=Image.new('L',(box[2]*2,box[3]*2),0); d=ImageDraw.Draw(m); r=min(box[2],box[3]*1.3)
@@ -148,7 +148,7 @@ def _compose(sp,words=True):
         edge=m.filter(ImageFilter.MaxFilter(3)); big=Image.new('L',c.im.size,0)
         o=round(5*S); mo=m.resize((box[2]+2*o,box[3]+2*o)); mi=m.resize((box[2]+2*o-4,box[3]+2*o-4)); ring=mo.copy(); ring.paste(0,(2,2),mi); big.paste(ring,(box[0]-o,box[1]-o)); c.im.paste(Image.new('RGB',c.im.size,(176,152,120)),(0,0),big)
         c.im.paste(im.resize((box[2],box[3]),Image.LANCZOS,box=cr),box[:2],m)
-        blocks(sp,['body','close','verse'],292,y0+ah+14,522,c,180,True); sig=(180,548,True)
+        blocks(sp,['body','close','verse'],260 if sp['place']=='tt' else 274,y0+ah+14,522,c,180,True); sig=(180,548,True)
     elif L=='immersive':
         box=(0,0,1080,1920); cr=crop_to(im,1080/1920,*sp.get('at',(.5,.5)))
         pic=im.resize((1080,1920),Image.LANCZOS,box=cr); sft=round(sp.get('shift',0)*S)
@@ -158,9 +158,9 @@ def _compose(sp,words=True):
         sh=grad_mask(1080,1920,sp.get('shade',[(0,.62),(172,.45),(237,0),(330,0),(415,.72),(640,.9)])); c.im.paste(Image.new('RGB',c.im.size,INK),(0,0),sh); c.d=ImageDraw.Draw(c.im)
         mask=Image.fromarray(255-np.asarray(sh))
         if sp.get('head','top')=='top':
-            c.label(sp['label'],180,88,center=True); y=96
+            c.label(sp['label'],180,93,center=True); y=101
             for l in lines(sp,'hook',25,290*S): y+=29; c.line(l,25,180,y-3,TEXT,True)
-            blocks(sp,['body','close','verse'],292,sp.get('top',408),522,c,180,True); sig=(180,548,True)
+            blocks(sp,['body','close','verse'],260 if sp['place']=='tt' else 274,sp.get('top',408),522,c,180,True); sig=(180,548,True)
         else:
             c.label(sp['label'],30,sp['top']-6); blocks(sp,['hook','body','close','verse'],278 if sp['place']=='tt' else 292,sp['top'],524,c,30,False); sig=(30,549,False)
     else: # daily
