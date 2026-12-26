@@ -186,7 +186,7 @@ Thursday 1:17 PM CT. Read-only unless something is wrong:
    `preview_live_at`; reconcile moves or holds anything inside it. Ambiguous writes are created only once reconcile confirms they don't exist.
 4. No pack for next week: run Weekly run steps 1 and 3-9, KEEPING THE RECOVERY LOCK (skip steps 2 and 10: you already hold it). Build the whole week. Reconcile
    would move what falls inside the window, but the check already refuses it, so change the pack first: the Monday pin goes to Tuesday 8 PM; the Tuesday Reel
-   goes to Friday noon with its `experiment` removed, its `pair` kept and a `fallback` reason (its other half then passes alone and is not read). `short` is not needed.
+   goes to Friday noon (change `when` and `when_label` together, for both), with its `experiment` removed, its `pair` kept and a `fallback` reason (its other half then passes alone and is not read). `short` is not needed.
 5. Then step 9: painted backups, then flagged open slots. Nothing else may fill a slot.
 6. Release the lock. Notify only if it repaired something, or could not.
 

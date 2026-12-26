@@ -266,7 +266,7 @@ def loose_quotes(text, src):
     out = []
     for m in re.finditer(r"[“\"«]([^“”\"«»]{4,400})[”\"»]|(?<![\w])[‘']([^‘’'\n]{12,400})[’'](?![\w])", text or ''):
         q = m.group(1) or m.group(2); near = text[max(0, m.start() - 24):m.start()] + ' ## ' + text[m.end():m.end() + 24]
-        if re.search(REF, near.split(' ## ')[1]) or re.search(REF + r'[^.?!\w]*$', near.split(' ## ')[0]):
+        if re.search(REF, near.split(' ## ')[1]) or re.search(REF + r'(?:\s+(?:says|reads|puts it))?[^.?!\w]*$', near.split(' ## ')[0]):
             if norm(q).strip('….,;:—– ') not in src: out.append(f'quoted beside a reference but not exact Scripture: “{q[:60]}”')
     return out
 
@@ -478,6 +478,17 @@ def check(pack):
             for rx, why, cs in BANNED:
                 if re.search(rx, t, 0 if cs else re.I): errs.append(f'{tag}: {field} breaks rule: {why}')
             errs += [f'{tag}: {field}: {e}' for e in loose_quotes(t, norm(allsrc))]
+    for s_ in pack.get('illustrated', []):   # the same rule for the words on screen; a reference anywhere on that screen counts
+        def strings(o):
+            if isinstance(o, str): return [o]
+            if isinstance(o, dict): return [x for k, v in o.items() if k not in ('verify', 'art_id', 'layout', 'body_kind', 'hook_em', 'title_em') for x in strings(v)]
+            return [x for v in o for x in strings(v)] if isinstance(o, list) else []
+        for pl in ('tt', 'ig', 'pin'):
+            if not s_.get(pl): continue
+            ws = [w.replace('|', ' ') for w in strings(s_[pl])]; has_ref = any(re.search(REF, w) for w in ws)
+            for w in ws:
+                bad = loose_quotes(w, norm(allsrc)) or (loose_quotes(w + ' Psalm 1:1', norm(allsrc)) if has_ref else []) or [f'quoted words not in this pack\'s Scripture: “{q[:60]}”' for q in re.findall(r'[“"]([^“”"]+)[”"]', w) if len(q.split()) >= 6 and norm(q).strip('….,;: ') not in norm(allsrc)]
+                errs += [f"{s_['id']} {pl}, on screen: {b}" for b in bad]
     for v in pack['videos']:
         blob = ' '.join([v.get('hook', ''), v['kicker'], v.get('end_line', ''), v.get('go_deeper', ''), v.get('leadin', '')] + [c for p in v['pages'] for c in p['chunks']])
         for rx, why, cs in BANNED:
@@ -589,6 +600,8 @@ def schedule_and_preview(pack, month):
             from illustrated.checks import fields_of
             from illustrated.timeline import spec_arts
             st = IS.open_store(); arts = spec_arts(sp, pl); lk = [(st.comps.get(a) or {}) for a in arts]
+            _rot = [(IS.open_store().register.get(a_) or {}).get('rotation') or {} for a_ in arts]
+            if any(r_.get('weekdays') or r_.get('season') or r_.get('season_by_channel') for r_ in _rot): item['days_ruled'] = True   # never moved to another day without the store
             item.update(creative_version=IL.VERSION, ai_generated=True, art_id=arts[0], layout=sp[pl]['layout'], hook=fields_of(sp[pl])[0].get('hook') or sp[pl].get('title'), verses=spec_verses(sp, pl))
             if len(arts) > 1: item['arts'] = arts
             # what the viewer saw, in plain words, so results can be read by it later (tools/ledger.py)

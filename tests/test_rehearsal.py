@@ -74,6 +74,18 @@ class Edges(unittest.TestCase):
         for s in ('“Yahweh is my shepherd” — Psalm 23:1', 'He said “see you at noon” and left.', 'It’s fine, and that’s all. Psalm 23:1'): self.assertFalse(B.loose_quotes(s, src), s)
 
 
+class Screen(unittest.TestCase):
+    def test_a_misquote_on_screen_is_refused(self):
+        base = json.load(open(os.path.join(ROOT, 'content', 'reserve.json'))); clean = B.check(copy.deepcopy(base)); n = 0
+        for i, s in enumerate(base['illustrated']):
+            for pl in ('tt', 'ig'):
+                if pl in s and s[pl].get('body'):
+                    p = copy.deepcopy(base); p['illustrated'][i][pl]['body'] = '“My help comes from my own strong hands.”'; n += 1
+                    self.assertTrue(any('on screen' in e for e in B.check(p) if e not in clean), s['id'])
+        self.assertGreater(n, 2)
+    def test_a_word_between_reference_and_quote(self): self.assertTrue(B.loose_quotes('Psalm 121:2 says "My help comes from me."', B.norm('My help comes from Yahweh')))
+
+
 class Index(unittest.TestCase):
     def test_a_post_edited_in_place_is_its_painted_record(self):
         by, _ = L.schedule_index(); idx = A.load_schedule(); n = 0
