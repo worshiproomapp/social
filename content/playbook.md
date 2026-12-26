@@ -66,8 +66,9 @@ Variety comes from the paintings, the subject, the layout and the music, never f
 no two neighbors with the same kind of place, the same dominant color or the same music. If a painting's subject sits under the words, change
 the crop (`at`, `zoom`) or the painting, never the shade. Retired looks (star field, cards, drawn scenes) and lab formats don't return.
 
-New ideas worth proposing to the owner, not to build unasked: a painting that changes from evening to morning, a sequence of three
-paintings for one story, a spoken-by-nobody listening minute with natural sound only, a printable from a pin.
+**Story** (TikTok test `tt-story`, owner's approval 2026-12-25): two or three full-screen paintings, 18 s. Each scene is one line of a true-to-life
+moment, the last holds the prayer. Speak to the viewer ("She calls before you finish breakfast"), never as someone who doesn't exist. Every
+painting counts as used. Ideas for later, outside every test: a listening minute of natural sound, a printable from a pin.
 
 ## QA at phone size (every render, every pack)
 
@@ -86,8 +87,8 @@ Anything off is fixed in the renderer, not patched per post.
 
 Each painting has its own mix in the private store; any track may be paired with any painting that shares its light (day or night). The
 register records who made it, its hash, its rights basis and any credit. The planner rests a melody family 10 days per channel and avoids
-the same kind of sound twice running. Films are leveled to about -18.5 LUFS with peaks under -1.5 dBFS, a 30 ms entrance and a
-0.4 s ending, and the loop is measured. **Nobody in this pipeline can hear**: say what was measured, and let the owner judge the feel.
+the same kind of sound twice running. Films are leveled to about -18.5 LUFS with peaks under -1.5 dBFS. Soundtracks are cut as
+loops and play without any fade; `tools/illustrated/audio_qa.py` measures loudness, a phone speaker, mono, silence, early fades, clipping and the loop's seam. **Nobody in this pipeline can hear**: say what was measured, and let the owner judge the feel.
 
 Wanted next, in this order: warm acoustic guitar and strings, cinematic ambient, soft electronic, natural sound alone (rain, water, fire,
 birdsong, wind), orchestral warmth, gently uplifting instrumentals, and near silence. Today's library is mostly piano and harp.

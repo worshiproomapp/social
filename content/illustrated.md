@@ -131,3 +131,12 @@ mobile. If either is missing, stop and tell the owner.
 To stop: set `content/illustrated.json` `"enabled": false` in one commit and tell the owner. The next build then refuses every new post (nothing older
 takes the slots). Posts already in Buffer keep their recorded ids; pull them only for a missing AI label, a platform restriction or a credible
 trust concern, and reconcile never recreates a pulled post.
+
+
+## Added 2026-12-25 (evening)
+
+- **Stories:** `tt` block with `layout: "story"`, `seconds: 18` and `scenes`. Eligibility, care, companions and the 35-day and 5-day rests apply to every painting in it.
+- **Tracks without a painting, rests and repairs** live in the store's `catalog/tracks.json`; measured checks in `register/audio-qa.json`
+  (refresh with `python3 tools/illustrated/audio_qa.py --store --write` after any new or changed track).
+- **Rollback:** both repositories carry the tag `pre-expansion-20261225`. To undo one part: set a track or painting back to its earlier state, or set
+  `tt-story` to `paused`. Files and history are never deleted.

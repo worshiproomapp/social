@@ -4,9 +4,10 @@ Four presentations of one original painting, all on the 360-unit grid the art di
   room       the painting inside a thin edged arch, words above and below, centered
   immersive  the painting fills the whole screen; only a soft shade sits behind the words
   daily      the painting on top, dissolving into a quiet reading field, words left-aligned
+  story      two or three full-screen paintings that tell one story (tt-story)
   pin        Pinterest editorial: painting on top, a complete useful page on cream paper
 Nothing is drawn over the art: motion is a breathing glow where the painting's own light is, and a slow shimmer of the
-painting's own water pixels. Words are on frame 0 and never move. Text that does not fit is an error, never squeezed.
+painting's own water pixels. Words are a separate still layer: on frame 0, never moving, never bent by the water. Text that does not fit is an error, never squeezed.
 Crops, wall tint and motion regions come from the private store (catalog/compositions.json); a spec may override them.
 """
 import math, os, re, subprocess
@@ -16,8 +17,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from PIL.PngImagePlugin import PngInfo
 
-VERSION = 'painted-2'
-LAYOUTS = {'tt': ('room', 'immersive', 'daily'), 'ig': ('room', 'immersive', 'daily'), 'pin': ('pin',)}
+VERSION = 'painted-3'
+LAYOUTS = {'tt': ('room', 'immersive', 'daily', 'story'), 'ig': ('room', 'immersive', 'daily', 'story'), 'pin': ('pin',)}
 SECONDS = 13
 IPTC_AI = 'http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia'
 INK, TEXT, GOLD, DIM = (15, 14, 30), (255, 246, 229), (255, 218, 153), (214, 205, 222)
@@ -86,15 +87,16 @@ def wrapr(rs,u,width,fr='RoomText',fi='RoomTextItalic',maxlines=9):
         B[a]=b
     return [rs[a:b] for a,b in B[0][1]] if B[0][1] else None
 class C:
-    def __init__(s,w,h,bg): s.im=Image.new('RGB',(w,h),bg); s.d=ImageDraw.Draw(s.im); s.w=w; s.h=h
+    def __init__(s,w,h,bg,words=True): s.im=Image.new('RGB',(w,h),bg); s.d=ImageDraw.Draw(s.im); s.w=w; s.h=h; s.on=words
     def line(s,rs,u,x,y,fill,center=False,fr='RoomText',fi='RoomTextItalic'):
         f=[F(fr,u),F(fi,u)]; sp=f[0].getlength(' '); tot=sum(f[i].getlength(w) for w,i in rs)+sp*(len(rs)-1)
         px=x*S-(tot/2 if center else 0)
-        for w,i in rs: s.d.text((px,y*S),w,font=f[i],fill=fill,anchor='ls'); px+=f[i].getlength(w)+sp
+        if s.on:
+          for w,i in rs: s.d.text((px,y*S),w,font=f[i],fill=fill,anchor='ls'); px+=f[i].getlength(w)+sp
         return tot
     def label(s,t,x,y,fill=GOLD,u=9.2,center=False,track=.14):
         f=inter(u); t=t.upper(); tr=u*S*track; tot=sum(f.getlength(c)+tr for c in t)-tr; px=x*S-(tot/2 if center else 0)
-        for c in t: s.d.text((px,y*S),c,font=f,fill=fill,anchor='ls'); px+=f.getlength(c)+tr
+        for c in t if s.on else '': s.d.text((px,y*S),c,font=f,fill=fill,anchor='ls'); px+=f.getlength(c)+tr
 SZ={'hook':25,'body':18.4,'close':19.4,'verse':15.2}
 def blocks(sp,keys,width,top,limit,c,x,center,draw=True,hs=1.0,min_k=.80,spread=True):
     """fit stacked text between top and limit (baseline units). Returns bottom."""
@@ -116,7 +118,7 @@ def blocks(sp,keys,width,top,limit,c,x,center,draw=True,hs=1.0,min_k=.80,spread=
     y=top+(min(14,(limit-top-h)/3) if spread else 0)
     for key,u,ls,gap,lh in rows:
         y+=gap
-        if key=='verse' and draw:
+        if key=='verse' and draw and c.on:
             c.d.line((x*S if not center else (x-24)*S,(y-7)*S,(x+48)*S if not center else (x+24)*S,(y-7)*S),fill=(150,125,95),width=2)
         for l in ls:
             y+=lh
@@ -128,11 +130,11 @@ def blocks(sp,keys,width,top,limit,c,x,center,draw=True,hs=1.0,min_k=.80,spread=
     return y
 def grad_mask(w,h,pts):
     a=np.interp(np.arange(h),[p[0]*S for p in pts],[p[1] for p in pts])[:,None]; n=np.random.default_rng(4).uniform(-5,5,(h,w)); v=np.where((a>0)&(a<1),a*255+n,a*255); return Image.fromarray(np.clip(v,0,255).astype(np.uint8))
-def _compose(sp):
+def _compose(sp,words=True):
     """returns still, art layer info: (box in frame, crop in art px, mask)"""
     im=Image.open(STORE.art(sp['art'])).convert('RGB'); L=sp['layout']; tint=tuple(sp.get('tint',(20,18,40)))
     if L=='pin': return _pin(sp,im)
-    c=C(1080,1920,INK)
+    c=C(1080,1920,INK,words)
     if L=='room':
         g=grad_mask(1080,1920,[(0,1),(420,.25),(640,0)]); c.im.paste(Image.new('RGB',(1080,1920),tint),(0,0),g)
         aw,ah=sp.get('arch',(252,236)); hl=lines(sp,'hook',25,290*S); 
@@ -168,10 +170,10 @@ def _compose(sp):
         c.im.paste(im.resize((1080,ah*S),Image.LANCZOS,box=cr),(0,0),m); mask=Image.new('L',c.im.size,0); mask.paste(m,(0,0)); c.d=ImageDraw.Draw(c.im)
         t=ah-8; c.label(sp['label'],28,t); hl=lines(sp,'hook',24,300*S); y=t+5
         for l in hl: y+=28; c.line(l,24,28,y-3,TEXT)
-        c.d.line((28*S,(y+9)*S,58*S,(y+9)*S),fill=(200,165,115),width=2)
+        if words: c.d.line((28*S,(y+9)*S,58*S,(y+9)*S),fill=(200,165,115),width=2)
         blocks(sp,['body','close','verse'],280 if sp['place']=='tt' else 296,y+19,526,c,28,False,spread=False); sig=(28,550,False)
     c.d=ImageDraw.Draw(c.im)
-    c.d.text((sig[0]*S,sig[1]*S),'Worship Room',font=F('Caveat',17),fill=(240,232,244),anchor='ms' if sig[2] else 'ls')
+    if words: c.d.text((sig[0]*S,sig[1]*S),'Worship Room',font=F('Caveat',17),fill=(240,232,244),anchor='ms' if sig[2] else 'ls')
     return c.im,dict(box=box,crop=cr,mask=mask)
 def _pin(sp,im):
     global S; old=S; S=2.5
@@ -206,36 +208,86 @@ def _pin(sp,im):
 def gain(a,target=-18.5):
     o=subprocess.run(['ffmpeg','-hide_banner','-i',a,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr.split('Summary:')[1]
     import re; I=float(re.search(r'I:\s+(-?[\d.]+)',o)[1]); Pk=float(re.search(r'Peak:\s+(-?[\d.]+)',o)[1]); return min(target-I,-1.8-Pk)
-def _film(sp,out,audio):
-    still,A=_compose(sp); base=np.asarray(still).copy(); H,W=base.shape[:2]; bx,by,bw,bh=A['box']; x0,y0,x1,y1=A['crop']; iw,ih=Image.open(STORE.art(sp['art'])).size
-    mask=np.asarray(A['mask']).astype(np.float32)/255
-    def ell(fx,fy,rx,ry,p=1.5):
-        cx=bx+(fx*iw-x0)/(x1-x0)*bw; cy=by+(fy*ih-y0)/(y1-y0)*bh; k=bw/(x1-x0); Rx,Ry=rx*iw*k,ry*ih*k
-        yy,xx=np.mgrid[0:H,0:W].astype(np.float32); return np.clip(1-np.sqrt(((xx-cx)/Rx)**2+((yy-cy)/Ry)**2),0,1)**p*mask
-    glows=[(ell(*g[:4]),g[4],g[5] if len(g)>5 else (255,214,150)) for g in sp['motion'].get('glow',[])]
-    wat=[np.clip(ell(*w[:4],1)*2.2,0,1) for w in sp['motion'].get('water',[])]
-    N=13*30; yy,xx=np.mgrid[0:H,0:W].astype(np.float32); wm=np.max(wat,0) if wat else None
-    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-i',audio,'-t','13','-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-crf','18','-c:a','aac','-b:a','192k','-ar','48000','-af',f'volume={gain(audio):.2f}dB,afade=t=in:d=0.03,afade=t=out:st=12.6:d=0.4','-movflags','+faststart',out]
-    # work only inside the moving box
-    act=np.max([g[0] for g in glows]+([wm] if wm is not None else []),0); ys,xs=np.nonzero(act>.004); a,b,cc,d=ys.min(),ys.max()+1,xs.min(),xs.max()+1
-    G=[(cv2.merge([g[0][a:b,cc:d]]*3),g[1],np.array(g[2],np.float32)) for g in glows]; src=base[a:b,cc:d].astype(np.float32); Y=yy[a:b,cc:d]; X=xx[a:b,cc:d]
-    wmc=wm[a:b,cc:d] if wm is not None else None
-    p=subprocess.Popen(cmd,stdin=subprocess.PIPE); fr=base.copy()
-    for n in range(N):
-        t=n/N; w=2*math.pi*t; roi=src
-        if wmc is not None:
-            dep=(Y-a)/max(1,(b-a)); dx=wmc*(1.2+3.2*dep)*(np.sin(Y*.11+w*4)+.6*np.sin(Y*.047-w*3)); dy=wmc*.8*np.sin(X*.02+w*3)
-            m1=(X-cc+dx-0*0); m2=(Y-a+dy); 
-            m1=m1; roi=cv2.remap(src,m1.astype(np.float32),m2.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+
+
+class Mover:
+    """One painting in motion. The picture and the words are two layers: light and water move the picture only, and the words are
+    a still layer on top, so moving water can never bend a letter. frame(t, o) gives the frame at loop position t (0..1) with the
+    words at opacity o; at t=0, o=1 it equals the checked still exactly."""
+    def __init__(s,sp):
+        still,A=_compose(sp); s.S=np.asarray(still).astype(np.int16); s.P=np.asarray(_compose(sp,words=False)[0]).astype(np.int16)
+        H,W=s.S.shape[:2]; bx,by,bw,bh=A['box']; x0,y0,x1,y1=A['crop']; iw,ih=Image.open(STORE.art(sp['art'])).size; mask=np.asarray(A['mask']).astype(np.float32)/255
+        yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+        def ell(fx,fy,rx,ry,p=1.5):
+            cx=bx+(fx*iw-x0)/(x1-x0)*bw; cy=by+(fy*ih-y0)/(y1-y0)*bh; k=bw/(x1-x0); return np.clip(1-np.sqrt(((xx-cx)/(rx*iw*k))**2+((yy-cy)/(ry*ih*k))**2),0,1)**p*mask
+        glows=[(ell(*g[:4]),g[4],g[5] if len(g)>5 else (255,214,150)) for g in sp['motion'].get('glow',[])]
+        wat=[np.clip(ell(*w[:4],1)*2.2,0,1) for w in sp['motion'].get('water',[])]; wm=np.max(wat,0) if wat else None
+        words=np.abs(s.S-s.P).max(2); s.W=s.S-s.P   # what the words add to the picture
+        hold=cv2.GaussianBlur(cv2.dilate(((words>5)*255).astype(np.uint8),np.ones((5,5),np.uint8)),(0,0),1.6).astype(np.float32)/255
+        act=np.max([g[0] for g in glows]+([wm] if wm is not None else [])+[np.zeros((H,W),np.float32)],0); ys,xs=np.nonzero(act>.004)
+        s.still=not len(ys)
+        if s.still: return
+        s.a,s.b,s.c,s.d=ys.min(),ys.max()+1,xs.min(),xs.max()+1; q=np.s_[s.a:s.b,s.c:s.d]
+        s.G=[(cv2.merge([g[0][q]]*3),g[1],np.array(g[2],np.float32)) for g in glows]; s.src=s.P[q].astype(np.float32); s.Y,s.X=yy[q],xx[q]; s.w=wm[q] if wm is not None else None; s.free=cv2.merge([1-hold[q]]*3); s.q=q
+    def frame(s,t,o=1.0):
+        fr=s.P+s.W if o>=1 else s.P+(s.W*o).astype(np.int16) if o>0 else s.P.copy()
+        if s.still: return np.clip(fr,0,255).astype(np.uint8)
+        w=2*math.pi*t; roi=s.src
+        if s.w is not None:
+            dep=(s.Y-s.a)/max(1,(s.b-s.a)); dx=s.w*(1.2+3.2*dep)*(np.sin(s.Y*.11+w*4)+.6*np.sin(s.Y*.047-w*3)-np.sin(s.Y*.11)-.6*np.sin(s.Y*.047)); dy=s.w*.8*(np.sin(s.X*.02+w*3)-np.sin(s.X*.02))
+            roi=cv2.remap(s.src,(s.X-s.c+dx).astype(np.float32),(s.Y-s.a+dy).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
         roi=roi.copy()
-        for g,style,col in G:
+        for g,style,col in s.G:
             v=.5-.5*math.cos(w)
-            if style=='fire': v=.42+.2*math.sin(7*w)+.13*math.sin(17*w+1)+.09*math.sin(29*w)
-            if style=='lamp': v=.35+.65*v
+            if style=='fire': v=.2*math.sin(7*w)+.13*math.sin(17*w)+.09*math.sin(29*w)+.3*v
+            if style=='lamp': v=.8*v
             roi+=(col-roi)*(g*.26*max(0,v))
-        fr[a:b,cc:d]=np.clip(roi,0,255).astype(np.uint8); p.stdin.write(fr.tobytes())
+        d=roi-s.src
+        fr[s.q]+=np.rint(d*(1-(1-s.free)*o)).astype(np.int16) if o>0 else np.rint(d).astype(np.int16)
+        return np.clip(fr,0,255).astype(np.uint8)
+
+
+def _write(out,audio,sec,frames,size=(1080,1920)):
+    """Encode. The soundtrack is a loop cut to this length, so nothing fades: the end meets the beginning."""
+    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{size[0]}x{size[1]}','-r','30','-i','-','-i',audio,'-t',str(sec),'-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-crf','18','-c:a','aac','-b:a','192k','-ar','48000','-af',f'volume={gain(audio):.2f}dB','-movflags','+faststart',out]
+    p=subprocess.Popen(cmd,stdin=subprocess.PIPE)
+    for f in frames: p.stdin.write(f.tobytes())
     p.stdin.close(); assert p.wait()==0
-    return dict(seconds=13)
+    return dict(seconds=sec)
+
+
+def _film(sp,out,audio):
+    m=Mover(sp); sec=sp.get('seconds',SECONDS); N=round(sec*30); return _write(out,audio,sec,(m.frame(n/N) for n in range(N)))
+
+
+TURN=1.2   # seconds for one painting to become the next
+def _story(scenes,out,audio,sec):
+    """Two or three paintings, one story. The words of a scene leave, the picture turns, the next words arrive; the last half second
+    returns to the first frame, so the film loops. scenes: compositions with `until` (the second at which the next begins)."""
+    M=[Mover(s) for s in scenes]; N=round(sec*30); starts=[0]+[s['until'] for s in scenes[:-1]]; ss=lambda v:(lambda v:v*v*(3-2*v))(min(1.,max(0.,v)))
+    def fr(n):
+        t=n/30; k=max(i for i,a in enumerate(starts) if t>=a); u=t-starts[k]; o=1.0
+        if k: o=min(o,ss((u-TURN+.35)/.55))
+        if k<len(M)-1: o=min(o,ss((starts[k+1]-t)/.45))
+        f=M[k].frame(t/sec,o)
+        if k and u<TURN: f=cv2.addWeighted(M[k-1].frame(t/sec,0),1-ss(u/TURN),f,ss(u/TURN),0)
+        if t>sec-.6: v=ss((t-sec+.6)/.6); f=cv2.addWeighted(f,1-v,M[0].frame(t/sec),v,0)
+        return f
+    return _write(out,audio,sec,(fr(n) for n in range(N)))
+
+
+# Shades behind the words on a full-screen painting, lightest first. The first that keeps every word readable is used, so a painting
+# with its own calm space stays bright and a busy one still gets the full shade.
+SHADES=([(0,.38),(172,.3),(240,0),(335,0),(415,.5),(640,.72)],[(0,.5),(172,.38),(240,0),(332,0),(415,.62),(640,.82)],[(0,.62),(172,.45),(237,0),(330,0),(415,.72),(640,.9)])
+def contrast(sp):
+    """The lowest contrast between the words and the picture right behind them (WCAG ratio, against the brightest 2 percent)."""
+    S,P=(np.asarray(_compose(sp,words=w)[0]).astype(float)/255 for w in (True,False)); lin=lambda c:np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4); d=np.abs(S-P).max(2)>.25
+    lum=lambda a:(lin(a)@np.array([.2126,.7152,.0722])); out=99
+    for y in range(0,1920,96):
+        m=d[y:y+96]
+        if m.sum()<120: continue
+        near=cv2.dilate(m.astype(np.uint8),np.ones((13,13),np.uint8))>0; bg=np.percentile(lum(P[y:y+96][near]),98); fg=np.percentile(lum(S[y:y+96][m]),70); out=min(out,(fg+.05)/(bg+.05))
+    return float(out)
 
 
 def params(store, spec, place):
@@ -250,10 +302,26 @@ def params(store, spec, place):
     return sp
 
 
+def scenes_of(store, spec, place):
+    """The flat full-screen compositions of a story, in order."""
+    w = spec[place]; out = []
+    for i, sc in enumerate(w['scenes']):
+        one = dict(spec, id=f"{spec['id']}#{i + 1}", art_id=sc['art_id'], **{place: dict({k: v for k, v in sc.items() if k not in ('art_id', 'until')}, layout='immersive')})
+        im, info, sp = still(store, one, place); out.append((im, info, dict(sp, until=sc.get('until'))))
+    return out
+
+
 def still(store, spec, place):
-    """(PIL image, art info). Room tries smaller windows before it refuses the words."""
-    use(store); sp = params(store, spec, place); err = None
+    """(PIL image, art info). Room tries smaller windows before it refuses the words; Immersive uses the lightest readable shade."""
+    use(store)
+    if spec[place].get('layout') == 'story': return scenes_of(store, spec, place)[0]
+    sp = params(store, spec, place); err = None
     tries = [sp]
+    if sp['layout'] == 'immersive' and 'shade' not in spec[place]:
+        for sh in SHADES:
+            sp = dict(sp, shade=sh)
+            if contrast(sp) >= 5.5: break
+        tries = [sp]
     if sp['layout'] == 'room' and 'arch' not in spec[place]: tries = [dict(sp, arch=x) for x in ((276, 236), (276, 224), (270, 212), (256, 198), (244, 188))]
     if sp['layout'] == 'daily' and 'ah' not in spec[place]: tries = [dict(sp, ah=x) for x in (378, 360, 345, 330, 315)]
     if sp['layout'] == 'pin' and 'ah' not in spec[place]: tries = [dict(sp, ah=x) for x in (330, 315, 300, 285, 270)]
@@ -264,8 +332,10 @@ def still(store, spec, place):
 
 
 def film(store, spec, place, path, track=None):
+    sec = spec[place].get('seconds', SECONDS); audio = store.audio(track or spec['track'], sec)
+    if spec[place].get('layout') == 'story': return dict(_story([x[2] for x in scenes_of(store, spec, place)], path, audio, sec), thumbnail_ms=0, size=[1080, 1920], layout='story')
     _, _, sp = still(store, spec, place)
-    return dict(_film(sp, path, store.audio(track or spec['track'])), thumbnail_ms=0, size=[1080, 1920], layout=sp['layout'])
+    return dict(_film(sp, path, audio), thumbnail_ms=0, size=[1080, 1920], layout=sp['layout'])
 
 
 def pin(store, spec, path):

@@ -20,7 +20,7 @@
   "thumbnail_ms": 0,
   "seconds": 13,
   "track": "Time",
-  "creative_version": "painted-2",
+  "creative_version": "painted-3",
   "ai_generated": true,
   "art_id": "Time",
   "layout": "daily",
@@ -39,7 +39,11 @@
     27
    ]
   ],
-  "family": "Time"
+  "setting": "sill",
+  "tone": "mid",
+  "color": "warm",
+  "family": "Time",
+  "music": "harp"
  },
  {
   "id": "backup-ig-02",
@@ -62,7 +66,7 @@
   "thumbnail_ms": 0,
   "seconds": 13,
   "track": "Piano",
-  "creative_version": "painted-2",
+  "creative_version": "painted-3",
   "ai_generated": true,
   "art_id": "Piano",
   "layout": "daily",
@@ -81,7 +85,11 @@
     19
    ]
   ],
-  "family": "melody-6"
+  "setting": "church",
+  "tone": "mid",
+  "color": "warm",
+  "family": "melody-6",
+  "music": "piano"
  },
  {
   "id": "backup-ig-03",
@@ -104,13 +112,17 @@
   "thumbnail_ms": 0,
   "seconds": 13,
   "track": "Citrus",
-  "creative_version": "painted-2",
+  "creative_version": "painted-3",
   "ai_generated": true,
   "art_id": "Citrus",
   "layout": "daily",
   "hook": "Too many things,|one of you.",
   "verses": [],
-  "family": "melody-13"
+  "setting": "kitchen",
+  "tone": "bright",
+  "color": "warm",
+  "family": "melody-13",
+  "music": "piano and plucked strings"
  },
  {
   "id": "backup-tt-01",
@@ -132,7 +144,7 @@
   "thumbnail_ms": 0,
   "seconds": 13,
   "track": "Bakery",
-  "creative_version": "painted-2",
+  "creative_version": "painted-3",
   "ai_generated": true,
   "art_id": "Bakery",
   "layout": "immersive",
@@ -151,7 +163,11 @@
     2
    ]
   ],
-  "family": "melody-15"
+  "setting": "street",
+  "tone": "dark",
+  "color": "warm",
+  "family": "melody-15",
+  "music": "piano and rain"
  },
  {
   "id": "backup-tt-02",
@@ -173,7 +189,7 @@
   "thumbnail_ms": 0,
   "seconds": 13,
   "track": "Raincoat",
-  "creative_version": "painted-2",
+  "creative_version": "painted-3",
   "ai_generated": true,
   "art_id": "Raincoat",
   "layout": "room",
@@ -192,7 +208,11 @@
     3
    ]
   ],
-  "family": "melody-13"
+  "setting": "room",
+  "tone": "mid",
+  "color": "warm",
+  "family": "melody-13",
+  "music": "piano and rain"
  },
  {
   "id": "backup-tt-03",
@@ -204,7 +224,7 @@
   "desired_response": "save",
   "link": "https://worshiproom.com/guides/the-lords-prayer",
   "caption": "When his disciples asked how to pray, Jesus gave them words to borrow. “Our Father in heaven, may your name be kept holy.” Matthew 6:9. You can borrow them too. The Lord’s Prayer, line by line, from Worship Room: worshiproom.com/guides/the-lords-prayer #lordsprayer #howtopray #prayer #christiantiktok",
-  "alt": "A painting: morning breaks over village rooftops. A gold pen lies on a journal beside a blue mug. Text: When you don’t know what to say. Borrow the first line. Our Father in heaven, may your name be kept holy. Matthew 6:9. Then tell him about today. Worship Room.",
+  "alt": "A painting: a winding path leads over the hills beyond an open Bible and coffee cup. Text: When you don’t know what to say. Borrow the first line. Our Father in heaven, may your name be kept holy. Matthew 6:9. Then tell him about today. Worship Room.",
   "guide": "the-lords-prayer",
   "tracked_link": "https://worshiproom.com/guides/the-lords-prayer?utm_source=tiktok&utm_medium=social&utm_campaign=reserve-pack&utm_content=backup-tt-03&utm_term=the-lords-prayer",
   "kind": "video",
@@ -214,9 +234,9 @@
   "thumbnail_ms": 0,
   "seconds": 13,
   "track": "Reply",
-  "creative_version": "painted-2",
+  "creative_version": "painted-3",
   "ai_generated": true,
-  "art_id": "Reply",
+  "art_id": "Step",
   "layout": "daily",
   "hook": "Borrow the first line.",
   "verses": [
@@ -233,7 +253,11 @@
     9
    ]
   ],
-  "family": "Reply"
+  "setting": "sill",
+  "tone": "mid",
+  "color": "warm",
+  "family": "Reply",
+  "music": "harp"
  },
  {
   "id": "backup-pin-01",
@@ -254,7 +278,7 @@
   "format": "illustrated",
   "placement": "pin",
   "url": "https://worshiproomapp.github.io/social/media/reserve/b-peace-pin.png",
-  "creative_version": "painted-2",
+  "creative_version": "painted-3",
   "ai_generated": true,
   "art_id": "Time",
   "layout": "pin",
@@ -272,7 +296,10 @@
     3,
     3
    ]
-  ]
+  ],
+  "setting": "sill",
+  "tone": "mid",
+  "color": "warm"
  },
  {
   "id": "backup-pin-02",
@@ -293,12 +320,15 @@
   "format": "illustrated",
   "placement": "pin",
   "url": "https://worshiproomapp.github.io/social/media/reserve/b-overwhelmed-pin.png",
-  "creative_version": "painted-2",
+  "creative_version": "painted-3",
   "ai_generated": true,
   "art_id": "Raincoat",
   "layout": "pin",
   "hook": "Short prayers for anxious moments",
-  "verses": []
+  "verses": [],
+  "setting": "room",
+  "tone": "mid",
+  "color": "warm"
  },
  {
   "id": "backup-pin-03",
@@ -310,7 +340,7 @@
   "desired_response": "save",
   "link": "https://worshiproom.com/guides/how-to-start-a-prayer-journal",
   "caption": "Not sure what to write in a prayer journal? The ACTS method gives you four simple parts: praise, confession, thanks and asking. How to start a prayer journal, step by step, from Worship Room. Illustration made with AI.",
-  "alt": "A painting: morning breaks over village rooftops. A gold pen lies on a journal beside a blue mug. Text: Prayer journal. The ACTS method, on one page. Adoration: praise God for who He is. Confession: name what you need forgiveness for. Thanksgiving: thank Him for specific things from today. Supplication: bring your requests, for yourself and for others. Start with one honest sentence tonight. Worship Room, worshiproom.com.",
+  "alt": "A painting: a winding path leads over the hills beyond an open Bible and coffee cup. Text: Prayer journal. The ACTS method, on one page. Adoration: praise God for who He is. Confession: name what you need forgiveness for. Thanksgiving: thank Him for specific things from today. Supplication: bring your requests, for yourself and for others. Start with one honest sentence tonight. Worship Room, worshiproom.com.",
   "title": "The ACTS Prayer Method for Your Prayer Journal",
   "board": "Prayers",
   "guide": "how-to-start-a-prayer-journal",
@@ -319,11 +349,14 @@
   "format": "illustrated",
   "placement": "pin",
   "url": "https://worshiproomapp.github.io/social/media/reserve/b-acts-pin.png",
-  "creative_version": "painted-2",
+  "creative_version": "painted-3",
   "ai_generated": true,
-  "art_id": "Reply",
+  "art_id": "Step",
   "layout": "pin",
   "hook": "The ACTS method, on one page",
-  "verses": []
+  "verses": [],
+  "setting": "sill",
+  "tone": "mid",
+  "color": "warm"
  }
 ]

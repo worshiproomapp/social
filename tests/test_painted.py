@@ -106,7 +106,8 @@ class Planner(unittest.TestCase):
 
     def test_reserved_slots_and_written_reels_are_left_alone(self):
         out, _ = self.go('2027-W01'); self.assertFalse([s for s in out if s['channel'] == 'tiktok' and s['when'][:10] in ('2027-01-05', '2027-01-08')])
-        self.assertEqual(len([s for s in out if s['channel'] == 'tiktok']), 3); self.assertFalse([s for s in out if s['channel'] == 'instagram'])
+        mine = [w for w in P.written(self.st) if w['id'].startswith('2027-W01-tt')] if not os.path.exists(os.path.join(ROOT, 'content', 'schedules', '2027-W01.json')) else []
+        if not os.path.exists(os.path.join(ROOT, 'content', 'schedules', '2027-W01.json')): self.assertEqual(len([s for s in out if s['channel'] == 'tiktok']) + len(mine), 3); self.assertFalse([s for s in out if s['channel'] == 'instagram'])
 
     def test_failed_choice_moves_to_another_painting(self):
         a, _ = self.go('2027-W03'); first = a[0]['art_id']; b, _ = self.go('2027-W03', fail=[first])

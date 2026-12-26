@@ -6,7 +6,8 @@ A painting is eligible for production only if ALL of these hold:
   2. both reviews approved it (register review.claude == 'pass' and review.owner == 'approved');
   3. its rotation mode allows the use: 'auto' (any slot), 'care' (only a slot whose topic allows care, and only with a
      care-reviewed spec), 'manual' (never picked automatically; a spec must name it with manual_pick and care_reviewed),
-     'excluded' (never);
+     'excluded' (never), 'rest' (reversibly resting: `was` keeps the previous rotation), 'companion' (only in a story that
+     also shows the painting named in `with`);
   4. its season or weekday permission covers the post's LOCAL date in America/Chicago (with per-channel windows if given);
   5. the channel is live or an enabled future network.
 Draft previews (draft=True) waive only the pending owner approval, so unapproved paintings can be shown privately; a hold,
@@ -24,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo('America/Chicago')
 WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-MODES = ('auto', 'care', 'manual', 'excluded')
+MODES = ('auto', 'care', 'manual', 'excluded', 'rest', 'companion')
 
 
 def local_date(when):
@@ -65,7 +66,7 @@ def in_season(season, day):
     return False
 
 
-def eligible(store, art_id, when=None, channel=None, care_ok=False, manual=False, draft=False):
+def eligible(store, art_id, when=None, channel=None, care_ok=False, manual=False, draft=False, beside=()):
     """(True, '') or (False, reason). `when` None = no date known yet (drafts only): date rules are reported, not applied."""
     from illustrated.select import network_enabled
     s, r = store.scenes.get(art_id), store.register.get(art_id)
@@ -78,6 +79,8 @@ def eligible(store, art_id, when=None, channel=None, care_ok=False, manual=False
     if not draft and rv.get('owner') != 'approved': return False, f'{art_id}: not approved by the owner'
     mode = rot['mode']
     if mode == 'excluded': return False, f'{art_id}: excluded from use'
+    if mode == 'rest': return False, f'{art_id}: resting ({rot.get("summary")})'
+    if mode == 'companion' and rot.get('with') not in beside: return False, f'{art_id}: companion only, in one story with {rot.get("with")}'
     if mode == 'manual' and not manual: return False, f'{art_id}: manual use only (never automatic rotation)'
     if (mode == 'care' or s.get('care') or rot.get('care')) and not care_ok:
         return False, f'{art_id}: sensitive (care) painting; the topic and a care review must allow it'

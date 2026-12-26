@@ -217,6 +217,38 @@ def pair_decision(er, exp, first_read=None):
     return L
 
 
+def story_decision(er, exp='tt-story', reads=None, day=14):
+    """The registered rule for tt-story (one painting against a story, both 18 s). Primary: shares per 100 reached at day 14.
+    `reads`: post id -> its day-14 reading (tools/readings.py). Films without that reading are named and left out, never guessed."""
+    if exp != 'tt-story': return []
+    if reads is None:
+        import readings as RD
+        reads = {p['id']: p['day'][day] for p in RD.readings().values() if p['day'].get(day)}
+    names = {'immersive': 'one painting', 'story': 'story'}; A = {a: [dict(r, **{k: reads[r['id']][k] for k in ('reach', 'watch', 'shares', 'likes', 'comments')}) for r in er if r['arm'] == a and r['id'] in reads] for a in names}
+    L = [f'- decision rule for {exp} (day {day} readings; saves and follows are not available for TikTok):']; S = {}
+    for a, v in A.items():
+        n, d, sh, w = len(v), sum(r['reach'] or 0 for r in v), sum(r['shares'] or 0 for r in v), [r['watch'] for r in v if r['watch']]
+        S[a] = dict(n=n, d=d, sh=sh, w=_med(w)); miss = [r['id'] for r in er if r['arm'] == a and r['id'] not in reads]
+        L.append(f"  - {names[a]}: {n} films, {fmt(int(sh), int(d), 'shares')}; median watch {'n/a' if S[a]['w'] is None else format(S[a]['w'], '.2f') + ' s'}; likes {sum(r['likes'] or 0 for r in v):.0f}, comments {sum(r['comments'] or 0 for r in v):.0f}" + (f"; no day-{day} reading yet: {', '.join(miss)}" if miss else ''))
+    P = defaultdict(dict)
+    for a in A:
+        for r in A[a]:
+            if r.get('pair') and r['watch']: P[r['pair']][a] = r['watch']
+    full = [p for p in P.values() if len(p) == 2]
+    if any(S[a]['n'] < 6 or S[a]['d'] < MIN_DENOM for a in S): return L + [f'  - verdict: INSUFFICIENT EVIDENCE (needs 6+ films and {MIN_DENOM}+ reach per arm at day {day})']
+    hi, lo = sorted(S, key=lambda a: -S[a]['sh'] / S[a]['d']); rh, rl = S[hi]['sh'] / S[hi]['d'], S[lo]['sh'] / S[lo]['d']
+    if S[hi]['sh'] >= 10 and S[hi]['sh'] - S[lo]['sh'] >= 5:
+        top = max(A[hi], key=lambda r: r['shares'] or 0); loo = (S[hi]['sh'] - top['shares']) / max(1, S[hi]['d'] - top['reach']); ok = S[hi]['w'] and S[lo]['w'] and S[hi]['w'] >= .9 * S[lo]['w']
+        # one film can never be the lead
+        if rh >= RATIO * rl and loo >= RATIO * rl and S[hi]['sh'] - top['shares'] >= 5 and ok: return L + [f'  - verdict: PRELIMINARY LEAD for {names[hi]} on shares (repeat with 8 new pairs before adopting)']
+        L.append('  - shares verdict: NO CLEAR DIFFERENCE')
+    else: L.append('  - shares verdict: INSUFFICIENT EVIDENCE (needs 10+ shares in the leading arm and 5+ more than the other); counts only')
+    if S['story']['w'] and S['immersive']['w']:
+        up = max(S, key=lambda a: S[a]['w']); dn = min(S, key=lambda a: S[a]['w']); ahead = sum(p[up] > p[dn] for p in full)
+        L.append(f"  - watch time: {names[up]} {S[up]['w'] / S[dn]['w']:.2f}x, ahead in {ahead} of {len(full)} pairs: " + ('WATCH SIGNAL (a reason to repeat the test, not a win)' if S[up]['w'] >= 1.25 * S[dn]['w'] and ahead >= 6 else 'no clear difference'))
+    return L
+
+
 def rotation_blocks(er, exp, first_read=None, plan=None):
     """An open-ended rotation is read in separate four-week blocks from its start_week, never pooled with each other or with the
     experiment before it. Returns the lines for each block."""
@@ -285,6 +317,7 @@ def report(rs):
                 if ch in ('tiktok', 'instagram'):
                     L += watch_compare(er)
                     L += system_decision(er, exp)
+                    L += story_decision(er, exp)
                     fr = first_reads(); L += rotation_blocks(er, exp, fr) or pair_decision(er, exp, fr)
                 for num, label in (('saves', 'saves'), ('shares', 'shares')):
                     L += compare(er, 'arm', num, label)

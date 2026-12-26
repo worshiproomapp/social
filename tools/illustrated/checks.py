@@ -63,11 +63,39 @@ def spec_verses(spec, place=None):
         w = spec.get(pl) or {}
         if w.get('verse') and ref_to_verify(w['verse'].get('ref', '')): out.append(ref_to_verify(w['verse']['ref']))
         if w.get('body_ref') and ref_to_verify(w['body_ref']): out.append(ref_to_verify(w['body_ref']))
+        for f in w.get('scenes') or []:
+            if f.get('body_ref') and ref_to_verify(f['body_ref']): out.append(ref_to_verify(f['body_ref']))
         if w.get('verify'): out.append(list(w['verify']))
         out += [v for v in (ref_to_verify(r[1]) for r in w.get('rows', []) if r[0] == 'ref') if v]
         post = (spec.get('posts') or {}).get(pl) or {}
         out += caption_refs(post.get('caption', '')) + caption_refs(post.get('title') or '')
     return out
+
+
+def fields_of(w):
+    """The text blocks of a placement: itself, or each scene of a story."""
+    return w['scenes'] if w.get('scenes') else [w]
+
+
+def words_allowed(seconds=13):
+    """180 words a minute with 1.5 s to orient and 1 s of quiet: 34 words in 13 s, 50 in 18 s."""
+    return round(WPM_WORDS * (seconds - 2.5) / 10.5)
+
+
+def screen_text(w):
+    return ' '.join(' '.join(x for x in [f.get('label'), f.get('hook') or f.get('title'), f.get('body'), f.get('close'), (f.get('verse') or {}).get('text'), (f.get('verse') or {}).get('ref'), f.get('body_ref')] if x and x.strip()) for f in fields_of(w))
+
+
+def story_errors(tag, w):
+    sc = w.get('scenes') or []; errs = []; sec = w.get('seconds', 13)
+    if not 2 <= len(sc) <= 3: return [f'{tag}: a story has two or three scenes']
+    if len({s.get('art_id') for s in sc}) != len(sc): errs.append(f'{tag}: a painting appears twice in the story')
+    cuts = [0] + [s.get('until') or 0 for s in sc[:-1]] + [sec]
+    for i, s in enumerate(sc):
+        n = len(' '.join(x for x in (s.get('label'), s.get('hook'), s.get('body'), s.get('close')) if x).replace('|', ' ').split()); have = cuts[i + 1] - cuts[i] - (1.2 if i else 0)
+        if have * 3.6 < n: errs.append(f'{tag}: scene {i + 1} shows {n} words in {have:.1f} s; give it more time or cut words')
+        if not s.get('hook'): errs.append(f'{tag}: scene {i + 1} needs its own line')
+    return errs
 
 
 def verse_errors(tag, v):
@@ -133,22 +161,33 @@ def spec_errors(store, spec, *, history=(), when=None, draft=False):
     art, track = spec.get('art_id'), spec.get('track')
     scene = store.scenes.get(art)
     if not scene: return [f'{tag}: unknown painting {art}']
-    if track not in store.scenes and any(spec.get(p) for p in ('tt', 'ig')): errs.append(f'{tag}: unknown soundtrack {track}')
+    if track not in store.tracks and any(spec.get(p) for p in ('tt', 'ig')): errs.append(f'{tag}: unknown soundtrack {track}')
+    if not draft and track in store.tracks:
+        for p in ('tt', 'ig'):
+            why = spec.get(p) and not spec.get('published') and store.track_blocked(track, spec[p].get('seconds', 13))
+            if why: errs.append(f'{tag}/{p}: soundtrack {track} cannot be used ({why})')
     rv = (store.register.get(art) or {}).get('review', {})
     from illustrated.eligibility import eligible
     rot = (store.register.get(art) or {}).get('rotation') or {}
-    care = scene.get('care') or rot.get('mode') == 'care' or rot.get('care')
+    from illustrated.timeline import spec_arts
+    arts = list(dict.fromkeys(a for p in ('tt', 'ig', 'pin') if spec.get(p) for a in spec_arts(spec, p))) or [art]
+    care = any((store.scenes.get(a) or {}).get('care') or ((store.register.get(a) or {}).get('rotation') or {}).get('mode') == 'care' for a in arts) or rot.get('care')
     if care and not spec.get('care_reviewed'): errs.append(f'{tag}: {art} is a care painting; set care_reviewed after reading every line aloud')
-    ok, why = eligible(store, art, when, None, care_ok=bool(spec.get('care_reviewed')), manual=bool(spec.get('manual_pick')), draft=draft)
-    if not ok: errs.append(f'{tag}: {why}')
+    for a in arts:
+        ok, why = eligible(store, a, when, None, care_ok=bool(spec.get('care_reviewed')), manual=bool(spec.get('manual_pick')), draft=draft, beside=arts)
+        if not ok: errs.append(f'{tag}: {why}')
     for f in spec.get('source_flags', []):
         if f not in spec.get('flags_cleared', []): errs.append(f'{tag}: supplied draft flag not cleared: {f}')
-    credit = store.credit(track) if track in store.scenes else None
+    credit = store.credit(track) if track in store.tracks else None
     places = [p for p in ('tt', 'ig', 'pin') if spec.get(p)]
     if not places: errs.append(f'{tag}: no placement')
     rules = banned()
     for p in places:
         w = spec[p]; t = f'{tag}/{p}'
+        if w.get('layout') == 'story': errs += story_errors(t, w)
+        for f in w.get('scenes') or []:
+            if f.get('body') and f.get('body_kind') not in ('prayer', 'reflection', 'scripture'): errs.append(f'{t}: every scene body needs body_kind prayer, reflection or scripture')
+            if f.get('body_kind') == 'scripture': errs += verse_errors(t, dict(text=f['body'], ref=f.get('body_ref'), excerpt=f.get('excerpt')))
         if w.get('body') and w.get('body_kind') not in ('prayer', 'reflection', 'instruction', 'scripture'):
             errs.append(f'{t}: body_kind must be prayer, reflection, instruction or scripture (scripture needs body_ref)')
         if w.get('body_kind') == 'scripture': errs += verse_errors(t, dict(text=w['body'], ref=w.get('body_ref'), excerpt=w.get('excerpt')))
@@ -159,7 +198,9 @@ def spec_errors(store, spec, *, history=(), when=None, draft=False):
             gt = open(os.path.join(ROOT, 'content', 'guides-text', spec['guide'] + '.txt')).read()
             for b in build.unsourced(w['body'], gt): errs.append(f'{t}: instruction not in the linked guide (use the guide\'s own words): "{b}"')
         screen = ' '.join([x for x in [w.get('label'), w.get('hook') or w.get('title'), w.get('body'), w.get('close'), (w.get('verse') or {}).get('text'), (w.get('verse') or {}).get('ref'), w.get('body_ref')] if x] + [' '.join(r[1:4]) for r in w.get('rows', []) if isinstance(r[1], str) and r[0] != 'p'] + [r[1] for r in w.get('rows', []) if r[0] == 'p']).replace('|', ' ')
-        if p != 'pin' and len(screen.split()) > WPM_WORDS: errs.append(f'{t}: {len(screen.split())} words on screen; 13 s holds about {WPM_WORDS}')
+        if w.get('scenes'): screen = screen_text(w).replace('|', ' ')
+        sec = w.get('seconds', 13)
+        if p != 'pin' and len(screen.split()) > words_allowed(sec): errs.append(f'{t}: {len(screen.split())} words on screen; {sec} s holds about {words_allowed(sec)}')
         post = (spec.get('posts') or {}).get(p) or {}
         cap = post.get('caption', '')
         blob = screen + ' ' + cap + ' ' + post.get('title', '') + ' ' + post.get('alt', '')
@@ -182,13 +223,14 @@ def spec_errors(store, spec, *, history=(), when=None, draft=False):
             line = disclosure_line()   # Pinterest has no Buffer AI flag: an honest line in the description, always
             if line and line not in cap: errs.append(f'{t}: Pinterest description must carry the disclosure line "{line}"')
     if 'tt' in places and 'ig' in places:
-        a, b = spec['tt'], spec['ig']
+        a, b = (fields_of(spec[k])[0] for k in ('tt', 'ig'))
         if normal(a.get('hook')) == normal(b.get('hook')): errs.append(f'{tag}: Instagram needs its own opening line (same hook as TikTok)')
         ca, cb = (spec.get('posts') or {}).get('tt', {}).get('caption'), (spec.get('posts') or {}).get('ig', {}).get('caption')
         if ca and cb and difflib.SequenceMatcher(None, normal(ca), normal(cb)).ratio() > .8: errs.append(f'{tag}: Instagram caption too close to the TikTok caption')
     for p in places:
         w = spec[p]; post = (spec.get('posts') or {}).get(p) or {}
-        mine = dict(hook=w.get('hook') or w.get('title'), body=w.get('body'), caption=strip_credit(post.get('caption'), credit),
+        first = fields_of(w)[0]
+        mine = dict(hook=first.get('hook') or w.get('title'), body=first.get('body'), caption=strip_credit(post.get('caption'), credit),
                     passage=(w.get('verse') or {}).get('ref'))
         same_place = [h for h in history if h.get('place', p) == p and h.get('spec') != tag]
         for i in copy_issues(mine, same_place):

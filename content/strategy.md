@@ -13,11 +13,14 @@ and the private redesign report are history, not instructions.
 2. **Original paintings are the standard on every channel, permanently** (owner's decision 2026-12-25), in the Room, Immersive, Daily and
    Pinterest editorial layouts. The galaxy look and the drawn window scenes are retired with no exception; the build and the scheduler refuse
    them. A missing painting means another painting, then a painted backup, then an open slot flagged for the owner.
-3. Running test: `ig-layout` on Instagram from Jan 5 (Room vs Immersive, both painted, 2 + 2 a week in matched pairs, repeating four-week
-   blocks, no forced winner). TikTok and Pinterest have no running test; their layouts rotate and are described, not judged. Closed or never
+3. TikTok: `tt-story` (a story in two or three paintings against one painting, both 18 s) is planned for Jan 18 to Feb 14, two and two a week plus a
+   regular Sunday post; it needs the owner's ear on the new music first. Purpose and asks: `content/engagement.md`. Measurement: `content/measurement.md`.
+   Running test: `ig-layout` on Instagram from Jan 5 (Room vs Immersive, both painted, 2 + 2 a week in matched pairs, repeating four-week
+   blocks, no forced winner). Pinterest has no running test; layouts outside tests rotate and are described, not judged. Closed or never
    started, with results kept in `content/experiments.json`: `tt-system`, `ig-render`, `pin-paper`, `ig-identity`, `ig-rotation`, `tt-room`.
 4. Roles: the owner's ChatGPT creative director makes and directs the art and music; this operation composes, writes, animates, checks,
-   schedules and measures. Approvals AP-2026-12-15 (49 paintings) and AP-2026-12-25 (Collection 2.0: Crossing, Kingfisher, PlaceKept).
+   schedules and measures. Approvals AP-2026-12-15 (49 paintings), AP-2026-12-25 (Crossing, Kingfisher, PlaceKept) and AP-2026-12-25b (nine
+   expansion paintings and one companion; three more are held for repainting).
    New paintings and music need an approval entry in the register before use. No other AI imagery.
 5. Duplicate safety (2026-12-15): a post is identified by recorded id, media file or unique full caption; an earlier write
    whose identity is uncertain is never repeated automatically (`tools/reconcile.py`, `CLAUDE.md` step 8).

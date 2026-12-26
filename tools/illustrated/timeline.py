@@ -3,7 +3,8 @@
 posts. Built from the FINAL pack, so a swapped soundtrack, guide, passage or painting is what gets checked.
 
 Rules for an illustrated post (elapsed days between instants):
-  painting  35 days on the same channel, 5 days across channels
+  painting  35 days on the same channel, 5 days across channels; every painting in a story counts, and companions (the same
+            place at another hour) rest as one
   guide     14 days on the same channel
   melody    10 days on the same channel, by the family of the track actually used (silent Pins exempt)
   Scripture 42 days on any channel, by overlapping verses (Psalm 23:1-3 overlaps Psalm 23:1)
@@ -37,6 +38,21 @@ def _collect_verify(x, acc):
     return acc
 
 
+def arts_of(r):
+    """Every painting a row shows (a story has two or three)."""
+    return set(r.get('arts') or ([r['art_id']] if r.get('art_id') else []))
+
+
+def spec_arts(spec, pl):
+    return list(dict.fromkeys([x['art_id'] for x in (spec.get(pl) or {}).get('scenes', [])] or [spec['art_id']]))
+
+
+def shares_rest(store, a, b):
+    """The paintings two rows have in common, companions included."""
+    A, B = arts_of(a), arts_of(b)
+    return sorted(x for x in A if (store.companions(x) if store else {x}) & B)
+
+
 def guide_of(link):
     return (link or '').rstrip('/').split('/')[-1].split('?')[0] or None
 
@@ -60,7 +76,7 @@ def rows_for(pack, store=None, source='pack', pulled=()):
                  art_id=None, family=None, illustrated=False, source=source, verses=frozenset())
         if kind == 'illustrated':
             pl = PLACE[p['channel']]; w = s.get(pl) or {}
-            r.update(illustrated=True, art_id=s['art_id'], layout=w.get('layout'), track=s.get('track'), guide=s.get('guide') or r['guide'],
+            r.update(illustrated=True, art_id=s['art_id'], arts=spec_arts(s, pl), layout=w.get('layout'), track=s.get('track'), guide=s.get('guide') or r['guide'],
                      family=None if pl == 'pin' or not store else store.family(s['track']),
                      verses=verses(spec_verses(s, pl)))
         elif s:
@@ -73,7 +89,7 @@ def item_row(x, store, source):
     """A history row from a schedule item that carries its own painting, melody family and verses."""
     from illustrated.checks import caption_refs
     fam = None if x['channel'] == 'pinterest' else x.get('family') or (store.family(x['track']) if store and x.get('track') else None)
-    return dict(id=x['id'], channel=x['channel'], when=dt.datetime.fromisoformat(x['when']), guide=x.get('guide') or guide_of(x.get('link')), art_id=x.get('art_id'),
+    return dict(id=x['id'], channel=x['channel'], when=dt.datetime.fromisoformat(x['when']), guide=x.get('guide') or guide_of(x.get('link')), art_id=x.get('art_id'), arts=x.get('arts'),
                 family=fam, illustrated=bool(x.get('art_id')), layout=x.get('layout'), track=x.get('track'), source=source, verses=verses((x.get('verses') or []) + caption_refs(x.get('caption', ''))))
 
 
@@ -115,9 +131,10 @@ def spacing_errors(pack, store, root, extra=()):
             gap = abs((r['when'] - o['when']).total_seconds()) / 86400
             same = o['channel'] == r['channel']; at = f"{o['id']} ({o['source']}, {o['when'].date()})"
             if r['illustrated']:
-                if o['art_id'] and o['art_id'] == r['art_id']:
-                    if same and gap < PAINT_SAME: errs.append(f"{r['id']}: painting {r['art_id']} also on {r['channel']} at {at}; keep {PAINT_SAME}+ days")
-                    elif gap < PAINT_CROSS: errs.append(f"{r['id']}: painting {r['art_id']} also at {at}; keep {PAINT_CROSS}+ days across channels")
+                hit = shares_rest(store, r, o)
+                if hit:
+                    if same and gap < PAINT_SAME: errs.append(f"{r['id']}: painting {'/'.join(hit)} also on {r['channel']} at {at}; keep {PAINT_SAME}+ days")
+                    elif gap < PAINT_CROSS: errs.append(f"{r['id']}: painting {'/'.join(hit)} also at {at}; keep {PAINT_CROSS}+ days across channels")
                 if same and r['guide'] and o['guide'] == r['guide'] and gap < GUIDE:
                     errs.append(f"{r['id']}: guide {r['guide']} also on {r['channel']} at {at}; keep {GUIDE}+ days")
                 if same and r['family'] and o['family'] == r['family'] and gap < FAMILY:

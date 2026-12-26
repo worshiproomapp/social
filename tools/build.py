@@ -61,7 +61,7 @@ BANNED = [  # (regex, reason, case_sensitive)
     (r'\bWEB\b|World English Bible', 'translation label', True),
     (r'\bchallenges?\b', 'Challenges feature', False), (r'\bmeditat', 'Meditate feature', False),
     (r'local support|celebrate recovery|counselor|counseling|therap', 'counseling/local support', False),
-    (r'prayer ai', '"prayer AI"', False), (r'\bfriends?\b|\bmessaging\b', 'friends/messaging', False),
+    (r'prayer ai', '"prayer AI"', False), (r'\b(?:add|invite|find|connect with|follow) (?:your |new )?friends\b|\bfriends? (?:feature|list|requests?)\b|\bmessaging\b|\bdirect messages?\b', 'friends/messaging feature (a friend in the ordinary sense is fine)', False),
     (r'admin@', 'admin email', False), (r'\bcure[sd]?\b|guarantee', 'promises', False),
     (r'(?:\bapp\b|worship room)[^.\n]{0,40}\bfree\b(?! to start)|\bfree app\b', 'blanket "free" (say "free to start")', False),
     (r'colour|behaviour|favour|honour|centre\b|realis|organis|recognis|apologis|travell|judgement', 'British spelling', False),
@@ -278,14 +278,17 @@ def illustrated_errors(pack, exps_running):
     if not IS.enabled(): return ['illustrated specs present but content/illustrated.json has "enabled": false (the redesign is not active)']
     try: st = IS.open_store()
     except Exception as e: return [f'illustrated store unavailable: {e}']
-    bad = st.verify(sorted({s['art_id'] for s in specs} | {s['track'] for s in specs if s.get('track')}))   # what this pack uses; the planner skips other damage
+    from illustrated.timeline import spec_arts
+    bad = st.verify(sorted({a for s in specs for pl in ('tt', 'ig', 'pin') if s.get(pl) for a in spec_arts(s, pl)} | {s['track'] for s in specs if s.get('track')}))   # what this pack uses; the planner skips other damage
     if bad: return [f'illustrated store failed its hash check: {", ".join(bad[:5])}']
     if pack.get('template', 1) < 4: errs.append('illustrated specs need a template-4 pack')
     from illustrated import eligibility as IE, timeline as IT, layouts as IL
     for s in specs:
         for pl in ('tt', 'ig', 'pin'):
             if s.get(pl) and s[pl].get('layout') in IL.LAYOUTS[pl]:   # the real composer runs in the check: words that don't fit never ship
-                try: IL.still(st, s, pl)
+                try:
+                    for _, _, sp in (IL.scenes_of(st, s, pl) if s[pl]['layout'] == 'story' else [IL.still(st, s, pl)]):
+                        if sp['layout'] == 'immersive' and IL.contrast(sp) < 3: errs.append(f"{sp['id']}: words over {sp['art']} are too hard to read (contrast under 3 to 1); change the crop or the painting")
                 except (IL.Fit, KeyError) as e: errs.append(f'layout: {e}')
     hist = IC.repo_history(ROOT, exclude=pack.get('pack'))
     by = {s['id']: s for s in specs}
@@ -303,13 +306,20 @@ def illustrated_errors(pack, exps_running):
             for k in ('caption', 'alt', 'title', 'board'):
                 v = s['posts'][pl].get(k)
                 if v and p.get(k) != v: errs.append(f"{tag}: post {k} must equal its illustrated spec's checked {k}")
-            ok, why = IE.eligible(st, s['art_id'], p['when'], p['channel'], care_ok=bool(s.get('care_reviewed')), manual=bool(s.get('manual_pick')))
-            if not ok: errs.append(f'{tag}: {why}')
-            w = s[pl]; words = ' '.join(str(w.get(k) or '') for k in ('label', 'hook', 'title', 'body', 'close'))
+            arts = spec_arts(s, pl)
+            for a in arts:
+                ok, why = IE.eligible(st, a, p['when'], p['channel'], care_ok=bool(s.get('care_reviewed')), manual=bool(s.get('manual_pick')), beside=arts)
+                if not ok: errs.append(f'{tag}: {why}')
+            sec = exps_running.get(x.get('name'), {}).get('seconds')
+            if sec and s[pl].get('seconds', 13) != sec: errs.append(f"{tag}: every film in {x['name']} runs {sec} s, this one {s[pl].get('seconds', 13)}")
+            w = s[pl]; words = ' '.join(str(f.get(k) or '') for f in IC.fields_of(w) for k in ('label', 'hook', 'title', 'body', 'close'))
             words += ' ' + s['posts'][pl].get('caption', '') + ' ' + (s['posts'][pl].get('title') or '')
             errs += [f'{tag}: {e}' for e in IE.copy_date_errors(words, p['when'])]
         elif x.get('name') in arms and x.get('arm') in arms[x['name']]:
             errs.append(f"{tag}: arm {x['arm']} of {x['name']} needs a painted spec")
+    import engagement
+    care = {s['id'] for s in specs if s.get('care_reviewed')}
+    errs += engagement.errors(pack, {s['id']: ' '.join(IC.screen_text(s[pl]) for pl in ('tt', 'ig') if s.get(pl)) for s in specs}, {p.get('id') or p['media'] for p in pack['posts'] if p['media'] in care})
     if not pack.get('reserve'): errs += IT.spacing_errors(pack, st, ROOT)   # backups are spaced when used (tools/coverage.py)
     return errs
 
@@ -505,6 +515,11 @@ def build(pack, month):
             for pl in sorted(places.get(s_['id'], ())):
                 path = os.path.join(out, f"{s_['id']}-{pl}." + ('png' if pl == 'pin' else 'mp4'))
                 s_['_renders'][pl] = IC.pin(st, s_, path) if pl == 'pin' else IC.film(st, s_, pl, path)
+                if pl != 'pin':   # the finished film is measured before anything is published
+                    from illustrated.audio_qa import measure
+                    q = measure(path, film=True); s_['_renders'][pl]['audio'] = {k: q[k] for k in ('lufs', 'peak', 'phone', 'mono_loss', 'tail_down', 'seam')}
+                    if q['errors']: raise SystemExit(f"sound check failed for {s_['id']}-{pl}: {'; '.join(q['errors'])}")
+                    print(f"sound {s_['id']}-{pl}: {q['lufs']} LUFS, peak {q['peak']}, phone {q['phone']}, tail {q['tail_down']} dB down, seam {q['seam']}" + (f" (note: {'; '.join(q['warnings'])})" if q['warnings'] else ''))
     sil = os.path.join(out, '_silent')
     for v in pack['videos']:
         tl = json.load(open(os.path.join(sil, v['id'] + '.timeline.json')))
@@ -549,10 +564,15 @@ def schedule_and_preview(pack, month):
             else: item.update(kind='video', format='illustrated', placement=pl, url=f"{base}{p['media']}-{pl}.mp4",
                               thumbnail_ms=r.get('thumbnail_ms', 0), seconds=r.get('seconds', 13), track=sp['track'])
             from illustrated.checks import spec_verses
-            item.update(creative_version='painted-2', ai_generated=True, art_id=sp['art_id'], layout=sp[pl]['layout'], hook=sp[pl].get('hook') or sp[pl].get('title'), verses=spec_verses(sp, pl))
-            if pl != 'pin':
-                from illustrated import store as IS
-                item['family'] = IS.open_store().family(sp['track'])
+            from illustrated import store as IS, layouts as IL
+            from illustrated.checks import fields_of
+            from illustrated.timeline import spec_arts
+            st = IS.open_store(); arts = spec_arts(sp, pl); lk = [(st.comps.get(a) or {}) for a in arts]
+            item.update(creative_version=IL.VERSION, ai_generated=True, art_id=arts[0], layout=sp[pl]['layout'], hook=fields_of(sp[pl])[0].get('hook') or sp[pl].get('title'), verses=spec_verses(sp, pl))
+            if len(arts) > 1: item['arts'] = arts
+            # what the viewer saw, in plain words, so results can be read by it later (tools/ledger.py)
+            item.update(setting='/'.join(dict.fromkeys(c.get('place') or '?' for c in lk)), tone='/'.join(dict.fromkeys((c.get('look') or {}).get('tone') or '?' for c in lk)), color='/'.join(dict.fromkeys((c.get('look') or {}).get('hue') or '?' for c in lk)))
+            if pl != 'pin': item.update(family=st.family(sp['track']), music=(st.tracks.get(sp['track']) or {}).get('music'))
         elif p['media'] in lls:
             sp = lls[p['media']]; pl = sp['place']
             if pl == 'pin': item.update(kind='image', format='lamplight', placement=pl, url=f"{base}{p['media']}-pin.png")

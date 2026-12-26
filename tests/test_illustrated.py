@@ -63,7 +63,7 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(); self.st = make_store(os.path.join(self.tmp, 'store'))
         from illustrated import layouts as IL   # the fixture store has no real pictures or fonts
-        self._still, IL.still = IL.still, lambda *a: None
+        self._still, IL.still = IL.still, lambda *a: (None, None, dict(layout='room', id='fixture'))
         self._cfg = IS.config; self._env = os.environ.pop('WR_ART_STORE', None)
 
     def tearDown(self):
@@ -77,7 +77,7 @@ class Base(unittest.TestCase):
         os.environ['WR_ART_STORE'] = os.path.join(self.tmp, 'store')
 
     def pack(self, s, exp=('illus-test', 'daily'), when='2027-01-19T19:30:00-06:00'):
-        post = dict(id='2027-W03-tt-01', channel='tiktok', when=when, media=s['id'], purpose='save',
+        post = dict(id='2027-W03-tt-01', channel='tiktok', when=when, media=s['id'], purpose='save', objective='connect', cta='none', opening='scene', emotion='rest',
                     link=f'https://worshiproom.com/guides/{GUIDE}', caption=s['posts']['tt']['caption'], alt=s['posts']['tt']['alt'])
         if exp: post['experiment'] = {'name': exp[0], 'arm': exp[1]}
         return dict(pack='2027-W03', template=4, videos=[], images=[], posts=[post], illustrated=[s])

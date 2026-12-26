@@ -1,5 +1,5 @@
 {
  "note": "When the painted backup set (previews/reserve/) went live. coverage.py only uses a backup for a publish time at least veto_days (5) after this.",
- "visible_since": "2026-12-25T21:15:51+00:00",
- "items_rendered": "2026-12-25"
+ "visible_since": "2026-12-26T03:53:20+00:00",
+ "items_rendered": "2026-12-25 (evening, painted-3; Step replaces Reply in two backups)"
 }

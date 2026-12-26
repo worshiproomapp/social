@@ -66,9 +66,10 @@
      "theme",
      "job",
      "purpose",
-     "desired_response"
+     "desired_response",
+     "cta"
     ],
-    "rule": "Every week is two pairs. A pair is one Room and one Immersive Reel with the same theme, job, purpose and desired response, on different guides."
+    "rule": "Every week is two pairs. A pair is one Room and one Immersive Reel with the same theme, job, purpose and desired response, on different guides. Since 2026-12-25 (before the first post) the two halves also make the same kind of ask, or both make none."
    },
    "metrics": [
     "reach",
@@ -85,6 +86,95 @@
    },
    "decision": "Reach: 6+ Reels and 300+ reach per arm, median AND pooled reach 1.5x, still 1.5x without each arm's biggest Reel, ahead in 6+ of 8 pairs, watch seconds no more than 20% lower. Response: 300+ reach per arm, 10+ actions in the leader and 3+ in the other, 1.5x per 100 reached. Otherwise INSUFFICIENT EVIDENCE or NO CLEAR DIFFERENCE, said plainly. At the current median reach most blocks will be insufficient.",
    "review": "every Wednesday as counts; a verdict only at a block end"
+  },
+  {
+   "name": "tt-story",
+   "channel": "tiktok",
+   "status": "planned",
+   "registered": "2026-12-25 (owner's approval, with refinements)",
+   "starts_after": "ALL of: (1) the owner has approved at least the eight 18 s soundtracks the written films use (catalog/tracks.json in the art store); (2) the whole W03 pack passes tools/build.py --check; (3) plan_week.py shows no shortage for W03 to W10. The run that builds W03 (2027-01-13) sets status running and since = that date. If (1) is missing on Jan 13, build W03 as five regular posts, move start_week and every written date by one week, and tell the owner.",
+   "start_week": "2027-W03",
+   "seconds": 18,
+   "kind": "format comparison: one painting against a two- or three-painting story, same length",
+   "hypothesis": "A short story told across two or three paintings makes people send the film to someone, and stay longer, more than one painting with one prayer on the same theme.",
+   "arms": [
+    "immersive",
+    "story"
+   ],
+   "arm_names": {
+    "immersive": "one painting",
+    "story": "a story in two or three paintings"
+   },
+   "layout_arms": [
+    "immersive",
+    "story"
+   ],
+   "held_equal": "18 seconds in both arms. Full-screen painting, one type family, one level of sound, 7:30 PM Central. In every pair: theme, job, objective, feeling, desired response and kind of ask. Word counts within the same 50-word limit. Each arm gets two of each weekday (Tue to Fri).",
+   "differs": "The number of paintings and the turn between them. A story also needs more scenes to be true, so writing differs a little; that is part of the format.",
+   "outside": "The Sunday post (any layout, 13 s, no experiment tag). Never pooled with the test.",
+   "weekday_plan": {
+    "tz": "America/Chicago",
+    "time": "19:30",
+    "A": {
+     "story": [
+      "Tue",
+      "Thu"
+     ],
+     "immersive": [
+      "Wed",
+      "Fri"
+     ]
+    },
+    "B": {
+     "story": [
+      "Wed",
+      "Fri"
+     ],
+     "immersive": [
+      "Tue",
+      "Thu"
+     ]
+    },
+    "order": [
+     "A",
+     "B",
+     "A",
+     "B"
+    ],
+    "why": "Each arm gets two Tuesdays, two Wednesdays, two Thursdays and two Fridays. Every test post runs at 7:30 PM, night topics included."
+   },
+   "pairing": {
+    "fields": [
+     "theme",
+     "job",
+     "purpose",
+     "desired_response",
+     "objective",
+     "emotion",
+     "cta"
+    ],
+    "rule": "Every week is two pairs, one post per arm, matched on every field, with different guides."
+   },
+   "metrics": [
+    "shares per 100 reached (primary)",
+    "average watch seconds (co-primary guard; equal lengths, so seconds compare fairly)",
+    "comments and likes per 100 reached",
+    "reach"
+   ],
+   "not_measurable": "Buffer returns no saves, follows, completion, replays or retention curve for TikTok. They are unavailable, not zero. If the owner reads them in the app they are recorded as his reading, with the date.",
+   "reading": "Each film is read twice: day 3 (2 to 5 days old) and day 14 (12 to 17 days old), tools/readings.py. The verdict uses day 14. The last film (Feb 12) reaches day 14 on Feb 26.",
+   "decision": "PRELIMINARY LEAD for an arm only if all hold at day 14: 6+ films and 300+ reach per arm; 10+ shares in the leading arm and 5+ more than the other; shares per 100 at least 1.5x, still 1.5x and still 5+ shares without the leader's best film; and median watch seconds no more than 10% lower. If shares are too few, a separate WATCH SIGNAL is reported when one arm's median watch is 1.25x or more and it is ahead in 6+ of 8 pairs: a reason to repeat the test, never a win. Otherwise INSUFFICIENT EVIDENCE or NO CLEAR DIFFERENCE, said plainly.",
+   "expected_power": "Simulated 2026-12-25 on our own uneven TikTok numbers (17 posts, 9 shares in all): with two identical formats the rule names a false leader about 1 time in 10; a format that truly doubles shares is named about 1 time in 5, one that triples them about 1 in 3. Most likely outcome: INSUFFICIENT on shares, with a readable difference in watch seconds. The test is worth running for the watch time and the craft; a formal share winner in four weeks is unlikely at today's reach.",
+   "next_step": {
+    "lead": "repeat with 8 new pairs before adopting; until then keep 2 and 2",
+    "watch_signal": "repeat once with stronger openings in both arms",
+    "insufficient": "keep one story a week because it is good craft, say it is unproven, and put the next test on the opening line, where watch seconds can answer"
+   },
+   "baseline": {
+    "read": "2026-12-25",
+    "tiktok": "15 posts since Dec 1 (old looks): median reach 94, 1,633 reached in all, 8 shares (0.5 per 100), median average watch 2.45 s"
+   },
+   "review": "every Wednesday as counts; verdict in the 2027-03-03 report"
   },
   {
    "name": "tt-system",

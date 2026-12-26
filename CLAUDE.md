@@ -26,8 +26,9 @@ and Buffer fetches it from there. Use American spelling in everything.
 
 - Every post on every channel is an approved original painting with Worship Room's own words, in one of four layouts:
   **Room** (the painting in a framed arch), **Immersive** (the painting fills the screen), **Daily** (the painting above a quiet
-  reading field) and **Pinterest editorial** (the painting above one complete useful page). Renderer: `tools/illustrated/layouts.py`,
-  `creative_version` `painted-2`. The quality benchmarks are the Daily Hub paintings and Collection 2.0.
+  reading field) and **Pinterest editorial** (the painting above one complete useful page), or in a **story** (two or three full-screen
+  paintings, `tt-story` only). Renderer: `tools/illustrated/layouts.py`, `creative_version` `painted-3`: words are a still layer above the
+  moving picture, the lightest readable shade is chosen by measurement, and the sound loops without a fade. The quality benchmarks are the Daily Hub paintings and Collection 2.0.
 - The two earlier looks (the star-field cards and the procedurally drawn window scenes) are retired with **no exception**. The code for
   them stays only so old posts can be read; `tools/build.py --check` and `tools/reconcile.py` refuse them on every channel from
   2026-12-26, including from the backup set, recovery and old schedules. Never work around that refusal.
@@ -38,6 +39,8 @@ and Buffer fetches it from there. Use American spelling in everything.
 - The art lives in the PRIVATE store `worshiproomapp/social-art` (masters, music, register, crops, ready-written posts). Masters never
   enter this repository; only finished renders of posts go to `media/`. No other generated imagery, no stock art, synthetic
   presenters, testimonials, voice imitation or imitation of protected work.
+- **Rest and companions:** `rest` in the register or in `catalog/tracks.json` is reversible and applies to new posts only. Companion paintings
+  (one place at two hours) share one 35-day rest; The First Shop Open appears only in a story with The Last Shop Open.
 - Holds and restrictions in the register stand: Feed is held; Toast on Tuesdays (Central) only; seasonal and care rules as written.
 
 ## Cadence (numbers in `content/cadence.json`)
@@ -47,7 +50,7 @@ Buffer Free allows 10 queued posts per channel. Packs are built every Wednesday 
 
 | Channel | Per week | Layouts | Days and time (America/Chicago) |
 |---|---|---|---|
-| TikTok | 5 | Room, Immersive, Daily, rotating | Tue Wed Thu Fri Sun, 7:30 PM (sleep and night topics 9:00 PM) |
+| TikTok | 5 | Room, Immersive, Daily, rotating; in W03 to W06 `tt-story` (2 stories + 2 single paintings, 18 s, Tue to Fri 7:30 PM) + 1 regular on Sunday | Tue Wed Thu Fri Sun, 7:30 PM (sleep and night topics 9:00 PM) |
 | Instagram | 4 Reels | 2 Room + 2 Immersive (`ig-layout`); Daily only as a backup or outside the test | Tue Wed Thu Sat, 12:00 PM |
 | Pinterest | 5 | Pinterest editorial, each to a different guide | Mon Wed Thu Fri Sun, 8:00 PM |
 
@@ -69,9 +72,11 @@ Naming: pack id = ISO week, e.g. `2027-W02`: `content/packs/2027-W02.json` (`"pa
 ## Strategy and measurement (read before writing a pack)
 
 - `content/playbook.md`: the writing standard and QA. `content/illustrated.md`: spec fields, eligibility, disclosure, rights.
+- `content/engagement.md`: one objective and at most one ask per post. `content/measurement.md`: what is available, day-3 and day-14 readings.
 - `content/improvement.md`: the weekly loop (look, learn, search, try, recommend) and what the run decides alone.
 - `content/strategy.md`: purposes, funnel, UTM, pillars. `content/insights.md`: dated observations with denominators.
-- `content/experiments.json`: the registry. Running: `ig-layout`. Only `tools/analyze.py` verdicts change strategy, and a PRELIMINARY
+- `content/experiments.json`: the registry. Running: `ig-layout`. Planned: `tt-story`
+  (the W03 build starts it if its `starts_after` conditions hold). Only `tools/analyze.py` verdicts change strategy, and a PRELIMINARY
   finding is adopted only after a replication agrees. Retired tests keep their results and are never reopened or pooled.
 - `metrics/ledger.csv`, `ops/implementation-log.md`, `content/guides-text/<slug>.txt` (guide wording).
 
@@ -89,16 +94,20 @@ applies); say why in the log if you do. Write the words for that painting: the p
   optional `verse` {text, ref}. `|` forces a line break. At most 34 words on screen. Words that don't fit are an error: cut words.
 - `pin` block: `layout: "pin"`, `label`, `title` + `title_em`, `rows`: `["p", text]` (Scripture or the guide's words), `["v", verse, explanation]`,
   `["ref", "Psalm 23:4"]`, `["t", label, cell, cell]`, `["tip", our own line]`; `verify` for a passage without a `ref` row; `ah` sets the art height.
+- `story` block (`tt-story`): `seconds: 18`, `scenes`: two or three of {`art_id`, `label`, `hook`, `hook_em`, `body`, `body_kind`, `close`, `until`}. `seconds: 18` on
+  a single film too; it needs an 18 s track.
 - TikTok and Instagram never share a file, a hook or a caption.
-- Posts: `id`, `channel`, `when`, `when_label`, `media` (spec id), `purpose` (`discover`, `save`, `visit`), `desired_response`, `link` (one guide
-  from `content/guides.json`), `series`; in `ig-layout` also `experiment` {name, arm} with arm = layout, `pair`, `theme`, `job`.
+- Posts: `id`, `channel`, `when`, `when_label`, `media` (spec id), `purpose` (`discover`, `save`, `visit`), `desired_response`, `objective`, `cta` (+ `cta_text`),
+  `opening`, `emotion`, `link` (one guide from `content/guides.json`), `series`; in `ig-layout` also `experiment` {name, arm} with arm = layout, `pair`, `theme`, `job`.
 - Words follow `content/playbook.md`: one person in one moment, something whole to keep, a varied opening, at most one ask, no guilt, no
   bait, no filler, few hashtags (3-4), and no closing formula repeated from the last two weeks on that channel.
 - Captions: open inside the moment; "from Worship Room:" plus the guide path. Pinterest: a keyword title, a description that ends
   "Illustration made with AI.", literal alt text, and a board: "Prayers", "Bible Verses for Hard Days" or "Bible Study & Reading Plans".
 - Topics rotate across anxiety and peace, loneliness, hope and strength, God's love, prayer how-tos, Bible reading, Psalms 23 and 91,
   Jeremiah 29:11, and the season. Grief and healing need a care review and are never chosen automatically.
-- **Music:** the planner varies the kind of sound and rests each melody family 10 days. Use only tracks in the store's register whose
+- **Music:** the planner varies the lead instrument and rests each melody family 10 days. A track is usable only when `store.track_blocked()`
+  returns nothing: rights cleared, owner approved, not resting, sound check passed (`tools/illustrated/audio_qa.py`). New and repaired tracks wait for
+  the owner's ear; his answer is recorded with `tools/illustrated/approve_audio.py`, never assumed. Use only tracks in the store's register whose
   `soundtrack.rights` or original record clears them; pass any credit into the caption (the check requires it). Never download, license or
   connect a library on your own. Nobody here can hear: report measured loudness, peaks and loop ends, never "sounds good".
 
@@ -115,19 +124,21 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
 2. `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run holds it: stop and report nothing.
 3. Buffer: `get_account`; `list_channels`; `list_posts` scheduled AND sent since last Monday → `ops/buffer-<date>.json` (not committed).
    `list_posts` with `includeMetrics` (sent, last 8 weeks) → `metrics/<date>.json`; `python3 tools/ledger.py metrics/<date>.json`;
+   `python3 tools/weekly.py ops/buffer-<date>.json --out content/reports/<date>-facts.md` (published, next, this week against before);
    `python3 tools/analyze.py metrics/<date>.json --out content/reports/<date>.md`. The report opens with the Wednesday brief
    (`content/improvement.md`), written once the pack is built, and its "Creative read" is your own: look at each new post at phone size next
    to its numbers. **What we saw** (counts), **What we think** (lines start "Hypothesis:" and name the posts), **What we'll try next** (goes into
    both arms). Never say a layout is winning unless the verdict line does. First Wednesday of a month: also `content/reports/<YYYY-MM>-review.md`.
-4. `python3 tools/illustrated/plan_week.py <pack>` BEFORE writing the pack file. Copy posts marked `written` from the store's `specs/ig-layout.json` (both the specs and
-   the posts; W02 may be improved in both halves of a pair). Write the rest. Instagram: two matched pairs, each one Room and one Immersive
+4. `python3 tools/illustrated/plan_week.py <pack>` BEFORE writing the pack file. Copy posts marked `written` from the store's `specs/` (`ig-layout.json`, `written.json`,
+   `tt-story.json`: both the specs and the posts, exactly; W02 may be improved in both halves of a pair). W01 is complete there. On Jan 13 (W03)
+   check `tt-story`'s `starts_after`; if it holds, set it `running` with `since`, else follow its fallback. Write the rest. Instagram: two matched pairs, each one Room and one Immersive
    Reel with the same theme, job, purpose and desired response on different guides, on the plan's weekdays; briefs for W03 and W04 are in the
    same file, later pairs are yours. Write `content/packs/<pack>.json`; `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
    A slot the plan marks `backup`: leave it for step 9. A slot marked `shortage`: leave it open, name it in `"short"`, report it.
    Every guide you link must open: fetch each `https://worshiproom.com/guides/<slug>` once (WebFetch or the browser; if neither can reach it, say
    "links not checked"; try each once, never wait on a permission nobody can answer).
 5. `python3 tools/build.py content/packs/<pack>.json` renders `media/<pack>/`, `previews/<pack>/`, the schedules and `build/<pack>/schedule.json`
-   (seconds per video).
+   (seconds per video), measures the sound of every film and stops on a fade, silence, clipping, a click, or a film a phone can't play.
 6. QA (`content/playbook.md`): Read every pin; pull frames at 0 s, midpoint and the last frame of every video, at 360 px wide and at the Instagram
    3:4 grid crop. Is the painting clear, the subject uncovered, every word easy to read, the week varied side by side? Then the craft review.
    Measure loudness (about -18.5 LUFS, peaks under -1.5 dBFS) and that first and last frames match. Fix and rebuild anything off.
@@ -162,12 +173,18 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
 
 Thursday 1:17 PM CT. Read-only unless something is wrong:
 1. Clone, `tools/lock.py acquire recovery-<date>` (exit 2 = a run is active: stop).
-2. `list_posts` → `python3 tools/coverage.py ... --plan` for this week and next.
+2. `list_posts` → `python3 tools/coverage.py ... --plan` for this week and next. Also `list_posts` with `includeMetrics` (sent, last 21 days) →
+   `metrics/<date>.json` → `python3 tools/ledger.py metrics/<date>.json --snapshot-at <now, ISO UTC>` (a reading, not a repair: commit it, don't mention it).
 3. Next week's pack exists but isn't fully scheduled: run step 8 for it with its write log (no store needed). The window is measured from its
    `preview_live_at`; reconcile moves or holds anything inside it. Ambiguous writes are created only once reconcile confirms they don't exist.
 4. No pack for next week: run Weekly run steps 1-8 for posts dated 5+ days out.
 5. Then step 9: painted backups, then flagged open slots. Nothing else may fill a slot.
 6. Release the lock. Notify only if it repaired something, or could not.
+
+## Metrics snapshot (the third scheduled task: Monday and Saturday)
+
+Read-only in Buffer, about two minutes: `list_posts` (sent, last 21 days, `includeMetrics`) → `metrics/<date>.json` → `tools/ledger.py` with
+`--snapshot-at <now>` → commit, push. If another run holds the lock, wait ten minutes once, then stop. No message unless it fails twice running.
 
 ## Research (an ongoing duty)
 

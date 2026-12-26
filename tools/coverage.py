@@ -74,7 +74,7 @@ def art_dates():
         for p in json.load(open(f)):
             if p.get('pulled'): continue
             vs = verse_set(p)
-            if p.get('art_id') or vs: out.append((p['channel'], p.get('art_id'), None if p['channel'] == 'pinterest' else p.get('family') or p.get('track'), local(p['when']), vs))
+            if p.get('art_id') or vs: out.append((p['channel'], p.get('arts') or p.get('art_id'), None if p['channel'] == 'pinterest' else p.get('family') or p.get('track'), local(p['when']), vs))
     return out
 
 
@@ -85,7 +85,7 @@ def blocked(r, ch, s, uses):
     for u in uses:
         c, art, fam, d = u[:4]; gap = abs((d - s).total_seconds()) / 86400
         if mine and len(u) > 4 and mine & u[4] and gap < 42: return f"its passage is used {d.date()} on {c}"
-        if art and art == r.get('art_id') and gap < (35 if c == ch else 5): return f"painting {art} is used {d.date()} on {c}"
+        if art and r.get('art_id') in (art if isinstance(art, list) else [art]) and gap < (35 if c == ch else 5): return f"painting {r['art_id']} is used {d.date()} on {c}"
         if c == ch and fam and ch != 'pinterest' and fam in (r.get('family'), r.get('track')) and gap < 10: return f"its melody is used {d.date()}"
     return None
 

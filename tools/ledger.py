@@ -9,9 +9,10 @@ then, so nothing is ever labeled a "day 3" or "day 30" figure unless it was actu
   snapshot_at   when we saved the snapshot (the file's --snapshot-at, else the date in its name at 00:00 UTC)
   age_days      measured_at - sent_at, in days (one decimal)
 A metric Buffer did not return is left empty (missing), never written as 0. Rows are deduplicated on
-(buffer_id, measured_at), so re-running on the same snapshot adds nothing.
+(buffer_id, measured_at), so re-running on the same snapshot adds nothing. Each row also carries what the viewer saw (TRAITS).
 """
 import csv, datetime as dt, glob, json, os, sys
+from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from reconcile import nodes_from, assets_of
@@ -19,8 +20,9 @@ from reconcile import nodes_from, assets_of
 OUT = os.path.join(ROOT, 'metrics', 'ledger.csv')
 METRICS = ['reach', 'views', 'impressions', 'averageTimeWatched', 'totalTimeWatched', 'reactions', 'comments', 'shares', 'saves',
            'follows', 'clicks', 'engagementRate']
+TRAITS = ['objective', 'cta', 'opening', 'emotion', 'theme', 'job', 'layout', 'art', 'setting', 'tone', 'color', 'track', 'music', 'hook', 'weekday', 'hour']   # what the viewer saw, from the schedule
 COLS = ['measured_at', 'snapshot_at', 'age_days', 'buffer_id', 'post_id', 'channel', 'kind', 'format', 'placement', 'guide', 'seconds',
-        'experiment', 'arm', 'sent_at'] + METRICS
+        'experiment', 'arm', 'sent_at'] + METRICS + TRAITS
 
 
 def schedule_index():
@@ -34,12 +36,29 @@ def schedule_index():
     return by_bid, by_asset
 
 
+def traits(p, sent):
+    t = ts(sent).astimezone(ZoneInfo('America/Chicago'))
+    d = {k: p.get(k) or '' for k in TRAITS}; d.update(art='+'.join(p.get('arts') or [p['art_id']]) if p.get('art_id') else '', weekday=t.strftime('%a'), hour=t.hour)
+    return {k: ' '.join(str(v).replace('|', ' ').split()) for k, v in d.items()}
+
+
+def upgrade(by_bid):
+    """Add the descriptive columns to an older ledger once. Measurements are never changed."""
+    if not os.path.exists(OUT): return
+    with open(OUT) as f: rd = csv.DictReader(f); rows = list(rd); have = rd.fieldnames
+    if have == COLS: return
+    for r in rows: r.update({k: v for k, v in traits(by_bid.get(r['buffer_id']) or {}, r['sent_at']).items() if not r.get(k)})
+    with open(OUT, 'w', newline='') as f: w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(rows)
+    print('ledger: descriptive columns added to', len(rows), 'rows')
+
+
 def ts(s):
     return dt.datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone(dt.timezone.utc)
 
 
 def append(snapshot, snapshot_at):
     by_bid, by_asset = schedule_index()
+    upgrade(by_bid)
     seen = set()
     if os.path.exists(OUT):
         for r in csv.DictReader(open(OUT)): seen.add((r['buffer_id'], r['measured_at']))
@@ -58,7 +77,7 @@ def append(snapshot, snapshot_at):
                'format': p.get('format', 'classic' if p.get('kind') == 'video' else ''), 'placement': p.get('placement', ''),
                'guide': p.get('guide', ''), 'seconds': p.get('seconds', ''), 'experiment': x.get('name', ''), 'arm': x.get('arm', ''), 'sent_at': sent}
         for k in METRICS: row[k] = '' if m.get(k) is None else m[k]
-        rows.append(row)
+        row.update(traits(p, sent)); rows.append(row)
     new = not os.path.exists(OUT)
     with open(OUT, 'a', newline='') as f:
         w = csv.DictWriter(f, fieldnames=COLS)
