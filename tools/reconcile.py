@@ -38,7 +38,8 @@ Output (JSON on stdout) and exit code:
   duplicates   pack post id -> extra Buffer ids, only when every copy matched on strong evidence: delete the extras
   suspect      pack post id -> Buffer ids that look like copies on weak evidence only: reported, never deleted
   retired      pack posts in a retired look (galaxy, drawn scenes) dated after the switch: never created, by any run
-  exit 0 = consistent, 3 = deletable duplicates (resolve before creating anything)
+  blocked      why nothing may be created at all (no preview_live_at in the write log)
+  exit 0 = consistent, 3 = deletable duplicates (resolve before creating anything), 6 = blocked
 """
 import datetime as dt, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -97,12 +98,14 @@ def minute(iso):
     return t(iso).strftime('%Y-%m-%dT%H:%M')
 
 
-def reconcile(items, nodes, writes=None, now=None, cadence=None):
+def reconcile(items, nodes, writes=None, now=None, cadence=None, need_window=False):
     writes = writes or {}
     log = writes.get('intents', {})
     by_id = {n['id']: n for n in nodes}
     out = {'matched': {}, 'to_create': [], 'moved': {}, 'window': [], 'ambiguous': {}, 'held': [], 'duplicates': {}, 'suspect': {}, 'retired': []}
-    live = [it for it in items if not it.get('pulled')]
+    # an id in the write log is a recorded id too: a run may have died before copying it into the schedule
+    items = [dict(it, buffer_id=log[it['id']]['buffer_id']) if not it.get('buffer_id') and (log.get(it['id']) or {}).get('buffer_id') else it for it in items]
+    live = [dict(it) for it in items if not it.get('pulled')]
 
     # caption ownership: a full caption counts as identity only when one pack post and one Buffer post (per channel) hold it
     cap_items, cap_nodes = {}, {}
@@ -139,7 +142,7 @@ def reconcile(items, nodes, writes=None, now=None, cadence=None):
             if n.get('dueAt') and minute(n['dueAt']) != minute(it['when']):
                 out['moved'][it['id']] = {'from': it['when'], 'to': n['dueAt'], 'why': 'Buffer holds a different time (owner or Buffer moved it); recorded, never moved back'}
             continue
-        if it.get('buffer_id'):
+        if it.get('buffer_id') or (log.get(it['id']) or {}).get('stage') == 'created':   # it existed once; the owner may have pulled it
             out['held'].append(it['id']); continue
         # weak signals: unclaimed posts on this channel that might be this one
         weak = []
@@ -174,6 +177,8 @@ def reconcile(items, nodes, writes=None, now=None, cadence=None):
 
     # review window, measured from when the previews were actually live
     pl = writes.get('preview_live_at')
+    if need_window and not pl and out['to_create']:
+        out['blocked'] = 'the write log has no preview_live_at, so the five-day review window cannot be checked: set it, then run again'; out['to_create'] = []
     if pl and out['to_create']:
         cad = cadence or json.load(open(os.path.join(ROOT, 'content', 'cadence.json')))
         earliest = t(pl) + dt.timedelta(days=cad.get('veto_days', 5))
@@ -184,7 +189,8 @@ def reconcile(items, nodes, writes=None, now=None, cadence=None):
             slot = next_slot(it, live, nodes, cad, earliest)
             if slot:
                 out['moved'][iid] = {'from': it['when'], 'to': slot, 'why': f'review window: previews live {pl}, earliest {earliest.isoformat(timespec="minutes")}'}
-                keep.append(iid)
+                if it.get('experiment'): out['moved'][iid]['leaves_test'] = f"{it['experiment']['name']}: its weekday changed, so it is created without the test tag and its pair is not read"
+                it['when'] = slot; keep.append(iid)   # the next moved post must see this day as taken
             else:
                 out['window'].append(iid)
         out['to_create'] = keep
@@ -225,7 +231,10 @@ def record(sched_path, result):
         m = result['matched'].get(it['id'])
         if m and not it.get('buffer_id'): it['buffer_id'] = m['buffer_id']
         mv = result['moved'].get(it['id'])
-        if mv and m: it['buffer_when'] = mv['to']
+        if mv and m:
+            it['buffer_when'] = mv['to']
+            if it.get('experiment') and dt.datetime.fromisoformat(it['when']).date() != t(mv['to']).astimezone(__import__('zoneinfo').ZoneInfo('America/Chicago')).date():
+                it['left_test'] = it.pop('experiment'); it['fallback'] = 'published on another day than its test slot, so it is not read in the test'
     json.dump(items, open(sched_path, 'w'), indent=1, ensure_ascii=False)
 
 
@@ -258,8 +267,9 @@ if __name__ == '__main__':
             for k in ('buffer_id', 'pulled'):
                 if rec.get(it['id'], {}).get(k): it[k] = rec[it['id']][k]
     writes = json.load(open(wp)) if wp and os.path.exists(wp) else {}
-    res = reconcile(items, nodes, writes, now)
+    res = reconcile(items, nodes, writes, now, need_window=bool(wp) and 'reserve-used' not in wp)
     if sp: record(sp, res)
     if wp: note_absence(wp, res, now)
     print(json.dumps(res, indent=1))
-    sys.exit(3 if res['duplicates'] else 0)
+    if res.get('blocked'): print(res['blocked'], file=sys.stderr)
+    sys.exit(3 if res['duplicates'] else 6 if res.get('blocked') else 0)

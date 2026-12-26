@@ -112,7 +112,7 @@ class Store:
 
     def damaged(self):
         """Paintings whose master or soundtrack is missing or altered: the planner skips them instead of stopping the week."""
-        return {k for k in self.register if self.verify([k])}
+        return {k for k in [*self.register, *self.sound.get('tracks', {})] if self.verify([k])}
 
     def approved(self, art_id):
         """A painting is usable in a live post only after BOTH reviews pass (the owner's is per image, by his rule)."""

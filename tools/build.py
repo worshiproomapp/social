@@ -452,8 +452,8 @@ def check(pack):
         if len(re.findall(r'#\w+', p['caption'])) > 5: errs.append(f'{tag}: more than 5 hashtags')
         for field in ('caption', 'alt', 'title'):
             t = p.get(field, '')
-            for q in re.findall(r'“([^”]+)”', t):
-                if len(q.split()) >= 6 and norm(q).rstrip('….,;: ') not in norm(allsrc):   # a partial quotation may close with its own punctuation
+            for q, after in re.findall(r'[“"]([^“”"]+)[”"](.{0,40})', t, re.S):
+                if (len(q.split()) >= 6 or re.match(r'[\s(,.]*(?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)? \d+:\d+', after)) and norm(q).rstrip('….,;: ') not in norm(allsrc):   # a partial quotation may close with its own punctuation
                     errs.append(f'{tag}: quoted text in {field} not found in this pack\'s WEB passages: “{q[:60]}…”')
             for rx, why, cs in BANNED:
                 if re.search(rx, t, 0 if cs else re.I): errs.append(f'{tag}: {field} breaks rule: {why}')

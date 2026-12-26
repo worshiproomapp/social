@@ -41,6 +41,6 @@ if __name__ == '__main__':
     p = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('WR_ART_STORE')
     if not p: raise SystemExit('no store path (argument or WR_ART_STORE)')
     errs, n, ok, held = verify(p)
-    print(f'art store: {"FAILED " if errs else ""}verified {n - len([e for e in errs if "SHA256SUMS" not in e])}/{n} files; {ok} approved, {held} held')
+    print(f'art store: {"FAILED " if errs else ""}verified {n - len([e for e in errs if e.startswith(("checksum mismatch", "missing "))])}/{n} files; {ok} approved, {held} held')
     for e in errs[:20]: print('  -', e)
     sys.exit(1 if errs else 0)

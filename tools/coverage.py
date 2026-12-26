@@ -90,11 +90,34 @@ def blocked(r, ch, s, uses):
     return None
 
 
+def open_creates(nodes):
+    """Posts whose create was sent and never answered: they may exist, so their slot is taken until reconcile settles it."""
+    from reconcile import reconcile as rec
+    out = []
+    for f in glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.writes.json')):
+        with open(f) as h: w = json.load(h)
+        sp = f.replace('.writes.json', '.json')
+        if not any(e.get('stage') == 'create-sent' for e in w.get('intents', {}).values()) or not os.path.exists(sp): continue
+        with open(sp) as h: items = json.load(h)
+        amb = rec(items, nodes, w)['ambiguous']
+        out += [{'id': 'open-' + i['id'], 'channelService': i['channel'], 'status': 'unconfirmed', 'dueAt': i['when'], 'text': i['caption']} for i in items if i['id'] in amb]
+    return out
+
+
+def looks_empty(nodes, now):
+    """An empty or partial listing must never look like an empty queue."""
+    have = {n['id'] for n in nodes}; want = set()
+    for f in glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
+        if f.endswith('.writes.json') or os.path.basename(f) == 'reserve.json': continue
+        with open(f) as h: want |= {p['buffer_id'] for p in json.load(h) if p.get('buffer_id') and not p.get('pulled') and local(p['when']) > now}
+    return len(want) >= 3 and not (want & have)
+
+
 def analyze(nodes, now, plan=False):
     weeks, proposals, shortages = [], [], []
     uses = art_dates()
     this = week_start(now)
-    posts = [n for n in nodes if n.get('status') in ('scheduled', 'sent', 'sending') and n.get('dueAt')]
+    posts = [n for n in nodes if n.get('status') in ('scheduled', 'sent', 'sending') and n.get('dueAt')] + open_creates(nodes)
     queued = {ch: sum(1 for n in posts if n['channelService'] == ch and n['status'] == 'scheduled') for ch in CAD['channels']}
     state_p = os.path.join(ROOT, 'ops', 'reserve-state.json')
     state = json.load(open(state_p)) if os.path.exists(state_p) else {'visible_since': None}
@@ -120,7 +143,8 @@ def analyze(nodes, now, plan=False):
             hh, mm = map(int, c['time'].split(':'))
             slots = [d.replace(hour=hh, minute=mm) for d in free if d.replace(hour=hh, minute=mm) >= now + dt.timedelta(hours=24)]
             # prefer the free day farthest from that channel's other posts
-            slots.sort(key=lambda s: -min([abs((s - d).total_seconds()) for d in days] or [1e9]))
+            on = {'instagram': (1, 2, 3, 5), 'tiktok': (1, 2, 3, 4, 6)}.get(ch, range(7))   # the channel's usual days first
+            slots.sort(key=lambda s: (s.weekday() not in on, -min([abs((s - d).total_seconds()) for d in days] or [1e9])))
             vis = dt.datetime.fromisoformat(state['visible_since']).astimezone(TZ) if state.get('visible_since') else None
             why = {}
             for s in slots:
@@ -142,7 +166,7 @@ def analyze(nodes, now, plan=False):
                     break
             for s in [x for x in slots if x in why][:gap]:
                 shortages.append({'channel': ch, 'when': s.isoformat(), 'why': why[s], 'status': 'open for review: needs a new painted post, never an old look'})
-            if gap > len([x for x in slots if x in why]): shortages.append({'channel': ch, 'when': None, 'why': f"{gap} missing and not enough free days 24+ hours away this week", 'status': 'open for review'})
+            if gap > len([x for x in slots if x in why]): shortages.append({'channel': ch, 'when': None, 'why': f"{gap} missing and " + ('the Buffer queue is full (10)' if queued[ch] >= CAD['buffer_queue_cap'] else 'not enough free days 24+ hours away this week'), 'status': 'open for review'})
     return {'now': now.isoformat(), 'queued': queued, 'weeks': weeks, 'plan': proposals, 'shortages': shortages}
 
 
@@ -154,6 +178,7 @@ if __name__ == '__main__':
         args = [a for a in args if a != sys.argv[sys.argv.index('--now') + 1]]
     nodes = []
     for p in args: nodes += nodes_from(p)
+    if looks_empty(nodes, now): raise SystemExit('the listing holds none of the posts we know are scheduled: list again, nothing was planned')
     res = analyze(nodes, now, '--plan' in sys.argv)
     print(json.dumps(res, indent=1))
     sys.exit(5 if res['shortages'] else 4 if any(w['short_by'] for w in res['weeks']) else 0)

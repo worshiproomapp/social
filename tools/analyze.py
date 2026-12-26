@@ -26,9 +26,11 @@ def _utc(s):
 
 def load_schedule():
     idx = {}
-    for f in glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
+    for f in sorted(glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json'))):
         if f.endswith('.writes.json'): continue  # write logs (CLAUDE.md step 8) are not schedules
         for p in json.load(open(f)):
+            if p.get('pulled'): continue
+            if p.get('buffer_id'): idx[p['buffer_id']] = p
             urls = [p['url']] if p.get('url') else [i['url'] for i in p.get('images', [])]
             for u in urls: idx[(p['channel'], os.path.basename(u))] = p
             # Buffer re-hosts TikTok videos under its own URL, so also index by channel + scheduled time
@@ -52,7 +54,7 @@ def rows(nodes, now):
         n = n.get('node', n)
         ch = n.get('channelService')
         src = [a.get('source', '') for a in n.get('assets') or []]
-        p = next((sched[(ch, os.path.basename(s))] for s in src if (ch, os.path.basename(s)) in sched), None)
+        p = sched.get(n['id']) or next((sched[(ch, os.path.basename(s))] for s in src if (ch, os.path.basename(s)) in sched), None)
         if p is None and n.get('dueAt'): p = sched.get((ch, _utc(n['dueAt'])), {})
         p = p or {}
         sent = dt.datetime.fromisoformat((n.get('sentAt') or n['dueAt']).replace('Z', '+00:00'))
@@ -63,6 +65,7 @@ def rows(nodes, now):
                         arm=(p.get('experiment') or {}).get('arm'), pair=p.get('pair'), theme=p.get('theme'), job=p.get('job'), exp=(p.get('experiment') or {}).get('name'),
                         sent=sent.date().isoformat(), age=round(age, 1), early=age < TOO_EARLY.get(ch, 3),
                         denom=denom or 0, saves=metric(n, 'saves') or 0, shares=metric(n, 'shares') or 0,
+                        na={k for k, m in (('saves', ('saves',)), ('shares', ('shares',)), ('comments', ('comments',)), ('likes', ('reactions', 'likes'))) if metric(n, *m) is None},
                         comments=metric(n, 'comments') or 0, likes=metric(n, 'reactions', 'likes') or 0,
                         clicks=metric(n, 'outboundClicks', 'linkClicks') , closeups=metric(n, 'clicks') if ch == 'pinterest' else None,
                         follows=metric(n, 'follows'), watch=metric(n, 'averageTimeWatched', 'averageWatchTime', 'avgWatchTime'), seconds=p.get('seconds')))
@@ -295,7 +298,7 @@ def report(rs):
         den = 'impressions' if ch == 'pinterest' else 'reach'
         L += [f"## {ch.title()}: {len(cr)} posts ({len(ready)} old enough to judge)", '']
         for r in sorted(cr, key=lambda r: r['sent']):
-            bits = [f"{r['denom']} {den}", f"saves {r['saves']}", f"shares {r['shares']}", f"comments {r['comments']}", f"likes {r['likes']}"]
+            bits = [f"{r['denom']} {den}"] + [f"{k} {'n/a' if k in r.get('na', ()) else r[k]}" for k in ('saves', 'shares', 'comments', 'likes')] if len(r.get('na', ())) < 4 else ['no numbers from Buffer yet']
             if r['closeups'] is not None: bits.append(f"pin clicks {r['closeups']} (closeups, not site visits)")
             if r['clicks'] is not None: bits.append(f"outbound clicks {r['clicks']}")
             if r['follows'] is not None: bits.append(f"follows {r['follows']}")
@@ -306,10 +309,10 @@ def report(rs):
         L.append('')
         if ready:
             tot = sum(r['denom'] for r in ready)
-            L += [f"Totals (judgeable posts): {fmt(sum(r['saves'] for r in ready), tot, 'saves')}; "
-                  f"{fmt(sum(r['shares'] for r in ready), tot, 'shares')}; {fmt(sum(r['comments'] for r in ready), tot, 'comments')}", '']
+            given = lambda k: [r for r in ready if k not in r.get('na', ())]   # a metric this network never returns is n/a, not 0
+            L += ['Totals (judgeable posts): ' + '; '.join(fmt(sum(r[k] for r in given(k)), sum(r['denom'] for r in given(k)), k) if given(k) else f'{k} n/a' for k in ('saves', 'shares', 'comments')), '']
             for key in ('kind', 'purpose', 'topic') + (('job',) if any(r.get('job') for r in ready) else ()):
-                for num, label in (('saves', 'saves'), ('shares', 'shares')):
+                for num, label in [(k, k) for k in ('saves', 'shares') if given(k)]:
                     L += compare(ready, key, num, label)
             for exp in sorted({r['exp'] for r in ready if r['exp']}):
                 er = [r for r in ready if r['exp'] == exp]
@@ -319,7 +322,7 @@ def report(rs):
                     L += system_decision(er, exp)
                     L += story_decision(er, exp)
                     fr = first_reads(); L += rotation_blocks(er, exp, fr) or pair_decision(er, exp, fr)
-                for num, label in (('saves', 'saves'), ('shares', 'shares')):
+                for num, label in [(k, k) for k in ('saves', 'shares') if given(k)]:
                     L += compare(er, 'arm', num, label)
             L.append('')
     if any(r['exp'] in PAIR_RULES for r in rs):

@@ -59,7 +59,7 @@ def facts(nodes, now, rows=None):
         act = lambda p: sum(p['day'][3][m] or 0 for m in ('likes', 'comments', 'shares', 'saves')); ps.sort(key=lambda p: (act(p), p['day'][3]['reach']))
         for w, p in (('best', ps[-1]), ('worst', ps[0])): x = p['day'][3]; L.append(f"- {ch} {w}: {p['id']}{(' "' + p['meta']['hook'] + '"') if p['meta'].get('hook') else ''}, {act(p):.0f} responses from {x['reach']:.0f} reached, {f(x['shares'])} shares, {f(x['watch'], 1)} s watched")
     talk = [p for p in R.values() if ago(p) < 14 and any((d.get('comments') or 0) or (d.get('shares') or 0) for d in p['day'].values())]
-    L += ['', '## People who did more than like it (14 days)', ''] + ([f"- {p['channel']}, {p['id']}: " + ', '.join(f"{int(max(d.get(m) or 0 for d in p['day'].values()))} {m}" for m in ('comments', 'shares', 'saves')) for p in talk] or ['- none read yet'])
+    L += ['', '## People who did more than like it (14 days)', ''] + ([f"- {p['channel']}, {p['id']}: " + ', '.join(f"{'n/a' if all(d.get(m) is None for d in p['day'].values()) else int(max(d.get(m) or 0 for d in p['day'].values()))} {m}" for m in ('comments', 'shares', 'saves')) for p in talk] or ['- none read yet'])
     fl = private.home('followers.csv'); fr = list(csv.DictReader(open(fl))) if os.path.exists(fl) else []
     L += ['', '## Followers', '']
     for ch in ('tiktok', 'instagram', 'pinterest'):

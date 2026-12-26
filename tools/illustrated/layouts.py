@@ -249,7 +249,7 @@ class Mover:
 
 def _write(out,audio,sec,frames,size=(1080,1920)):
     """Encode. The soundtrack is a loop cut to this length, so nothing fades: the end meets the beginning."""
-    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{size[0]}x{size[1]}','-r','30','-i','-','-i',audio,'-t',str(sec),'-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-crf','18','-c:a','aac','-b:a','192k','-ar','48000','-af',f'volume={gain(audio):.2f}dB','-movflags','+faststart',out]
+    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{size[0]}x{size[1]}','-r','30','-i','-','-i',audio,'-t',str(sec),'-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-crf','18','-g',str(int(sec*30)),'-sc_threshold','0','-c:a','aac','-b:a','192k','-ar','48000','-af',f'volume={gain(audio):.2f}dB','-movflags','+faststart',out]
     p=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     for f in frames: p.stdin.write(f.tobytes())
     p.stdin.close(); assert p.wait()==0

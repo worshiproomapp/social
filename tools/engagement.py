@@ -15,9 +15,9 @@ CTAS = ('none', 'save', 'send', 'answer', 'answer-privately', 'follow', 'visit')
 OPENINGS = ('situation', 'question', 'permission', 'scene', 'statement', 'search')
 # which asks can serve an objective; the ask is always optional
 FITS = dict(connect=('none', 'answer-privately'), watch=('none',), save=('none', 'save'), share=('none', 'send'), comment=('answer',), follow=('follow', 'none'), profile=('none', 'visit'), visit=('none', 'visit'), signup=('visit',))
-ASKS = [('save', r'\bsave (this|it|these)\b|\bkeep this (one|prayer|post)\b|\bbookmark\b|\bpin this\b'), ('send', r'\bsend (this|it|them this|these)\b|\bshare (this|it)\b|\bpass (this|it) (on|along)\b|\bforward (this|it)\b'),
-        ('answer', r'\btell us\b|\bin the comments\b|\bcomment\b|\bleave (a|one) (word|line|comment)\b'), ('follow', r'\bfollow (us|worship room|along|for)\b')]
-BAIT = [(r'\bcomment (“|")?amen\b|\btype (“|")?amen\b|\bamen if\b', 'asks people to comment Amen'), (r'\btag (someone|a friend|three)\b', 'asks people to tag others'), (r"\bdon[’']t scroll\b|\bstop scrolling\b|\bkeep scrolling\b", 'tells people not to scroll'),
+ASKS = [('save', r'\bsave (this|it|these)\b|\bkeep this (one|prayer|post)\b|\bbookmark\b|\bpin this\b'), ('send', r'\bsend (this|it|them this|these)\b|\bshare (this|it)\b|\bpass (this|it) (on|along)\b|\bforward (this|it)\b|\b(text|show|give) (this|it) to\b'),
+        ('answer', r'\btell us\b|\bin the comments\b|\bcomment\b|\bleave (a|one) (word|line|comment)\b|\blet us know\b|\b(share|drop|write|put) (your|an?|one) [^.?!\n]{0,40}\b(below|here)\b'), ('follow', r'\bfollow (us|worship room|along|for)\b')]
+BAIT = [(r'\bdouble[- ]tap\b', 'asks for a tap'), (r'\b(drop|say|write) an? (“|")?amen\b', 'asks people to post Amen'), (r'\bcomment (“|")?amen\b|\btype (“|")?amen\b|\bamen if\b', 'asks people to comment Amen'), (r'\btag (someone|a friend|three)\b', 'asks people to tag others'), (r"\bdon[’']t scroll\b|\bstop scrolling\b|\bkeep scrolling\b", 'tells people not to scroll'),
         (r'\bif you (love|believe in|trust) (god|jesus)\b[^.]*\b(share|like|comment|follow)\b|\bshare if\b|\blike if\b', 'uses faith to ask for a reaction'), (r'\bgod (told|sent|put) (you|this)\b|\bthis (is|was) (meant|a sign) for you\b|\bnot an accident\b', 'claims a divine sign'),
         (r'\bbefore it[’\']s too late\b|\blast chance\b|\bonly today\b', 'invents urgency')]
 TENDER = {'bible-verses-about-grief', 'prayer-for-grief', 'prayer-for-healing', 'bible-verses-about-healing'}

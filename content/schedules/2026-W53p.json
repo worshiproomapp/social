@@ -31,7 +31,16 @@
     8
    ]
   ],
-  "hook": "Not sure which way to go?"
+  "hook": "Not sure which way to go?",
+  "objective": "connect",
+  "opening": "question",
+  "emotion": "uncertainty",
+  "cta": "none",
+  "setting": "transit",
+  "tone": "dark",
+  "color": "warm",
+  "music": "piano and rain",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-pin-01",
@@ -57,7 +66,16 @@
   "buffer_id": "6b22f051c1701d6494a40c7c",
   "family": null,
   "verses": [],
-  "hook": "New to the Bible? Don’t start at page one"
+  "hook": "New to the Bible? Don’t start at page one",
+  "objective": "save",
+  "opening": "search",
+  "emotion": "new start",
+  "cta": "none",
+  "setting": "room",
+  "tone": "mid",
+  "color": "warm",
+  "music": "",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-ig-01",
@@ -84,7 +102,16 @@
   "buffer_id": "6b22f05a5ee1b74468d6983e",
   "family": "Pew",
   "verses": [],
-  "hook": "You don’t have to start at page one."
+  "hook": "You don’t have to start at page one.",
+  "objective": "connect",
+  "opening": "permission",
+  "emotion": "new start",
+  "cta": "none",
+  "setting": "church",
+  "tone": "bright",
+  "color": "warm",
+  "music": "piano",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-tt-02",
@@ -111,7 +138,16 @@
   "buffer_id": "6b05f313700a24460ebb814a",
   "family": "melody-4",
   "verses": [],
-  "hook": "It’s smaller than it sounds."
+  "hook": "It’s smaller than it sounds.",
+  "objective": "save",
+  "opening": "statement",
+  "emotion": "new start",
+  "cta": "none",
+  "setting": "room",
+  "tone": "mid",
+  "color": "warm",
+  "music": "piano",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-pin-02",
@@ -144,7 +180,16 @@
     13
    ]
   ],
-  "hook": "Don’t stop at verse 11"
+  "hook": "Don’t stop at verse 11",
+  "objective": "save",
+  "opening": "search",
+  "emotion": "waiting",
+  "cta": "none",
+  "setting": "outdoors",
+  "tone": "bright",
+  "color": "warm",
+  "music": "",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-ig-02",
@@ -178,7 +223,16 @@
     9
    ]
   ],
-  "hook": "For someone with a first day coming up."
+  "hook": "For someone with a first day coming up.",
+  "objective": "share",
+  "opening": "situation",
+  "emotion": "nervous hope",
+  "cta": "send",
+  "setting": "sill",
+  "tone": "dark",
+  "color": "warm",
+  "music": "piano and plucked strings",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-tt-03",
@@ -212,7 +266,16 @@
     18
    ]
   ],
-  "hook": "Everyone went home. Now the house is quiet."
+  "hook": "Everyone went home. Now the house is quiet.",
+  "objective": "connect",
+  "opening": "situation",
+  "emotion": "loneliness",
+  "cta": "none",
+  "setting": "room",
+  "tone": "mid",
+  "color": "warm",
+  "music": "piano and rain",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-tt-04",
@@ -246,7 +309,16 @@
     31
    ]
   ],
-  "hook": "This year took more than you had."
+  "hook": "This year took more than you had.",
+  "objective": "connect",
+  "opening": "situation",
+  "emotion": "tired",
+  "cta": "none",
+  "setting": "outdoors",
+  "tone": "mid",
+  "color": "violet",
+  "music": "piano",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-pin-03",
@@ -272,7 +344,16 @@
   "buffer_id": "6b2c2eaa3bd26f9f13f788ab",
   "family": null,
   "verses": [],
-  "hook": "A morning prayer before the noise starts"
+  "hook": "A morning prayer before the noise starts",
+  "objective": "save",
+  "opening": "search",
+  "emotion": "calm",
+  "cta": "none",
+  "setting": "church",
+  "tone": "bright",
+  "color": "warm",
+  "music": "",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-ig-03",
@@ -306,7 +387,16 @@
     11
    ]
   ],
-  "hook": "Finish this line before midnight."
+  "hook": "Finish this line before midnight.",
+  "objective": "connect",
+  "opening": "statement",
+  "emotion": "gratitude",
+  "cta": "answer-privately",
+  "setting": "room",
+  "tone": "mid",
+  "color": "warm",
+  "music": "piano and plucked strings",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-pin-04",
@@ -332,7 +422,16 @@
   "buffer_id": "6b2c2ec8a67e7d5caa4aa15b",
   "family": null,
   "verses": [],
-  "hook": "A Bible reading plan you can print"
+  "hook": "A Bible reading plan you can print",
+  "objective": "save",
+  "opening": "search",
+  "emotion": "new start",
+  "cta": "none",
+  "setting": "sill",
+  "tone": "mid",
+  "color": "warm",
+  "music": "",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-tt-05",
@@ -366,7 +465,16 @@
     15
    ]
   ],
-  "hook": "Not ready for a new year?"
+  "hook": "Not ready for a new year?",
+  "objective": "connect",
+  "opening": "question",
+  "emotion": "reluctance",
+  "cta": "none",
+  "setting": "sill",
+  "tone": "dark",
+  "color": "violet",
+  "music": "harp",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-ig-04",
@@ -393,7 +501,16 @@
   "buffer_id": "6b2c2ee9ee91708c6ecdbb8d",
   "family": "melody-2",
   "verses": [],
-  "hook": "One minute, before your phone."
+  "hook": "One minute, before your phone.",
+  "objective": "watch",
+  "opening": "situation",
+  "emotion": "calm",
+  "cta": "none",
+  "setting": "outdoors",
+  "tone": "bright",
+  "color": "warm",
+  "music": "piano and plucked strings",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-tt-06",
@@ -427,7 +544,16 @@
     8
    ]
   ],
-  "hook": "For someone walking into something hard this year."
+  "hook": "For someone walking into something hard this year.",
+  "objective": "share",
+  "opening": "situation",
+  "emotion": "courage",
+  "cta": "none",
+  "setting": "transit",
+  "tone": "dark",
+  "color": "warm",
+  "music": "piano and plucked strings",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-pin-05",
@@ -453,7 +579,16 @@
   "buffer_id": "6b2c2f070af4bcbb625f1020",
   "family": null,
   "verses": [],
-  "hook": "When you don’t know what to decide"
+  "hook": "When you don’t know what to decide",
+  "objective": "save",
+  "opening": "search",
+  "emotion": "uncertainty",
+  "cta": "none",
+  "setting": "room",
+  "tone": "bright",
+  "color": "warm",
+  "music": "",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-ig-05",
@@ -482,7 +617,16 @@
   "verses": [],
   "hook": "Back to work tomorrow?",
   "rollback_url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-1-ig.mp4",
-  "audio_note": "Sound repaired 2026-12-25 (steady ending, clean loop), approved by the owner. Picture stream identical. The original file stays in media/ for rollback."
+  "audio_note": "Sound repaired 2026-12-25 (steady ending, clean loop), approved by the owner. Picture stream identical. The original file stays in media/ for rollback.",
+  "objective": "share",
+  "opening": "question",
+  "emotion": "dread",
+  "cta": "send",
+  "setting": "street",
+  "tone": "mid",
+  "color": "violet",
+  "music": "piano and strings",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-tt-07",
@@ -509,7 +653,16 @@
   "buffer_id": "6b2c2f2a0af4bcbb625f1294",
   "family": "melody-10",
   "verses": [],
-  "hook": "What can wait until morning?"
+  "hook": "What can wait until morning?",
+  "objective": "connect",
+  "opening": "question",
+  "emotion": "worry",
+  "cta": "none",
+  "setting": "room",
+  "tone": "mid",
+  "color": "warm",
+  "music": "piano",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2026-W53p-pin-06",
@@ -542,6 +695,15 @@
     6
    ]
   ],
-  "hook": "Psalm 23, one line at a time"
+  "hook": "Psalm 23, one line at a time",
+  "objective": "save",
+  "opening": "search",
+  "emotion": "comfort",
+  "cta": "none",
+  "setting": "outdoors",
+  "tone": "bright",
+  "color": "warm",
+  "music": "",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  }
 ]

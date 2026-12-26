@@ -29,7 +29,16 @@
   "hook": "I checked my phone again.",
   "reserved_note": "Owner approved 2026-12-25. Already in Buffer. Counts toward W01 and is never rebuilt, moved or doubled.",
   "rollback_url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-2-tt.mp4",
-  "audio_note": "Sound repaired 2026-12-25 (steady ending, clean loop), approved by the owner. Picture stream identical. The original file stays in media/ for rollback."
+  "audio_note": "Sound repaired 2026-12-25 (steady ending, clean loop), approved by the owner. Picture stream identical. The original file stays in media/ for rollback.",
+  "objective": "connect",
+  "opening": "situation",
+  "emotion": "waiting",
+  "cta": "none",
+  "setting": "outdoors",
+  "tone": "mid",
+  "color": "green",
+  "music": "guitar and strings",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  },
  {
   "id": "2027-W01-tt-r2",
@@ -61,6 +70,15 @@
   "hook": "Going to church alone?",
   "reserved_note": "Owner approved 2026-12-25. Already in Buffer. Counts toward W01 and is never rebuilt, moved or doubled.",
   "rollback_url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-3-tt.mp4",
-  "audio_note": "Sound repaired 2026-12-25 (steady ending, clean loop), approved by the owner. Picture stream identical. The original file stays in media/ for rollback."
+  "audio_note": "Sound repaired 2026-12-25 (steady ending, clean loop), approved by the owner. Picture stream identical. The original file stays in media/ for rollback.",
+  "objective": "connect",
+  "opening": "question",
+  "emotion": "loneliness",
+  "cta": "none",
+  "setting": "street",
+  "tone": "bright",
+  "color": "warm",
+  "music": "guitar and strings",
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
  }
 ]

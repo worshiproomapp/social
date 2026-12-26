@@ -123,7 +123,8 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
    (all must pass) and `python3 tools/illustrated/verify_store.py` (log its line).
    A damaged file: the planner skips that painting; go on and report it. No store at all: skip steps 4-8, go to step 9 (painted backups
    need only this repo), and start the message with ACTION NEEDED.
-2. `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run holds it: stop and report nothing.
+2. `git switch main` in both clones (they may arrive without a branch). `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run holds it: stop and
+   report nothing. Any other error: stop and report it.
 3. Buffer: `get_account`; `list_channels`; `list_posts` scheduled AND sent in the last 9 days → `ops/buffer-<date>.json` (not committed).
    `list_posts` with `includeMetrics` (sent, last 8 weeks) → `/tmp/metrics.json`; `python3 tools/collect.py /tmp/metrics.json --run weekly`;
    `python3 tools/weekly.py ops/buffer-<date>.json --out $WR_ART_STORE/analytics/reports/<date>-facts.md` (published, next, this week against before);
@@ -156,12 +157,14 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
    c. For the FIRST id in `to_create`: queue under 10; log `create-sent`; `create_post` (customScheduled, automatic, dueAt = `moved[id].to` or the
       item's time). Log the answer; go back to a. Never retry a create without re-running a.
    d. Stop when `to_create` is empty. Never create anything under `ambiguous`, `held`, `window` or `retired`; report them.
-   Media: attach by public URL (`assets: [{"video": {"url": <item url>, "metadata": {"thumbnailOffset": 0}}}]` or `[{"image": {"url": ..., "metadata":
-   {"altText": ...}}}]`). `upload_asset` is refused by the current connector permission: don't use it and don't ask for a reconnect.
+   Media: `upload_asset` with the item's public URL, wait for `ready`, check that its `size` equals the file's, then attach the id: `assets: [{"video": {"id": ...,
+   "metadata": {"thumbnailOffset": 0}}}]` or `[{"image": {"id": ..., "metadata": {"altText": ...}}}]` (proven 2026-12-25). If the upload is refused, attach by
+   `"url"` instead of `"id"`. Create ONE post first and read it back (media, time, AI label) before the rest. Never ask for a reconnect.
+   A post marked `leaves_test` in `moved` gets no test tag. Reconcile exit 6 = `preview_live_at` is missing: set it, never go around it.
    Metadata: TikTok `{"tiktok": {"isAiGenerated": true}}`; Instagram `{"instagram": {"type": "reel", "shouldShareToFeed": true, "isAiGenerated": true}}`;
    Pinterest `{"pinterest": {boardServiceId, title, url: tracked_link}}`. Tags: `content/buffer-tags.json` when the arm has one.
    If Buffer can't fetch the media, wait two minutes and loop (max 3 times), then leave it and report it.
-9. Gap guard: `python3 tools/coverage.py ops/buffer-now.json --plan`. Append every item in `plan` to `content/schedules/reserve-used.json`, commit,
+9. Gap guard: `python3 tools/coverage.py ops/buffer-now.json --plan`. A slot the owner emptied by pulling a post may be filled by a painted backup, never by the pulled post. Append every item in `plan` to `content/schedules/reserve-used.json`, commit,
    push, and schedule it with step 8's loop (write log `reserve-used.writes.json`; no `preview_live_at`). Exit 5 / `shortages`: append each to
    `ops/open-slots.json` (channel, time, why, date found), leave the slot open, and report it. Replace each used backup in the next pack's
    commit (same layout and channel, 3 per channel, then update `ops/reserve-state.json` `visible_since`).
@@ -174,12 +177,15 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
 ## Thursday recovery (the second scheduled task)
 
 Thursday 1:17 PM CT. Read-only unless something is wrong:
-1. Clone, `tools/lock.py acquire recovery-<date>` (exit 2 = a run is active: stop).
+1. Clone; `git switch main` in both clones; `tools/lock.py acquire recovery-<date>` (exit 2 = a run is active: stop; any other error: stop and report).
 2. `list_posts` → `python3 tools/coverage.py ... --plan` for this week and next. Also `list_posts` with `includeMetrics` (sent, last 21 days) →
    `/tmp/metrics.json` → `python3 tools/collect.py /tmp/metrics.json --run recovery`; push the store's `analytics/` (a reading, not a repair: don't mention it).
-3. Next week's pack exists but isn't fully scheduled: run step 8 for it with its write log (no store needed). The window is measured from its
+3. Next week's pack exists but isn't fully scheduled: run step 8 for it with its write log (no store needed). `build/` is not in the repository, so the first
+   argument of `reconcile.py` is `content/schedules/<pack>.json`. The window is measured from its
    `preview_live_at`; reconcile moves or holds anything inside it. Ambiguous writes are created only once reconcile confirms they don't exist.
-4. No pack for next week: run Weekly run steps 1-8 for posts dated 5+ days out.
+4. No pack for next week: run Weekly run steps 1 and 3-9, KEEPING THE RECOVERY LOCK (skip steps 2 and 10: you already hold it). Build the whole week; reconcile
+   moves what falls inside the window to a later free day, or holds it. The Monday pin and Tuesday Reel are the ones that move: check with
+   `BUILD_NOW` unset, move them in the pack first if the check asks for it, and take a moved Reel (and only it) out of the test (`fallback` says why).
 5. Then step 9: painted backups, then flagged open slots. Nothing else may fill a slot.
 6. Release the lock. Notify only if it repaired something, or could not.
 

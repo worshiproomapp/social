@@ -20,7 +20,7 @@ one has no honest answer, change the idea.
 **The jobs** (`job`): `prayer` (for one specific situation), `scripture` (a passage that meets a named struggle), `send`
 (words for someone else), `prompt` (one question worth writing about), `reconnect` (one practical way back to God), `evening`
 (a quiet moment, no task), `moment` (naming a feeling honestly: worry, waiting, loneliness, gratitude, hope). A week of four
-Reels uses at least three jobs. No channel runs the same job twice in a row.
+Reels uses at least three jobs (two while a paired test runs: each pair shares one). No channel runs the same job twice in a row.
 
 **Series** give people a reason to come back: A prayer for tonight, Words to send, One sentence before bed, Back to the page,
 Keep a line. Same label and shape each time, always a new moment.
