@@ -26,7 +26,7 @@ import datetime as dt, glob, json, os, sys
 from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from reconcile import nodes_from, retired
+from reconcile import nodes_from, retired, looks_empty, day_ok
 
 CAD = json.load(open(os.path.join(ROOT, 'content', 'cadence.json')))
 TZ = ZoneInfo(CAD['timezone'])
@@ -81,6 +81,7 @@ def art_dates():
 def blocked(r, ch, s, uses):
     """Why a backup cannot run in this slot, or None."""
     if retired(dict(r, when=s.isoformat())): return 'not an approved painted post'
+    if not day_ok(dict(r, channel=ch), s): return f"painting {r['art_id']} is held, resting or not allowed that day"
     mine = verse_set(r)
     for u in uses:
         c, art, fam, d = u[:4]; gap = abs((d - s).total_seconds()) / 86400
@@ -100,17 +101,8 @@ def open_creates(nodes):
         if not any(e.get('stage') == 'create-sent' for e in w.get('intents', {}).values()) or not os.path.exists(sp): continue
         with open(sp) as h: items = json.load(h)
         amb = rec(items, nodes, w)['ambiguous']
-        out += [{'id': 'open-' + i['id'], 'channelService': i['channel'], 'status': 'unconfirmed', 'dueAt': i['when'], 'text': i['caption']} for i in items if i['id'] in amb]
+        out += [{'id': 'open-' + i['id'], 'channelService': i['channel'], 'status': 'unconfirmed', 'dueAt': (w['intents'].get(i['id']) or {}).get('when') or i['when'], 'text': i['caption']} for i in items if i['id'] in amb]
     return out
-
-
-def looks_empty(nodes, now):
-    """An empty or partial listing must never look like an empty queue."""
-    have = {n['id'] for n in nodes}; want = set()
-    for f in glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
-        if f.endswith('.writes.json') or os.path.basename(f) == 'reserve.json': continue
-        with open(f) as h: want |= {p['buffer_id'] for p in json.load(h) if p.get('buffer_id') and not p.get('pulled') and local(p['when']) > now}
-    return len(want) >= 3 and not (want & have)
 
 
 def analyze(nodes, now, plan=False):
@@ -178,7 +170,8 @@ if __name__ == '__main__':
         args = [a for a in args if a != sys.argv[sys.argv.index('--now') + 1]]
     nodes = []
     for p in args: nodes += nodes_from(p)
-    if looks_empty(nodes, now): raise SystemExit('the listing holds none of the posts we know are scheduled: list again, nothing was planned')
+    gone = looks_empty(nodes, now)
+    if gone: raise SystemExit(f"the listing holds none of the posts we know are scheduled on {', '.join(gone)}: list every channel again, nothing was planned")
     res = analyze(nodes, now, '--plan' in sys.argv)
     print(json.dumps(res, indent=1))
     sys.exit(5 if res['shortages'] else 4 if any(w['short_by'] for w in res['weeks']) else 0)

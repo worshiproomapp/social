@@ -60,7 +60,7 @@
  "instagram_feed": {
   "status": "paused",
   "since": "2026-12-07",
-  "why": "5 feed posts (images and carousels) reached 1-2 people each with almost no followers; feed posts mostly reach followers.",
+  "why": "Feed posts (images and carousels) mostly reach followers, and the account has few yet.",
   "revisit_when": "Instagram has 300+ followers, OR two consecutive Reels each reach 500+ people, OR 2027-03-01 (whichever comes first). Then run ig-carousel-revisit: 4 carousels vs 4 Reels on the same topics, judged on reach and saves per 100 reach."
  },
  "look": {

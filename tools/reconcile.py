@@ -38,6 +38,7 @@ Output (JSON on stdout) and exit code:
   duplicates   pack post id -> extra Buffer ids, only when every copy matched on strong evidence: delete the extras
   suspect      pack post id -> Buffer ids that look like copies on weak evidence only: reported, never deleted
   retired      pack posts in a retired look (galaxy, drawn scenes) dated after the switch: never created, by any run
+  past         posts whose time is gone or under an hour away: never created
   blocked      why nothing may be created at all (no preview_live_at in the write log)
   exit 0 = consistent, 3 = deletable duplicates (resolve before creating anything), 6 = blocked
 """
@@ -175,6 +176,14 @@ def reconcile(items, nodes, writes=None, now=None, cadence=None, need_window=Fal
             out['retired'].append(it['id']); continue
         out['to_create'].append(it['id'])
 
+    # nothing is created in the past, or no backup on top of a post that already holds its minute
+    out['past'] = []
+    for iid in list(out['to_create']):
+        it = next(x for x in live if x['id'] == iid)
+        if now and t(it['when']) < t(now) + dt.timedelta(hours=1) and not (writes.get('preview_live_at') and need_window): out['past'].append(iid); out['to_create'].remove(iid)
+        elif it.get('reserve_id') and any(n.get('channelService') == it['channel'] and n.get('dueAt') and minute(n['dueAt']) == minute(it['when']) for n in nodes):
+            out['ambiguous'][iid] = 'another post already holds this minute on the channel'; out['to_create'].remove(iid)
+
     # review window, measured from when the previews were actually live
     pl = writes.get('preview_live_at')
     if need_window and not pl and out['to_create']:
@@ -194,7 +203,34 @@ def reconcile(items, nodes, writes=None, now=None, cadence=None, need_window=Fal
             else:
                 out['window'].append(iid)
         out['to_create'] = keep
+    if now:   # after any move, still nothing in the past
+        late = [i for i in out['to_create'] if t(next(x for x in live if x['id'] == i)['when']) < t(now) + dt.timedelta(hours=1)]
+        out['past'] += late; out['to_create'] = [i for i in out['to_create'] if i not in late]
     return out
+
+
+def looks_empty(nodes, now=None, channel=None):
+    """Channels whose listing holds none of the posts we know are scheduled there: an incomplete listing, never proof of an empty queue."""
+    import glob
+    now = now or dt.datetime.now(dt.timezone.utc); have = {n['id'] for n in nodes}; want = {}
+    for f in glob.glob(os.path.join(ROOT, 'content', 'schedules', '*.json')):
+        if f.endswith('.writes.json') or os.path.basename(f) == 'reserve.json': continue
+        with open(f) as h:
+            for p in json.load(h):
+                if p.get('buffer_id') and not p.get('pulled') and t(p['when']) > now: want.setdefault(p['channel'], set()).add(p['buffer_id'])
+    return sorted(c for c, ids in want.items() if len(ids) >= 2 and not ids & have)
+
+
+def day_ok(it, day):
+    """May this painting run on this day (weekday, season)? Without the store, only posts free of date rules can be moved."""
+    s = os.environ.get('WR_ART_STORE')
+    if not it.get('art_id'): return True
+    if not s or not os.path.isdir(s): return not it.get('days_ruled')
+    from illustrated.store import open_store
+    from illustrated.eligibility import eligible
+    st = open_store(s)
+    known = [a for a in (it.get('arts') or [it['art_id']]) if st and a in st.register]
+    return not known or all(eligible(st, a, day.isoformat(), it['channel'], care_ok=True, manual=True, beside=it.get('arts') or [])[0] for a in known)
 
 
 def next_slot(it, items, nodes, cad, earliest):
@@ -215,7 +251,7 @@ def next_slot(it, items, nodes, cad, earliest):
         day = (when + dt.timedelta(days=d)).date()
         cand = dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=tz)
         if cand.isocalendar()[:2] != week: break
-        if cand < earliest or day in taken: continue
+        if cand < earliest or day in taken or not day_ok(it, cand): continue
         if len(in_week) > conf['per_week']: return None
         g = it.get('guide')
         if g and any(x.get('guide') == g and x['id'] != it['id'] and x['channel'] == ch and abs((t(x['when']) - cand).total_seconds()) < gap * 86400 for x in items):
@@ -232,8 +268,9 @@ def record(sched_path, result):
         if m and not it.get('buffer_id'): it['buffer_id'] = m['buffer_id']
         mv = result['moved'].get(it['id'])
         if mv and m:
-            it['buffer_when'] = mv['to']
-            if it.get('experiment') and dt.datetime.fromisoformat(it['when']).date() != t(mv['to']).astimezone(__import__('zoneinfo').ZoneInfo('America/Chicago')).date():
+            it.setdefault('planned_when', it['when']); moved_day = dt.datetime.fromisoformat(it['when']).date() != t(mv['to']).astimezone(__import__('zoneinfo').ZoneInfo('America/Chicago')).date()
+            it['when'] = t(mv['to']).astimezone(__import__('zoneinfo').ZoneInfo('America/Chicago')).isoformat()   # what Buffer holds is the truth later weeks space from
+            if it.get('experiment') and moved_day:
                 it['left_test'] = it.pop('experiment'); it['fallback'] = 'published on another day than its test slot, so it is not read in the test'
     json.dump(items, open(sched_path, 'w'), indent=1, ensure_ascii=False)
 
@@ -267,6 +304,8 @@ if __name__ == '__main__':
             for k in ('buffer_id', 'pulled'):
                 if rec.get(it['id'], {}).get(k): it[k] = rec[it['id']][k]
     writes = json.load(open(wp)) if wp and os.path.exists(wp) else {}
+    gone = looks_empty(nodes, t(now) if now else None)
+    if gone: raise SystemExit(f"the listing holds none of the posts we know are scheduled on {', '.join(gone)}: list every channel again. Nothing was planned or recorded.")
     res = reconcile(items, nodes, writes, now, need_window=bool(wp) and 'reserve-used' not in wp)
     if sp: record(sp, res)
     if wp: note_absence(wp, res, now)

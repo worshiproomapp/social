@@ -227,6 +227,7 @@ def pairing_errors(pack, exps_running):
                 pairs.setdefault(p['pair'], []).append(p)
             for k, ps in pairs.items():
                 arms = sorted(p['experiment']['arm'] for p in ps)
+                if len(ps) == 1 and any(q.get('pair') == k and q.get('fallback') and not q.get('experiment') for q in pack['posts']): continue   # its other half moved off its test day
                 if len(ps) == 1 and (pack.get('short') or {}).get(e['channel']): continue   # a half pair is allowed only when the pack says why; it stays out of the read
                 if arms != sorted(e['arms']): errs.append(f"{name} pair {k}: needs exactly one post per arm, has {arms}"); continue
                 for f in fields:
@@ -255,6 +256,19 @@ def retired_look(item):
     if not LOOK.get('painted_only_from') or str(item.get('when') or '').startswith('YYYY'): return False
     if item.get('when') and dt.datetime.fromisoformat(item['when']).date() < dt.date.fromisoformat(LOOK['painted_only_from']): return False
     return not (item.get('art_id') and item.get('ai_generated'))
+
+
+REF = r'(?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)? \d+:\d+'
+
+
+def loose_quotes(text, src):
+    """Quoted words within a few characters of a Bible reference, in any quotation marks, before or after it, must be exact."""
+    out = []
+    for m in re.finditer(r"[“\"«]([^“”\"«»]{4,400})[”\"»]|(?<![\w])[‘']([^‘’'\n]{12,400})[’'](?![\w])", text or ''):
+        q = m.group(1) or m.group(2); near = text[max(0, m.start() - 24):m.start()] + ' ## ' + text[m.end():m.end() + 24]
+        if re.search(REF, near.split(' ## ')[1]) or re.search(REF + r'[^.?!\w]*$', near.split(' ## ')[0]):
+            if norm(q).strip('….,;:—– ') not in src: out.append(f'quoted beside a reference but not exact Scripture: “{q[:60]}”')
+    return out
 
 
 def look_errors(pack):
@@ -441,6 +455,12 @@ def check(pack):
             if p['media'] not in payoff_ids and p['media'] not in {v['id'] for v in pack['videos']}:
                 errs.append(f'{tag}: Instagram feed posts (images, carousels) are paused (content/cadence.json); use a Reel')
             if p['media'] in car_ids and p['channel'] == 'pinterest': errs.append(f'{tag}: Pinterest takes one image, not a carousel')
+        if str(pack.get('pack') or '') >= '2027-W01' and not pack.get('reserve') and str(p['when'])[:4] != 'YYYY':
+            import datetime as _d; from zoneinfo import ZoneInfo as _Z
+            w_ = _d.datetime.fromisoformat(p['when']).astimezone(_Z('America/Chicago')); usual = {CADENCE['channels'][p['channel']]['time']} | ({'21:00'} if p['channel'] == 'tiktok' else set())
+            if w_.strftime('%H:%M') not in usual: errs.append(f"{tag}: {w_:%-I:%M %p} Central is not this channel's time ({', '.join(sorted(usual))})")
+            lab = p.get('when_label') or ''
+            if lab and not (w_.strftime('%a %b %-d') in lab and w_.strftime('%-I:%M %p') in lab): errs.append(f'{tag}: when_label "{lab}" does not say {w_:%a %b %-d, %-I:%M %p}')
         if p['link'] not in GUIDE_URLS: errs.append(f'{tag}: link not a known guide: {p["link"]}')
         if 'Worship Room' not in p['caption']: errs.append(f'{tag}: caption must name "Worship Room"')
         if p['channel'] == 'pinterest' and not (p.get('title') and p.get('board') and p.get('alt')):
@@ -457,6 +477,7 @@ def check(pack):
                     errs.append(f'{tag}: quoted text in {field} not found in this pack\'s WEB passages: “{q[:60]}…”')
             for rx, why, cs in BANNED:
                 if re.search(rx, t, 0 if cs else re.I): errs.append(f'{tag}: {field} breaks rule: {why}')
+            errs += [f'{tag}: {field}: {e}' for e in loose_quotes(t, norm(allsrc))]
     for v in pack['videos']:
         blob = ' '.join([v.get('hook', ''), v['kicker'], v.get('end_line', ''), v.get('go_deeper', ''), v.get('leadin', '')] + [c for p in v['pages'] for c in p['chunks']])
         for rx, why, cs in BANNED:

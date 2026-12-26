@@ -36,9 +36,9 @@ def token():
 
 def ready():
     b = git('symbolic-ref', '-q', '--short', 'HEAD', check=False).stdout.strip()
-    if not b: raise SystemExit('lock: no branch is checked out. Run `git switch main` in this clone, then try again. Nothing was locked.')
-    if git('status', '--porcelain', '--untracked-files=no').stdout.strip(): raise SystemExit('lock: uncommitted changes in this clone. Commit them first. Nothing was locked.')
-    if git('pull', '--rebase', '--quiet', check=False).returncode: raise SystemExit('lock: cannot reach the remote. Stop and report. Nothing was locked.')
+    if not b: raise SystemExit('lock: no branch is checked out. Run `git switch main` in this clone, then try again. No lock was changed.')
+    if git('status', '--porcelain', '--untracked-files=no').stdout.strip(): raise SystemExit('lock: uncommitted changes in this clone. Commit them first. No lock was changed.')
+    if git('pull', '--rebase', '--quiet', check=False).returncode: raise SystemExit('lock: cannot reach the remote. Stop and report. No lock was changed.')
 
 
 def acquire(name):
@@ -61,7 +61,7 @@ def acquire(name):
 
 
 def release(name):
-    git('pull', '--rebase', '--quiet')
+    ready()
     cur = read()
     if not cur or cur.get('holder') != name or cur.get('token', token()) != token():
         print('not ours; leaving it'); return 0

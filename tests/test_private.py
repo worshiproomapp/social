@@ -68,5 +68,10 @@ class Public(unittest.TestCase):
             if f.endswith('.json') and os.path.exists(os.path.join(ROOT, f)):
                 with open(os.path.join(ROOT, f)) as h: self.assertIsNone(re.search(r'"(metricsUpdatedAt|averageTimeWatched|engagementRate)"', h.read()), f)
 
+    def test_no_result_numbers_in_public_words(self):
+        rx = re.compile(r'(median|average) (reach|watch|average watch)[^.|]{0,20}\\b\\d|\\b[\\d,]{2,} (reached|reach\\b|impressions)(?! per)', re.I)
+        for f in ('content/strategy.md', 'content/engagement.md', 'content/improvement.md', 'content/playbook.md', 'CLAUDE.md'):
+            with open(os.path.join(ROOT, f)) as h: self.assertEqual([m.group(0) for m in rx.finditer(h.read()) if '300' not in m.group(0) and '100' not in m.group(0) and '1,000' not in m.group(0)], [], f)
+
 
 if __name__ == '__main__': unittest.main()

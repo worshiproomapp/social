@@ -42,8 +42,36 @@ class Coverage(unittest.TestCase):
         old = C.ROOT; C.ROOT = d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'content', 'schedules')); now = dt.datetime(2026, 12, 31, 13, tzinfo=C.TZ)
         try:
             json.dump([item(k, '2027-01-06T19:30:00-06:00', buffer_id='b' + k) for k in 'abc'], open(os.path.join(d, 'content', 'schedules', '2027-W01.json'), 'w'))
-            self.assertTrue(C.looks_empty([], now)); self.assertFalse(C.looks_empty([node('ba', '2027-01-07T01:30:00Z')], now))
+            R.ROOT, keep = d, R.ROOT
+            try:
+                self.assertEqual(R.looks_empty([], now), ['instagram']); self.assertEqual(R.looks_empty([node('ba', '2027-01-07T01:30:00Z')], now), [])
+                json.dump([item(k, '2027-01-06T19:30:00-06:00', 'tiktok', buffer_id='t' + k) for k in 'abc'], open(os.path.join(d, 'content', 'schedules', 'x.json'), 'w'))
+                self.assertEqual(R.looks_empty([node('ba', '2027-01-07T01:30:00Z')], now), ['tiktok'])   # one channel missing from the listing
+            finally: R.ROOT = keep
         finally: C.ROOT = old
+
+
+class Edges(unittest.TestCase):
+    def test_nothing_in_the_past_and_nothing_on_top(self):
+        its = [item('a', '2027-01-05T12:00:00-06:00'), item('b', '2027-01-09T12:00:00-06:00')]; w = {'intents': {}, 'preview_live_at': '2026-12-30T20:00:00Z'}
+        r = R.reconcile(its, [], w, now='2027-01-07T18:00:00Z', cadence=CAD, need_window=True); self.assertEqual((r['to_create'], r['past']), (['b'], ['a']))
+        r = R.reconcile([dict(its[1], reserve_id='backup-x')], [node('z', '2027-01-09T18:00:00Z', text='something else entirely')], w, now='2027-01-01T18:00:00Z', cadence=CAD, need_window=True); self.assertEqual(r['to_create'], []); self.assertIn('b', r['ambiguous'])
+    def test_an_unanswered_moved_post_holds_its_real_day(self):
+        old = C.ROOT; C.ROOT = d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'content', 'schedules'))
+        try:
+            json.dump([item('a', '2027-01-04T20:00:00-06:00', 'pinterest')], open(os.path.join(d, 'content', 'schedules', '2027-W01.json'), 'w')); json.dump({'intents': {'a': {'stage': 'create-sent', 'at': '2026-12-31T19:20:00Z', 'when': '2027-01-05T20:00:00-06:00'}}}, open(os.path.join(d, 'content', 'schedules', '2027-W01.writes.json'), 'w'))
+            self.assertEqual(C.open_creates([])[0]['dueAt'][:10], '2027-01-05')
+        finally: C.ROOT = old
+    @unittest.skipUnless(STORE, 'needs the store')
+    def test_a_moved_post_keeps_its_paintings_day_rule(self):
+        self.assertTrue(R.day_ok(dict(art_id='Toast', channel='instagram'), dt.datetime(2027, 1, 5, 12, tzinfo=C.TZ))); self.assertFalse(R.day_ok(dict(art_id='Toast', channel='instagram'), dt.datetime(2027, 1, 8, 12, tzinfo=C.TZ)))
+    @unittest.skipUnless(STORE, 'needs the store')
+    def test_a_held_painting_is_no_backup(self):
+        self.assertIn('held, resting', C.blocked(item('x', '2027-01-08T12:00:00-06:00', art_id='Feed'), 'instagram', dt.datetime(2027, 1, 8, 12, tzinfo=C.TZ), []))
+    def test_quotes_beside_a_reference(self):
+        src = B.norm('Yahweh is my shepherd; I shall lack nothing.')
+        for s in ('“The Lord is my shepherd” — Psalm 23:1', "Psalm 23:1: 'The Lord is my shepherd'", '«The Lord is my shepherd» (Psalm 23:1)'): self.assertTrue(B.loose_quotes(s, src), s)
+        for s in ('“Yahweh is my shepherd” — Psalm 23:1', 'He said “see you at noon” and left.', 'It’s fine, and that’s all. Psalm 23:1'): self.assertFalse(B.loose_quotes(s, src), s)
 
 
 class Index(unittest.TestCase):

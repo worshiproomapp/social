@@ -98,7 +98,7 @@ platform-level traffic comes from Cloudflare's referrer report and guide-level s
 
 TikTok 5, Instagram 4, Pinterest 5 per week, each a ceiling (quality first). Why (Dec 7 audit, the private `analytics/reports/` and the
 audit doc): every TikTok got its own ~90–140 view test regardless of volume, so each TikTok post is an independent sample
-(Buffer's 11.4M-post study: steepest per-post gain at 2–5 a week); Instagram feed posts reached 1–2 people with no
+(Buffer's 11.4M-post study: steepest per-post gain at 2–5 a week); Instagram feed posts reach almost nobody without
 followers while Reels reach non-followers, so Instagram runs 4 Reels; Pinterest wants fresh pins weekly.
 
 **TikTok:** painted 13 s films, rotating Room, Immersive and Daily. **Instagram:** Reels only, each composed for Instagram (never the TikTok

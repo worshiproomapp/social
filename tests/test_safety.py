@@ -77,7 +77,7 @@ class Reconcile(unittest.TestCase):
         build = os.path.join(d, 'build.json'); json.dump([it], open(build, 'w'))
         committed = os.path.join(d, 'committed.json'); json.dump([dict(it, buffer_id='gone')], open(committed, 'w'))
         empty = os.path.join(d, 'buffer.json'); json.dump([], open(empty, 'w'))
-        p = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'reconcile.py'), build, empty, '--record', committed], capture_output=True, text=True)
+        p = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'reconcile.py'), build, empty, '--record', committed, '--now', '2098-12-20T00:00:00Z'], capture_output=True, text=True)
         self.assertEqual(json.loads(p.stdout)['held'], [it['id']])   # not recreated: the committed copy knew it had an id
         shutil.rmtree(d)
 

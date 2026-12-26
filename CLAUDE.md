@@ -149,7 +149,8 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
 8. Schedule, duplicate-safe. The write log `content/schedules/<pack>.writes.json` (committed) carries `preview_live_at` and one entry per
    post: `{stage, at}` with stages `create-sent` (called, answer pending or lost), `created` (id known), `refused` (Buffer clearly rejected it).
    Write the entry BEFORE the call; commit and push after every attempt. `preview_live_at` = the push time plus 2 minutes, set once,
-   confirmed by the first create that Buffer accepts (it fetches the media from Pages); never earlier. Loop:
+   confirmed by the first create that Buffer accepts (it fetches the media from Pages); never earlier (on a later day: the commit that added the media, plus
+   2 minutes; if in doubt, now). Each `create-sent` entry also carries `when`, the time actually sent. Loop:
    a. `list_posts` with status scheduled, sending, sent, error, draft, needs_approval since last Monday, every page → `ops/buffer-now.json` (as saved by the connector; the tools read its shapes and stop on anything else);
       `python3 tools/reconcile.py build/<pack>/schedule.json ops/buffer-now.json --record content/schedules/<pack>.json --writes
       content/schedules/<pack>.writes.json --now <listing time, ISO UTC>`.
@@ -183,9 +184,9 @@ Thursday 1:17 PM CT. Read-only unless something is wrong:
 3. Next week's pack exists but isn't fully scheduled: run step 8 for it with its write log (no store needed). `build/` is not in the repository, so the first
    argument of `reconcile.py` is `content/schedules/<pack>.json`. The window is measured from its
    `preview_live_at`; reconcile moves or holds anything inside it. Ambiguous writes are created only once reconcile confirms they don't exist.
-4. No pack for next week: run Weekly run steps 1 and 3-9, KEEPING THE RECOVERY LOCK (skip steps 2 and 10: you already hold it). Build the whole week; reconcile
-   moves what falls inside the window to a later free day, or holds it. The Monday pin and Tuesday Reel are the ones that move: check with
-   `BUILD_NOW` unset, move them in the pack first if the check asks for it, and take a moved Reel (and only it) out of the test (`fallback` says why).
+4. No pack for next week: run Weekly run steps 1 and 3-9, KEEPING THE RECOVERY LOCK (skip steps 2 and 10: you already hold it). Build the whole week. Reconcile
+   would move what falls inside the window, but the check already refuses it, so change the pack first: the Monday pin goes to Tuesday 8 PM; the Tuesday Reel
+   goes to Friday noon with its `experiment` removed, its `pair` kept and a `fallback` reason (its other half then passes alone and is not read). `short` is not needed.
 5. Then step 9: painted backups, then flagged open slots. Nothing else may fill a slot.
 6. Release the lock. Notify only if it repaired something, or could not.
 

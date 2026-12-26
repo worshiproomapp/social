@@ -165,7 +165,7 @@
    "not_measurable": "Buffer returns no saves, follows, completion, replays or retention curve for TikTok. They are unavailable, not zero. If the owner reads them in the app they are recorded as his reading, with the date.",
    "reading": "Each film is read twice: day 3 (2 to 5 days old) and day 14 (12 to 17 days old), tools/readings.py. The verdict uses day 14. The last film (Feb 12) reaches day 14 on Feb 26.",
    "decision": "PRELIMINARY LEAD for an arm only if all hold at day 14: 6+ films and 300+ reach per arm; 10+ shares in the leading arm and 5+ more than the other; shares per 100 at least 1.5x, still 1.5x and still 5+ shares without the leader's best film; and median watch seconds no more than 10% lower. If shares are too few, a separate WATCH SIGNAL is reported when one arm's median watch is 1.25x or more and it is ahead in 6+ of 8 pairs: a reason to repeat the test, never a win. Otherwise INSUFFICIENT EVIDENCE or NO CLEAR DIFFERENCE, said plainly.",
-   "expected_power": "Simulated 2026-12-25 on our own uneven TikTok numbers (17 posts, 9 shares in all): with two identical formats the rule names a false leader about 1 time in 10; a format that truly doubles shares is named about 1 time in 5, one that triples them about 1 in 3. Most likely outcome: INSUFFICIENT on shares, with a readable difference in watch seconds. The test is worth running for the watch time and the craft; a formal share winner in four weeks is unlikely at today's reach.",
+   "expected_power": "Low: the rule names a false leader about 1 time in 10, and a format that truly doubles shares about 1 time in 5. The most likely outcome is INSUFFICIENT. That is why nothing here forces a winner.",
    "next_step": {
     "lead": "repeat with 8 new pairs before adopting; until then keep 2 and 2",
     "watch_signal": "repeat once with stronger openings in both arms",
@@ -173,7 +173,7 @@
    },
    "baseline": {
     "read": "2026-12-25",
-    "tiktok": "15 posts since Dec 1 (old looks): median reach 94, 1,633 reached in all, 8 shares (0.5 per 100), median average watch 2.45 s"
+    "tiktok": "kept in the private analytics/insights.md"
    },
    "review": "every Wednesday as counts; verdict in the 2027-03-03 report",
    "music": "Approved by the owner 2026-12-25. High Country and The Far Side of Quiet are used only where he asked: open-road and atmospheric moments."
@@ -200,7 +200,7 @@
    "decision": "payoff wins only if it is not worse on average watch seconds AND better by 1.5x on at least one of reach or likes+shares per 100 reach. Shorter videos raise watched % mechanically, so watched % alone never decides.",
    "allocation": "Each weekly pack: 1 current-system video, the other TikTok videos payoff, until each arm has 4 judgeable posts made after 2026-12-14; legacy December videos are reported separately (time-confounded).",
    "closed": "2026-12-25",
-   "why": "Closed early by the owner's decision of 2026-12-25 (both systems used the retired galaxy look). Result at close: INSUFFICIENT EVIDENCE. current: 1 judgeable post, 89 reach, 1.75 s average watch, 2 likes+shares. payoff: 3 judgeable posts, 496 reach (median 130), 3.65 s average watch, 96 likes+shares, most of them from one post (Dec 18: 272 reach, 68). The rule needed 4+ posts and 300+ reach per arm. The gap describes four posts; it is not a win. What carries over as a hypothesis: words readable on the first frame and a short loop, which every painted layout keeps."
+   "why": "Closed early by the owner's decision of 2026-12-25 (both systems used the retired galaxy look). Result at close: INSUFFICIENT EVIDENCE. Result and numbers are in the private analytics/insights.md."
   },
   {
    "name": "ig-render",
@@ -221,7 +221,7 @@
    "decision": "ig-render adopted if reach is 1.5x or more over 4+ posts per arm and replicated.",
    "allocation": "identical arm = the queued December Reels (Dec 3, 13, 21, 25: same files as their TikToks); every new Reel is ig-render. Caveat: the arms are in different weeks. Posts through Dec 27 count; W53 Instagram Reels publish after the review, so they carry no experiment tag.",
    "closed": "2026-12-25",
-   "why": "Closed 2026-12-25 with INSUFFICIENT EVIDENCE: the Dec 27 Reel that would have completed it was replaced by a painted one, the arms ran in different weeks, and Reels reached a median of 7 accounts. No conclusion about rendering separately for Instagram; every painted Reel is composed for Instagram anyway."
+   "why": "Closed 2026-12-25 with INSUFFICIENT EVIDENCE: a painted Reel replaced the last one, and the arms ran in different weeks. No conclusion about rendering separately for Instagram; every painted Reel is composed for Instagram anyway. Result and numbers are in the private analytics/insights.md."
   },
   {
    "name": "pin-video",
@@ -347,7 +347,7 @@
    "reading": "Each Reel is read once, at the first weekly snapshot where it is 3 or more days old (Tue 8 days, Wed 7, Thu 6, Sat 4; equal across arms by the weekday plan). The Wednesday run takes the snapshots.",
    "zero_handling": "an arm under 300 summed reach: INSUFFICIENT; under 3 interactions in either arm: counts only, no ratio; zero against zero is never a difference.",
    "decision": "Two-sided. PRELIMINARY LEAD for an arm only if, with 6+ Reels and 300+ summed reach per arm: its median AND pooled reach are at least 1.5x the other's, still 1.5x pooled without each arm's biggest Reel, it is ahead in at least 6 of 8 pairs, and its average watch seconds are no more than 20% lower. Response is judged separately: engagement per 100 reach at least 1.5x with 10+ interactions in the leading arm and 3+ in the other. Otherwise NO CLEAR DIFFERENCE or INSUFFICIENT. A lead is adopted only after a replication or the owner's own decision.",
-   "expected_power": "Simulated 2026-12-21 on the reach of all eight Reels sent so far (3 to 110, very uneven): with two identical systems the reach rule names a false leader about 1% of the time; about two times in three the result is INSUFFICIENT; a system that is truly 2x better is named only about 1 time in 8. This test is mainly a public launch of the new look with careful learning; a formal winner is unlikely at today's reach.",
+   "expected_power": "Low at this audience size: a system that is truly twice as good is named only about 1 time in 8. Result and numbers are in the private analytics/insights.md.",
    "caveats": "Neither arm is the old look, so a lead says nothing about either system against the galaxy; past galaxy Reels are context only. The systems differ in art, layout, music, length and the AI info label at once, so a lead says which system, not why.",
    "review": "the first Wednesday run after the last Reel is 3+ days old (2027-02-03 if start_week is 2027-W01); interim reads every Wednesday are descriptive only and never stop the test early",
    "after": "Owner's decision 2026-12-21: from W05 the two systems keep alternating as ig-rotation, a separate record. The run that builds W05 (2027-01-27) sets this experiment to 'reading' (all posts made, evaluation pending; it accepts no more posts), starts ig-rotation, and changes nothing here. The 2027-02-03 read uses only this experiment's own 16 Reels; then status 'closed' with the verdict in 'why'. If the start slipped, both dates move with start_week.",
@@ -564,7 +564,7 @@
    "channel": "instagram",
    "status": "retired",
    "since": "2026-12-07",
-   "why": "Both arms reached about 1 person; feed posts are paused (content/cadence.json).",
+   "why": "Almost no reach in either arm; feed posts are paused (content/cadence.json). Result and numbers are in the private analytics/insights.md.",
    "arms": [
     "carousel",
     "image"
