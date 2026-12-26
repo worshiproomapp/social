@@ -116,7 +116,7 @@ def choose(st, s, layout, rows, keep, bad, holds, me):
         if not ok: why[reason] = why.get(reason, 0) + 1; continue
         track = None
         if ch != 'pinterest':
-            pool = [a] * (a in T_) + sorted(t for t, x in T_.items() if t != a and x.get('light') in (sc.get('light'), 'any') and not x.get('credit') and not x.get('care') and not x.get('occasion'))
+            pool = [a] * (a in T_) + sorted(t for t, x in T_.items() if t != a and x.get('light') in (sc.get('light'), 'any') and not x.get('credit') and not x.get('care') and not x.get('occasion') and not x.get('selective'))
             pool = [t for t in pool if t not in bad and T_[t]['family'] not in fams and not st.track_blocked(t)]
             if not pool: why['no soundtrack free'] = why.get('no soundtrack free', 0) + 1; continue
             use = lambda t: sum(r.get('track') == t for r in rows)

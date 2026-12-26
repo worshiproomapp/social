@@ -32,13 +32,15 @@ Choose it before writing. The opening, picture, words, caption and ask all serve
 
 ## By platform
 
-- **TikTok: found by strangers.** It reaches about 94 people a post and has given us nearly all our shares. Objectives: `share`, `watch`,
+- **TikTok: found by strangers.** It has given us nearly all our shares. Objectives: `share`, `watch`,
   `connect`, some `comment`. The first line must be a moment someone recognizes in a second. The current test (`tt-story`) asks whether
   stories are sent more. Captions are short and human; nothing in them can be tapped.
-- **Instagram: a place to come home to.** Reach is still tiny (median 7 before the new look), so ask for little. Objectives: `connect`,
+- **Instagram: a place to come home to.** The audience is still tiny, so ask for little. Objectives: `connect`,
   `save`, `share`. Series give a reason to follow. The profile grid should look like one gallery.
 - **Pinterest: people searching for help.** Objective: `save`, later `visit`. The title is what they would type. The pin gives a complete
   page; the guide goes further. No ask is needed: the link is the ask. Judge pins at 30 days or more.
+  Specific jobs are found more than general verses: a plan to print, a list, prompts, a first step, a prayer for one situation. Say the search idea once
+  in the title and once, in other words, in the description. Every new pin has its own picture and layout; never a near-copy of the last one.
 
 ## Openings, tracked as `opening`
 

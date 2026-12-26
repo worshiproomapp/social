@@ -21,7 +21,7 @@ Queued posts are never rewritten because of numbers. A running experiment's rule
 2. **Learn.** Write the report's Creative read. Separate what happened from what we think. When a post does well, list every way
    it differed (moment, on-screen opening, passage length, music, day, caption) before naming a cause.
 3. **Search.** Two or three web searches, each on a different question from the list below, not last week's again. Log what is
-   useful in `content/insights.md` with its source and evidence level. Never copy an asset, identity or wording.
+   useful in `$WR_ART_STORE/analytics/insights.md` with its source and evidence level. Never copy an asset, identity or wording.
 4. **Try.** Put one deliberate change into the week being built now, on the owner's direction not to wait for a formal read. Log it below.
 5. **Recommend.** At most two recommendations in the report: what, why, the evidence, the cost (always no spending), and what the
    owner would need to approve. If nothing is worth his time, say so.
@@ -51,6 +51,7 @@ Nothing waits for the first formal read (Feb 3).
 | C1 | W53 (Dec 23 build) | all new posts, every arm | The on-screen opening names one recognizable moment or hurt, in the reader's own words; the caption opens there too | watch seconds; likes, saves and shares per 100 reached | 2027-01-13 | |
 | C2 | Dec 26 on | all channels | Original paintings replace the old looks; one complete thought on frame 0; closings vary | watch seconds; saves and shares per 100 reached (against the Dec 25 baselines in `content/strategy.md`; context, not proof) | 2027-01-20 | |
 | C3 | W01 (Dec 30 build) | all | One objective and at most one ask per post, tied to the day it will help; one in three asks nothing | shares and saves per 100 reached, day 3 | 2027-01-27 | |
+| C5 | W02 (Jan 6 build) | Pinterest | Three of five pins a week do one specific job someone searches for (a plan, a list, prompts, a first step), each with a clearly different picture and layout; the description repeats the title's idea once in other words | median impressions at day 14 and day 30, against the December pins | 2027-02-17 | |
 | C4 | W01 | all video | Still words, sound that loops without a fade, brighter pictures where the words stay readable | average watch seconds, day 3 | 2027-01-27 | |
 
 Search list: Christian Reels and short prayers that travelled this month; illustrated, quiet or faceless formats; what people
@@ -71,31 +72,27 @@ fixed or the post is replaced; it is never averaged away by a strong one.
 | Picture | Does the image tell part of the story the words leave out? Would it be recognized in the grid without the wordmark? |
 | Reason to follow | Does someone who liked this know there will be more of it? (a named series, a familiar shape, a consistent voice) |
 
-## The Wednesday report (from 2026-12-30)
+## The Wednesday report (from 2026-12-30; the owner's list of 2026-12-25)
 
-Start from `tools/weekly.py` (published, scheduled next, this week against the week before and our own four-week baseline, best and worst,
-who commented or shared, followers). Then answer in plain words, about 250 in the report and 150 in the message:
+Start from `tools/weekly.py`. It gives raw totals AND rates per 100 people reached, because bigger reach alone proves nothing. The full report is
+private (`$WR_ART_STORE/analytics/reports/`), about 300 words; the message to the owner is about 200. In plain words:
 
-1. **Published and next.** Counts per channel, the first post, the preview link.
-2. **Best and worst**, by name and number, and what was different about them.
-3. **Real engagement.** Which posts were shared, saved or answered. Likes come last.
-4. **Are we growing?** Reach and shares against the week before and the baseline; followers only when someone has written the totals down.
-5. **What we learned about the people watching.** Marked Counted, Pattern or Suspect (`content/measurement.md`).
-6. **What is still uncertain.**
-7. **The one improvement in the week just built**, per channel, in every arm of a test, with the number it should move and the check date.
-8. **Your attention.** "None", or one question with a recommendation.
+1. **Published.** What went out, per channel.
+2. **Next.** What is scheduled, the first post, the preview link.
+3. **Automations.** Did every run succeed this week: daily readings (`analytics/runs.csv`: days run, days missed, stale numbers), last Thursday's
+   recovery, this build. Name any miss.
+4. **By platform.** Totals and per 100 reached, against last week and our four-week baseline. Pins at day 14 and day 30 only.
+5. **Strongest and weakest post**, by rate as well as reach, and what was different about each.
+6. **What we learned** about artwork, music, openings, topics and asks. Marked Counted, Pattern or Suspect (`content/measurement.md`).
+7. **Experiments.** Posts so far per arm, the verdict line from `tools/analyze.py` word for word, and how sure we are. Never a forced winner.
+8. **Next improvement**, per channel, in every arm of a test, with the number it should move and the check date; earlier ones whose date has come.
+9. **Creative gaps.** Only when new art or music would clearly help: one consolidated brief for the creative director, ready to copy.
+10. **Your attention.** "None", or one question with a recommendation.
 
-Also each week: two or three current sources on creative approaches or platform changes, dated and logged in `content/insights.md`, turned into
+A number nobody can see is "not available". A post without a reading is "not read". Neither is ever zero.
+
+Also each week: two or three current sources on creative approaches or platform changes, dated and logged in `$WR_ART_STORE/analytics/insights.md`, turned into
 at most one deliberate change. A trend is not a reason. Never two changes at once on a channel with a running test.
-
-### The short form (the five-part brief that opened reports from Dec 23; its questions live on above)
-
-1. **Best and worst.** One of each, by name and number, among posts 3+ days old (pins 30+). Say what was different about them.
-2. **What we learned or suspect.** One or two lines, each marked "Learned" (counted) or "Suspect" (hypothesis).
-3. **Improving next.** The one change in the week just built, and that both arms got it.
-4. **How we'll know.** The number, and the check date. Report any earlier change whose check date has come.
-5. **Your decision.** "None", or one question with a recommendation. Only spending, a new look or split, a new channel, more
-   posts, account changes or a safety concern belong here.
 
 Write one line per new Instagram post in the report: its weakest of the six, and what was done about it.
 

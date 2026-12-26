@@ -82,10 +82,11 @@
    "not_measurable": "Retention curve, completion rate, replays, profile visits and link taps are not in what Buffer returns for Reels. They are visible in the Instagram app only; nobody should infer them.",
    "baseline": {
     "read": "2026-12-25",
-    "instagram": "13 old-look Reels since Dec 1: median reach 7, total 252, 15.9 engagements per 100 reached, 3.84 s average watch"
+    "instagram": "kept in the private analytics/insights.md"
    },
    "decision": "Reach: 6+ Reels and 300+ reach per arm, median AND pooled reach 1.5x, still 1.5x without each arm's biggest Reel, ahead in 6+ of 8 pairs, watch seconds no more than 20% lower. Response: 300+ reach per arm, 10+ actions in the leader and 3+ in the other, 1.5x per 100 reached. Otherwise INSUFFICIENT EVIDENCE or NO CLEAR DIFFERENCE, said plainly. At the current median reach most blocks will be insufficient.",
-   "review": "every Wednesday as counts; a verdict only at a block end"
+   "review": "every Wednesday as counts; a verdict only at a block end",
+   "reading": "Day 3: the reading closest to 3.0 days, taken 2 to 5 days after publishing, the same for both arms (tools/readings.py). Set 2026-12-25, before the first post, when daily collection replaced Wednesday snapshots."
   },
   {
    "name": "tt-story",
@@ -174,7 +175,8 @@
     "read": "2026-12-25",
     "tiktok": "15 posts since Dec 1 (old looks): median reach 94, 1,633 reached in all, 8 shares (0.5 per 100), median average watch 2.45 s"
    },
-   "review": "every Wednesday as counts; verdict in the 2027-03-03 report"
+   "review": "every Wednesday as counts; verdict in the 2027-03-03 report",
+   "music": "Approved by the owner 2026-12-25. High Country and The Far Side of Quiet are used only where he asked: open-road and atmospheric moments."
   },
   {
    "name": "tt-system",

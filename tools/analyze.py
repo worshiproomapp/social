@@ -1,6 +1,6 @@
 """Performance analysis with denominators and sample-size rules.
 
-    python3 tools/analyze.py metrics/2026-12-01.json [--out content/reports/2026-12-01.md]
+    python3 tools/analyze.py <listing.json> [--out <store>/analytics/reports/<date>.md]
 
 Input: a JSON list of Buffer post nodes from `list_posts` (status sent, includeMetrics true), saved as-is.
 It joins each post to its pack entry in content/schedules/*.json by media URL and channel, so every row
@@ -267,18 +267,18 @@ def rotation_blocks(er, exp, first_read=None, plan=None):
     return L
 
 
-def first_reads(path=None, min_age=3.0):
-    """post id -> its reading in the first Wednesday snapshot at 3+ days of age (metrics/ledger.csv). Wednesday runs only, so
-    the twice-monthly health check never gives one arm an earlier reading than the other."""
+def first_reads(path=None):
+    """post id -> its day-3 reading: the one closest to 3.0 days among those taken 2 to 5 days after publishing, the same rule for both arms
+    (tools/readings.py). Changed 2026-12-25, before the first ig-layout post, when daily collection replaced the Wednesday-only snapshots."""
     import csv
-    path = path or os.path.join(ROOT, 'metrics', 'ledger.csv'); best = {}
+    path = path or __import__('private').home('ledger.csv'); best = {}
     if not os.path.exists(path): return {}
     num = lambda v: None if v in (None, '') else float(v)
     for r in csv.DictReader(open(path)):
-        try: age, day = float(r['age_days']), dt.date.fromisoformat(r['snapshot_at'][:10])
+        try: age = float(r['age_days'])
         except (KeyError, ValueError, TypeError): continue
-        if not r['post_id'] or age < min_age or day.weekday() != 2: continue
-        if r['post_id'] not in best or age < best[r['post_id']][0]:
+        if not r['post_id'] or not 2 <= age <= 5: continue
+        if r['post_id'] not in best or abs(age - 3) < abs(best[r['post_id']][0] - 3):
             best[r['post_id']] = (age, dict(denom=int(num(r['reach']) or num(r['views']) or 0), watch=num(r['averageTimeWatched']), follows=num(r['follows']),
                                             likes=int(num(r['reactions']) or 0), **{k: int(num(r[k]) or 0) for k in ('comments', 'saves', 'shares')}))
     return {k: v[1] for k, v in best.items()}
@@ -336,6 +336,6 @@ if __name__ == '__main__':
     md = report(rows(nodes, dt.datetime.now(dt.timezone.utc)))
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
     if out:
-        os.makedirs(os.path.dirname(out), exist_ok=True); open(out, 'w').write(md); print('wrote', out)
+        import private; open(private.out(out), 'w').write(md); print('wrote', out)
     else:
         print(md)

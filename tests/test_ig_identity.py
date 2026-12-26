@@ -107,11 +107,11 @@ class Decision(unittest.TestCase):
         self.assertIn('counts only', self.v([50] * 8, [50] * 8, act=(0, 3)))
         self.assertIn('response verdict: PRELIMINARY LEAD for painted', self.v([50] * 8, [50] * 8, act=(1, 3)))
     def test_other_experiments_untouched(self): self.assertEqual(A.pair_decision(self.rows([1], [1]), 'ig-render'), [])
-    def test_reading_is_the_first_wednesday_at_three_days(self):
+    def test_reading_is_the_one_closest_to_day_three(self):
         f = tempfile.NamedTemporaryFile('w', suffix='.csv', delete=False, newline=''); w = csv.writer(f)
         w.writerow('snapshot_at,age_days,post_id,reach,views,averageTimeWatched,reactions,comments,shares,saves,follows'.split(','))
         for at, age, reach in (('2027-01-13', 1, 5), ('2027-01-15', 3.1, 20), ('2027-01-20', 8, 40), ('2027-01-27', 15, 90)): w.writerow([at + 'T00:00:00Z', age, 'x', reach, reach, 2.5, 1, 0, 0, 1, ''])
-        f.close(); r = A.first_reads(f.name)['x']; self.assertEqual((r['denom'], r['saves'], r['follows']), (40, 1, None))
+        f.close(); r = A.first_reads(f.name)['x']; self.assertEqual((r['denom'], r['saves'], r['follows']), (20, 1, None))
 
 
 if __name__ == '__main__':

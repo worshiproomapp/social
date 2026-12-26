@@ -1,8 +1,8 @@
 """Performance history that outlives Buffer's 30-day window.
 
-    python3 tools/ledger.py metrics/<date>.json [--snapshot-at 2026-12-09T19:45:00Z]
+    python3 tools/collect.py <listing.json>        the normal way in: ledger, slim snapshot and run record together
 
-Appends one row per sent post per observation to metrics/ledger.csv (long format: a post appears once per
+Appends one row per sent post per observation to the PRIVATE ledger (analytics/ledger.csv in the art store) (long format: a post appears once per
 snapshot in which Buffer reported fresh metrics). Every row records WHEN it was measured and how old the post was
 then, so nothing is ever labeled a "day 3" or "day 30" figure unless it was actually measured at that age:
   measured_at   Buffer's metricsUpdatedAt for the post (when Buffer last refreshed its numbers)
@@ -17,7 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from reconcile import nodes_from, assets_of
 
-OUT = os.path.join(ROOT, 'metrics', 'ledger.csv')
+import private
+OUT = None   # tests may point this at a scratch file; otherwise the private ledger
 METRICS = ['reach', 'views', 'impressions', 'averageTimeWatched', 'totalTimeWatched', 'reactions', 'comments', 'shares', 'saves',
            'follows', 'clicks', 'engagementRate']
 TRAITS = ['objective', 'cta', 'opening', 'emotion', 'theme', 'job', 'layout', 'art', 'setting', 'tone', 'color', 'track', 'music', 'hook', 'weekday', 'hour']   # what the viewer saw, from the schedule
@@ -42,8 +43,13 @@ def traits(p, sent):
     return {k: ' '.join(str(v).replace('|', ' ').split()) for k, v in d.items()}
 
 
+def path():
+    return OUT or private.home('ledger.csv')
+
+
 def upgrade(by_bid):
     """Add the descriptive columns to an older ledger once. Measurements are never changed."""
+    OUT = path()
     if not os.path.exists(OUT): return
     with open(OUT) as f: rd = csv.DictReader(f); rows = list(rd); have = rd.fieldnames
     if have == COLS: return
@@ -57,18 +63,20 @@ def ts(s):
 
 
 def append(snapshot, snapshot_at):
-    by_bid, by_asset = schedule_index()
+    OUT = path(); by_bid, by_asset = schedule_index()
     upgrade(by_bid)
     seen = set()
     if os.path.exists(OUT):
         for r in csv.DictReader(open(OUT)): seen.add((r['buffer_id'], r['measured_at']))
-    rows = []
+    rows, skipped, had = [], 0, len(seen)
     for n in nodes_from(snapshot):
         if n.get('status') != 'sent' or not n.get('metrics'): continue
         a = assets_of(n)
         p = by_bid.get(n['id']) or (by_asset.get((n['channelService'], a[0])) if a else None) or {}
-        measured = n.get('metricsUpdatedAt') or snapshot_at
+        measured = n.get('metricsUpdatedAt')
+        if not measured: skipped += 1; continue   # an undated number can't be placed at an age
         if (n['id'], measured) in seen: continue
+        seen.add((n['id'], measured))
         sent = n.get('sentAt') or n.get('dueAt')
         m = {x['type']: x.get('value') for x in n['metrics']}
         x = p.get('experiment') or {}
@@ -83,7 +91,8 @@ def append(snapshot, snapshot_at):
         w = csv.DictWriter(f, fieldnames=COLS)
         if new: w.writeheader()
         w.writerows(rows)
-    print(f'ledger: +{len(rows)} rows ({len(seen) + len(rows)} total)')
+    print(f'ledger: +{len(rows)} rows ({had + len(rows)} total)' + (f', {skipped} undated readings skipped' if skipped else ''))
+    return dict(added=len(rows), skipped=skipped)
 
 
 if __name__ == '__main__':

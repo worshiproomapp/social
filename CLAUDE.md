@@ -74,11 +74,13 @@ Naming: pack id = ISO week, e.g. `2027-W02`: `content/packs/2027-W02.json` (`"pa
 - `content/playbook.md`: the writing standard and QA. `content/illustrated.md`: spec fields, eligibility, disclosure, rights.
 - `content/engagement.md`: one objective and at most one ask per post. `content/measurement.md`: what is available, day-3 and day-14 readings.
 - `content/improvement.md`: the weekly loop (look, learn, search, try, recommend) and what the run decides alone.
-- `content/strategy.md`: purposes, funnel, UTM, pillars. `content/insights.md`: dated observations with denominators.
+- `content/strategy.md`: purposes, funnel, UTM, pillars. `$WR_ART_STORE/analytics/insights.md`: dated observations with denominators.
 - `content/experiments.json`: the registry. Running: `ig-layout`. Planned: `tt-story`
   (the W03 build starts it if its `starts_after` conditions hold). Only `tools/analyze.py` verdicts change strategy, and a PRELIMINARY
   finding is adopted only after a replication agrees. Retired tests keep their results and are never reopened or pooled.
-- `metrics/ledger.csv`, `ops/implementation-log.md`, `content/guides-text/<slug>.txt` (guide wording).
+- **Performance data is private** (owner, 2026-12-25). Ledger, snapshots, reports, insights and the Pinterest file live in `$WR_ART_STORE/analytics/`
+  (the private store), never in this repository, its commit messages or its previews. `tools/private.py` refuses a public path.
+- `ops/implementation-log.md`, `content/guides-text/<slug>.txt` (guide wording).
 
 ## Writing the pack
 
@@ -116,19 +118,19 @@ applies); say why in the log if you do. Write the words for that painting: the p
 Everything is idempotent. Never call `create_post` outside step 8's loop.
 
 1. Get this repo (push access) and the private store `worshiproomapp/social-art` (both are attached to the scheduled task; otherwise
-   `add_repo` with read access for the store). Set `WR_ART_STORE=<store path>` in every shell call (it does not carry over). `pip install --break-system-packages --no-deps
+   `add_repo` with push access: only `analytics/` is ever written there). Set `WR_ART_STORE=<store path>` in every shell call (it does not carry over). `pip install --break-system-packages --no-deps
    tinysoundfont`; confirm `ffmpeg`, Pillow, numpy and `cv2` (opencv-python-headless). Run every suite: `for t in tests/test_*.py; do python3 $t; done`
    (all must pass) and `python3 tools/illustrated/verify_store.py` (log its line).
    A damaged file: the planner skips that painting; go on and report it. No store at all: skip steps 4-8, go to step 9 (painted backups
    need only this repo), and start the message with ACTION NEEDED.
 2. `python3 tools/lock.py acquire weekly-<pack>`. Exit 2 = another run holds it: stop and report nothing.
 3. Buffer: `get_account`; `list_channels`; `list_posts` scheduled AND sent in the last 9 days → `ops/buffer-<date>.json` (not committed).
-   `list_posts` with `includeMetrics` (sent, last 8 weeks) → `metrics/<date>.json`; `python3 tools/ledger.py metrics/<date>.json`;
-   `python3 tools/weekly.py ops/buffer-<date>.json --out content/reports/<date>-facts.md` (published, next, this week against before);
-   `python3 tools/analyze.py metrics/<date>.json --out content/reports/<date>.md`. The report opens with the Wednesday brief
+   `list_posts` with `includeMetrics` (sent, last 8 weeks) → `/tmp/metrics.json`; `python3 tools/collect.py /tmp/metrics.json --run weekly`;
+   `python3 tools/weekly.py ops/buffer-<date>.json --out $WR_ART_STORE/analytics/reports/<date>-facts.md` (published, next, this week against before);
+   `python3 tools/analyze.py /tmp/metrics.json --out $WR_ART_STORE/analytics/reports/<date>.md`. The report opens with the Wednesday report
    (`content/improvement.md`), written once the pack is built, and its "Creative read" is your own: look at each new post at phone size next
    to its numbers. **What we saw** (counts), **What we think** (lines start "Hypothesis:" and name the posts), **What we'll try next** (goes into
-   both arms). Never say a layout is winning unless the verdict line does. First Wednesday of a month: also `content/reports/<YYYY-MM>-review.md`.
+   both arms). Never say a layout is winning unless the verdict line does. First Wednesday of a month: also `<YYYY-MM>-review.md` there.
 4. `python3 tools/illustrated/plan_week.py <pack>` BEFORE writing the pack file. Copy posts marked `written` from the store's `specs/` (`ig-layout.json`, `written.json`,
    `tt-story.json`: both the specs and the posts, exactly; W02 may be improved in both halves of a pair). W01 is complete there. On Jan 13 (W03)
    check `tt-story`'s `starts_after`; if it holds, set it `running` with `since`, else follow its fallback. Write the rest. Instagram: two matched pairs, each one Room and one Immersive
@@ -142,7 +144,7 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
 6. QA (`content/playbook.md`): Read every pin; pull frames at 0 s, midpoint and the last frame of every video, at 360 px wide and at the Instagram
    3:4 grid crop. Is the painting clear, the subject uncovered, every word easy to read, the week varied side by side? Then the craft review.
    Measure loudness (about -18.5 LUFS, peaks under -1.5 dBFS) and that first and last frames match. Fix and rebuild anything off.
-7. Commit media, previews, schedule, pack, ledger, reports and an empty write log (`{"intents": {}}`); push; wait 2 minutes for Pages.
+7. Commit and push the store's `analytics/` (see "Daily readings"). Then commit media, previews, schedule, pack and an empty write log (`{"intents": {}}`); push; wait 2 minutes for Pages.
 8. Schedule, duplicate-safe. The write log `content/schedules/<pack>.writes.json` (committed) carries `preview_live_at` and one entry per
    post: `{stage, at}` with stages `create-sent` (called, answer pending or lost), `created` (id known), `refused` (Buffer clearly rejected it).
    Write the entry BEFORE the call; commit and push after every attempt. `preview_live_at` = the push time plus 2 minutes, set once,
@@ -164,8 +166,8 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
    `ops/open-slots.json` (channel, time, why, date found), leave the slot open, and report it. Replace each used backup in the next pack's
    commit (same layout and channel, 3 per channel, then update `ops/reserve-state.json` `visible_since`).
 10. Commit, push, `python3 tools/lock.py release weekly-<pack>`.
-11. Final message, plain words, about 150: the schedule line (preview link, counts, first post), then the five-part brief (`content/improvement.md`):
-    best and worst; learned or suspect; one specific improvement next week; how we'll know; whether anything needs his decision. ACTION NEEDED
+11. Final message, plain words, about 200: the schedule line (preview link, counts, first post), then the Wednesday report's ten points
+    (`content/improvement.md`), one line each. ACTION NEEDED
     first when something does (a shortage, a damaged painting, a held or failed post, access). Name any published post with comments. If a
     painted post published without its AI label (`get_post` `isAiGenerated`), start with that. Append one line to `ops/implementation-log.md`.
 
@@ -174,25 +176,29 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
 Thursday 1:17 PM CT. Read-only unless something is wrong:
 1. Clone, `tools/lock.py acquire recovery-<date>` (exit 2 = a run is active: stop).
 2. `list_posts` → `python3 tools/coverage.py ... --plan` for this week and next. Also `list_posts` with `includeMetrics` (sent, last 21 days) →
-   `metrics/<date>.json` → `python3 tools/ledger.py metrics/<date>.json --snapshot-at <now, ISO UTC>` (a reading, not a repair: commit it, don't mention it).
+   `/tmp/metrics.json` → `python3 tools/collect.py /tmp/metrics.json --run recovery`; push the store's `analytics/` (a reading, not a repair: don't mention it).
 3. Next week's pack exists but isn't fully scheduled: run step 8 for it with its write log (no store needed). The window is measured from its
    `preview_live_at`; reconcile moves or holds anything inside it. Ambiguous writes are created only once reconcile confirms they don't exist.
 4. No pack for next week: run Weekly run steps 1-8 for posts dated 5+ days out.
 5. Then step 9: painted backups, then flagged open slots. Nothing else may fill a slot.
 6. Release the lock. Notify only if it repaired something, or could not.
 
-## Metrics snapshot (PROPOSED third scheduled task, Monday and Saturday: not created, waits for the owner's approval)
+## Daily readings (its own scheduled task; reads numbers, never publishes)
 
-Until it exists, readings are taken on Wednesday and Thursday only, so some posts have no day-3 reading. Report those as "not read", never as zero.
-
-Read-only in Buffer, about two minutes: `list_posts` (sent, last 21 days, `includeMetrics`) → `metrics/<date>.json` → `tools/ledger.py` with
-`--snapshot-at <now>` → commit, push. If another run holds the lock, wait ten minutes once, then stop. No message unless it fails twice running.
+Every evening: `list_posts` (status sent, last 40 days, `includeMetrics`, every page) → `/tmp/metrics.json` → `python3 tools/collect.py /tmp/metrics.json
+--run daily` → in the store: `git add analytics`, commit "Readings <date>", push. It writes nothing else, takes no lock, and calls no Buffer tool but
+`list_posts`. Why daily: a post reaches day 3 on any weekday, and Buffer refreshes its numbers once a day.
+- Safe to repeat: a reading is identified by post and Buffer refresh time. If the push is refused because another run pushed first:
+  `git fetch`, `git reset --hard origin/main` IN THE STORE CLONE ONLY, run collect again, push.
+- Exit 4 (stale or absent numbers): commit the run record, try nothing else. The weekly report says so; two evenings running is ACTION NEEDED.
+- The Wednesday, Thursday and twice-monthly runs collect too, so one missed evening rarely costs a reading.
+- Any other edit in the store (specs, catalog) is followed by `python3 tools/illustrated/seal_store.py` before its commit.
 
 ## Research (an ongoing duty)
 
 Monthly review: look for new creative examples from Christian, devotional, prayer, Bible and adjacent wellness brands (their
 websites, press, case studies, ad libraries, YouTube, any public page that loads), platform capability changes (Buffer, TikTok,
-Instagram, Pinterest), seasonal topics for the next 6 weeks, and search opportunities. Log findings in `content/insights.md`
+Instagram, Pinterest), seasonal topics for the next 6 weeks, and search opportunities. Log findings in `$WR_ART_STORE/analytics/insights.md`
 as observations with their source and evidence level (verified / reported / anecdote / hypothesis). Develop original ideas;
 never copy assets, identities or wording.
 

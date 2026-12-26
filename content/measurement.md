@@ -11,7 +11,7 @@ Audited 2026-12-25 against live data (70 sent posts) on the free Buffer plan. **
 | Shares | yes | yes | n/a | Buffer |
 | Saves | n/a | yes | yes | Buffer |
 | Follows from a post | n/a | some Reels only | n/a | Buffer |
-| Follower total | n/a | n/a | n/a | the apps; owner may note it in `metrics/followers.csv` (date,channel,followers) |
+| Follower total | n/a | n/a | n/a | the apps; owner may note it in the private `analytics/followers.csv` (date,channel,followers) |
 | Completion, retention curve, replays | n/a | n/a | n/a | the apps only |
 | Profile visits, bio-link taps | n/a | n/a | n/a | the apps only |
 | Outbound clicks | nothing to click | nothing to click | n/a ("pin clicks" are closeups) | Pinterest Analytics |
@@ -20,9 +20,10 @@ Audited 2026-12-25 against live data (70 sent posts) on the free Buffer plan. **
 
 ## Reading every post at the same age
 
-`metrics/ledger.csv` keeps every observation with the post's age. `tools/readings.py` picks **day 3** (2 to 5 days old) and **day 14** (12 to 17).
-Snapshots run on Wednesday (weekly run) and Thursday (recovery). A Monday and Saturday snapshot is proposed, not created; until then some posts miss the day-3 reading. A post with no
-observation in a window is "not read". Pins are judged at 30 days or more.
+Collected every evening into the private ledger with the exact time measured and the post's age then. `tools/readings.py` picks the reading closest to
+**day 3** (2 to 5 days old), **day 14** (12 to 17) and, for pins, **day 30** (28 to 35), and marks it late if it is more than 0.75, 1 or 2 days off.
+A post with no observation in a window is "not read". A number Buffer did not give is blank, never 0. Compare rates (per 100 reached) before totals.
+**Pins are never read at day 3**: on this account a pin usually gets its first impressions between day 8 and day 14, so an early zero says nothing.
 
 Every row also says what the viewer saw: objective, ask, opening, feeling, theme, job, layout, paintings, setting, brightness, color,
 track, kind of music, length, weekday and hour. `tools/weekly.py` prints a group only from 8 posts, as a pattern to test.
