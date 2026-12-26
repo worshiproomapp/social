@@ -468,7 +468,7 @@
   "alt": "A painting with the words: Before work Back to work tomorrow? Lord, when I walk in, help me remember I can ask for help.. Worship Room.",
   "tracked_link": "https://worshiproom.com/guides/prayer-for-strength?utm_source=instagram&utm_medium=social&utm_campaign=2026-W53-pack&utm_content=2026-W53p-ig-05&utm_term=prayer-for-strength",
   "kind": "video",
-  "url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-1-ig.mp4",
+  "url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-1-ig-r1.mp4",
   "creative_version": "collection2-1",
   "layout": "room",
   "art_id": "Crossing",
@@ -480,7 +480,9 @@
   "buffer_id": "6b2c2f172880381f19101368",
   "family": "c2-before-the-town-wakes",
   "verses": [],
-  "hook": "Back to work tomorrow?"
+  "hook": "Back to work tomorrow?",
+  "rollback_url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-1-ig.mp4",
+  "audio_note": "Sound repaired 2026-12-25 (steady ending, clean loop), approved by the owner. Picture stream identical. The original file stays in media/ for rollback."
  },
  {
   "id": "2026-W53p-tt-07",

@@ -12,7 +12,7 @@
   "alt": "A painting with the words: A moment to pray I checked my phone again. God, I’m waiting for news. Stay with me in the quiet between messages.. Worship Room.",
   "tracked_link": "https://worshiproom.com/guides/bible-verses-about-hope?utm_source=tiktok&utm_medium=social&utm_campaign=2026-W53-pack&utm_content=2026-W53p-tt-08&utm_term=bible-verses-about-hope",
   "kind": "video",
-  "url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-2-tt.mp4",
+  "url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-2-tt-r1.mp4",
   "creative_version": "collection2-1",
   "layout": "immersive",
   "art_id": "Kingfisher",
@@ -27,7 +27,9 @@
   "family": "c2-between-messages",
   "verses": [],
   "hook": "I checked my phone again.",
-  "reserved_note": "Owner approved 2026-12-25. Already in Buffer. Counts toward W01 and is never rebuilt, moved or doubled."
+  "reserved_note": "Owner approved 2026-12-25. Already in Buffer. Counts toward W01 and is never rebuilt, moved or doubled.",
+  "rollback_url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-2-tt.mp4",
+  "audio_note": "Sound repaired 2026-12-25 (steady ending, clean loop), approved by the owner. Picture stream identical. The original file stays in media/ for rollback."
  },
  {
   "id": "2027-W01-tt-r2",
@@ -42,7 +44,7 @@
   "alt": "A painting with the words: Sunday morning Going to church alone? Jesus, help me find the courage to ask, “Is this seat taken?”. Worship Room.",
   "tracked_link": "https://worshiproom.com/guides/bible-verses-about-fear?utm_source=tiktok&utm_medium=social&utm_campaign=2026-W53-pack&utm_content=2026-W53p-tt-09&utm_term=bible-verses-about-fear",
   "kind": "video",
-  "url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-3-tt.mp4",
+  "url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-3-tt-r1.mp4",
   "creative_version": "collection2-1",
   "layout": "daily",
   "art_id": "PlaceKept",
@@ -57,6 +59,8 @@
   "family": "c2-an-open-seat",
   "verses": [],
   "hook": "Going to church alone?",
-  "reserved_note": "Owner approved 2026-12-25. Already in Buffer. Counts toward W01 and is never rebuilt, moved or doubled."
+  "reserved_note": "Owner approved 2026-12-25. Already in Buffer. Counts toward W01 and is never rebuilt, moved or doubled.",
+  "rollback_url": "https://worshiproomapp.github.io/social/media/2026-W53p/w53p-new-3-tt.mp4",
+  "audio_note": "Sound repaired 2026-12-25 (steady ending, clean loop), approved by the owner. Picture stream identical. The original file stays in media/ for rollback."
  }
 ]
