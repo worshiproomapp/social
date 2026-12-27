@@ -134,7 +134,7 @@ def _compose(sp,words=True):
     """returns still, art layer info: (box in frame, crop in art px, mask)"""
     im=Image.open(STORE.art(sp['art'])).convert('RGB'); L=sp['layout']; tint=tuple(sp.get('tint',(20,18,40)))
     if L=='pin': return _pin(sp,im)
-    c=C(1080,1920,INK,words)
+    c=C(1080,1920,INK,words); up=10 if sp['place']=='tt' else 0  # TikTok's account name sits right under the signature (seen live Dec 26)
     if L=='room':
         g=grad_mask(1080,1920,[(0,1),(420,.25),(640,0)]); c.im.paste(Image.new('RGB',(1080,1920),tint),(0,0),g)
         aw,ah=sp.get('arch',(252,236)); hl=lines(sp,'hook',25,290*S); 
@@ -148,7 +148,7 @@ def _compose(sp,words=True):
         edge=m.filter(ImageFilter.MaxFilter(3)); big=Image.new('L',c.im.size,0)
         o=round(5*S); mo=m.resize((box[2]+2*o,box[3]+2*o)); mi=m.resize((box[2]+2*o-4,box[3]+2*o-4)); ring=mo.copy(); ring.paste(0,(2,2),mi); big.paste(ring,(box[0]-o,box[1]-o)); c.im.paste(Image.new('RGB',c.im.size,(176,152,120)),(0,0),big)
         c.im.paste(im.resize((box[2],box[3]),Image.LANCZOS,box=cr),box[:2],m)
-        blocks(sp,['body','close','verse'],260 if sp['place']=='tt' else 274,y0+ah+14,522,c,180,True); sig=(180,548,True)
+        blocks(sp,['body','close','verse'],260 if sp['place']=='tt' else 274,y0+ah+14,522-up,c,180,True); sig=(180,548,True)
     elif L=='immersive':
         box=(0,0,1080,1920); cr=crop_to(im,1080/1920,*sp.get('at',(.5,.5)))
         pic=im.resize((1080,1920),Image.LANCZOS,box=cr); sft=round(sp.get('shift',0)*S)
@@ -160,9 +160,9 @@ def _compose(sp,words=True):
         if sp.get('head','top')=='top':
             c.label(sp['label'],180,93,center=True); y=101
             for l in lines(sp,'hook',25,290*S): y+=29; c.line(l,25,180,y-3,TEXT,True)
-            blocks(sp,['body','close','verse'],260 if sp['place']=='tt' else 274,sp.get('top',408),522,c,180,True); sig=(180,548,True)
+            blocks(sp,['body','close','verse'],260 if sp['place']=='tt' else 274,sp.get('top',408),522-up,c,180,True); sig=(180,548,True)
         else:
-            c.label(sp['label'],30,sp['top']-6); blocks(sp,['hook','body','close','verse'],278 if sp['place']=='tt' else 292,sp['top'],524,c,30,False); sig=(30,549,False)
+            c.label(sp['label'],30,sp['top']-6); blocks(sp,['hook','body','close','verse'],278 if sp['place']=='tt' else 292,sp['top'],524-up,c,30,False); sig=(30,549,False)
     else: # daily
         ah=sp.get('ah',340); box=(0,0,1080,ah*S); cr=crop_to(im,360/ah,*sp.get('at',(.5,.5)),sp.get('zoom',1))
         g=grad_mask(1080,1920,[(0,0),(330,0),(640,.85)]); c.im.paste(Image.new('RGB',c.im.size,tint),(0,0),g)
@@ -171,9 +171,9 @@ def _compose(sp,words=True):
         t=ah-8; c.label(sp['label'],28,t); hl=lines(sp,'hook',24,300*S); y=t+5
         for l in hl: y+=28; c.line(l,24,28,y-3,TEXT)
         if words: c.d.line((28*S,(y+9)*S,58*S,(y+9)*S),fill=(200,165,115),width=2)
-        blocks(sp,['body','close','verse'],280 if sp['place']=='tt' else 296,y+19,526,c,28,False,spread=False); sig=(28,550,False)
+        blocks(sp,['body','close','verse'],280 if sp['place']=='tt' else 296,y+19,526-up,c,28,False,spread=False); sig=(28,550,False)
     c.d=ImageDraw.Draw(c.im)
-    if words: c.d.text((sig[0]*S,sig[1]*S),'Worship Room',font=F('Caveat',17),fill=(240,232,244),anchor='ms' if sig[2] else 'ls')
+    if words: c.d.text((sig[0]*S,(sig[1]-up)*S),'Worship Room',font=F('Caveat',17),fill=(240,232,244),anchor='ms' if sig[2] else 'ls')
     return c.im,dict(box=box,crop=cr,mask=mask)
 def _pin(sp,im):
     global S; old=S; S=2.5

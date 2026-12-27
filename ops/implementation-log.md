@@ -53,3 +53,4 @@ Not verifiable until it runs: the first Wednesday run under the new runbook (Dec
 2026-12-26 final check (2026-12-26-final.md) read; its last three small items fixed and tested: words on screen go through the Scripture check, painting day rules travel with the post, Thursday's instruction names the label.
 2026-12-26 owner: the softer Rain at the Door waits until he has heard it; the approved version is active again (the softer one is kept as proposed_files, unused).
 2026-12-27 first daily readings run worked; numbers Buffer dates before a post went out no longer count as a reading (tested).
+2026-12-27 first painted TikTok, pin and Reel checked live (published, AI label showing, caption and crop right). The Worship Room signature on TikTok videos built from now on sits 30 px higher, clear of TikTok's account name; every tt arm alike. Instagram, pins and queued posts unchanged.
