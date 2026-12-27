@@ -29,6 +29,9 @@ class Store(unittest.TestCase):
         s = json.load(open(private.home('snapshots', '2026-12-30.json')))['posts'][0]; self.assertIsNone(s['metrics']['shares']); self.assertNotIn('private words', json.dumps(s))
     def test_undated_numbers_are_not_recorded(self):
         p = post(); p['metricsUpdatedAt'] = None; self.take([p], '2026-12-30T02:50:00Z'); self.assertEqual(self.rows(), [])
+    def test_zeros_from_before_publishing_are_not_a_reading(self):
+        self.take([post(at='2026-12-16T20:10:00Z', reach=0), post('b')], '2026-12-30T02:50:00Z'); self.assertEqual([r['buffer_id'] for r in self.rows()], ['b'])
+        self.assertIsNone(next(p for p in json.load(open(private.home('snapshots', '2026-12-30.json')))['posts'] if p['id'] == 'a')['metrics'])
     def test_old_numbers_are_reported_as_stale(self): self.assertEqual(self.take([post()], '2027-01-02T03:00:00Z'), 4)
     def test_a_listing_without_metrics_stops(self):
         p = post(); p['metrics'] = None

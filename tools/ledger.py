@@ -38,6 +38,12 @@ def schedule_index():
     return by_bid, by_asset
 
 
+def real(n):
+    """Buffer stamps a new post with zeros dated when it was scheduled. A number counts only if it was taken after publishing."""
+    m, s = n.get('metricsUpdatedAt'), n.get('sentAt') or n.get('dueAt')
+    return bool(n.get('metrics') and m and s and ts(m) >= ts(s))
+
+
 def traits(p, sent):
     t = ts(sent).astimezone(ZoneInfo('America/Chicago'))
     d = {k: p.get(k) or '' for k in TRAITS}; d.update(art='+'.join(p.get('arts') or [p['art_id']]) if p.get('art_id') else '', weekday=t.strftime('%a'), hour=t.hour)
@@ -75,7 +81,7 @@ def append(snapshot, snapshot_at):
         a = assets_of(n)
         p = by_bid.get(n['id']) or (by_asset.get((n['channelService'], a[0])) if a else None) or {}
         measured = n.get('metricsUpdatedAt')
-        if not measured: skipped += 1; continue   # an undated number can't be placed at an age
+        if not real(n): skipped += 1; continue   # undated, or stamped before the post was out: not a reading
         if (n['id'], measured) in seen: continue
         seen.add((n['id'], measured))
         sent = n.get('sentAt') or n.get('dueAt')

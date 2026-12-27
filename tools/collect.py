@@ -33,7 +33,7 @@ def collect(path, at, run):
     if not N: raise SystemExit('no sent posts in the listing; nothing recorded')
     if not any(n.get('metrics') for n in N): raise SystemExit('the listing has no metrics (includeMetrics was off, or the permission is gone); nothing recorded')
     got = ledger.append(path, at)
-    slim = [dict(id=n['id'], channel=n['channelService'], sentAt=n.get('sentAt') or n['dueAt'], metricsUpdatedAt=n.get('metricsUpdatedAt'), metrics={m['type']: m.get('value') for m in n['metrics']} if n.get('metrics') else None) for n in N]
+    slim = [dict(id=n['id'], channel=n['channelService'], sentAt=n.get('sentAt') or n['dueAt'], metricsUpdatedAt=n.get('metricsUpdatedAt'), metrics={m['type']: m.get('value') for m in n['metrics']} if ledger.real(n) else None) for n in N]
     f = private.home('snapshots', at[:10] + '.json'); os.makedirs(os.path.dirname(f), exist_ok=True); keep = {}
     if os.path.exists(f):
         with open(f) as h: keep = {p['id']: p for p in json.load(h)['posts']}
@@ -45,7 +45,7 @@ def collect(path, at, run):
     with open(f, 'a', newline='') as h:
         w = csv.writer(h)
         if new: w.writerow(['at', 'run', 'posts', 'without_metrics', 'rows_added', 'newest_numbers', 'hours_old', 'state'])
-        w.writerow([at, run, len(N), sum(not n.get('metrics') for n in N), got['added'], newest or '', '' if lag is None else lag, 'stale' if stale else 'ok'])
+        w.writerow([at, run, len(N), sum(not ledger.real(n) for n in N), got['added'], newest or '', '' if lag is None else lag, 'stale' if stale else 'ok'])
     wait, miss = due(now, sent=[(p['id'], p['channel'], p['sentAt']) for p in slim])
     for label, xs in (('still to read', wait), ('missed for good (report as "not read")', miss)): print(f'{label}: {len(xs)}', *[f'\n  {ch} {i} day {d} (now day {a})' for i, ch, d, a in xs])
     print(f'collected {len(N)} posts, Buffer numbers {lag} h old' + (': STALE' if stale else '')); return 4 if stale else 0
