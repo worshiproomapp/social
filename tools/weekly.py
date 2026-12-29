@@ -35,7 +35,7 @@ def group(ps, day=3):
     return dict(n=len(xs), late=sum(not x['on_time'] for x in xs), unread=len(ps) - len(xs), reach=reach, median=med([x['reach'] or 0 for x in xs]), watch=med([x['watch'] for x in xs if x['watch']]), tot=tot)
 
 
-def facts(nodes, now, rows=None):
+def facts(nodes, now, rows=None, labels=None):
     R = RD.readings(rows); wk = now.date() - dt.timedelta(days=7); by, _ = schedule_index(); L = []
     sent = sorted((n for n in nodes if n['status'] == 'sent' and wk <= t(n.get('sentAt') or n['dueAt']).date()), key=lambda n: n['dueAt']); nxt = sorted((n for n in nodes if n['status'] == 'scheduled'), key=lambda n: n['dueAt'])
     name = lambda n: (lambda p: f"{p.get('id', n['id'])}: {' '.join((p.get('hook') or '').replace('|', ' ').split()) or n['text'][:50]}")(by.get(n['id'], {}))
@@ -76,11 +76,18 @@ def facts(nodes, now, rows=None):
             if len(xs) >= 8: any_ = True; r = sum(x['reach'] or 0 for x in xs); L.append(f"- {ch}, {k} = {v}: {len(xs)} posts, {r:.0f} reached, {f(RD.per100(sum(x['shares'] or 0 for x in xs), r), 1)} shares per 100, median {f(med([x['watch'] for x in xs if x['watch']]), 1)} s")
     if not any_: L.append('- nothing yet: a group is shown from 8 posts')
     import disclosure
-    L += ['', '## With and without the AI label (painted posts since Dec 26, day 3)', '', 'A description only. The two groups differ in painting, sound and day, so a gap is never proof that the label caused it. Recommendation eligibility is not available from Buffer.', '']
-    for ch in CH[:2]:
-        for on in (True, False):
-            g = group([p for p in R.values() if p['channel'] == ch and p['sent'][:10] >= '2026-12-26' and by.get(p['meta']['buffer_id'], {}).get('art_id') and disclosure.needs(by[p['meta']['buffer_id']]) is on]); T = g['tot']; every = [v for m, v in T.items() if m != 'follows' and v is not None]
-            L.append(f"- {ch}, {'labeled' if on else 'unlabeled'}: {g['n']} read" + (f", {g['reach']:.0f} reached, median watch {f(g['watch'], 1)} s, " + ', '.join(f"{f(T[m])} {m}" for m in ('likes', 'comments', 'shares', 'saves')) + f", {f(RD.per100(sum(every), g['reach']) if every else None, 1)} responses per 100 reached" if g['n'] else '') + (' (too few to compare)' if g['n'] < 8 else ''))
+    D = disclosure.rows_now() if labels is None else labels
+    L += ['', '## AI disclosure and results (painted posts since Dec 26, day 3)', '', 'Three separate facts: what our rule intended, what Buffer submitted, and what viewers could see on the live post. Unknown means nobody could verify it; a switched-off flag never counts as "no label seen". A description only: the groups differ in painting, sound and day, so a gap is never proof that a label caused it. Recommendation eligibility is not available from Buffer.', '']
+    for title, key in (('Visible on the platform', 'visible'), ('Submitted by Buffer', 'submitted'), ('Intended by us', 'intended')):
+        L += [f'**{title}**', '']
+        for ch in CH[:2]:
+            g0 = {}
+            for i, p in R.items():
+                if p['channel'] == ch and p['sent'][:10] >= '2026-12-26' and by.get(i, {}).get('art_id'): g0.setdefault((D.get(i) or {}).get(key) or 'unknown', []).append(p)
+            for v, ps in sorted(g0.items()):
+                g = group(ps); T = g['tot']; every = [x for m, x in T.items() if m != 'follows' and x is not None]
+                L.append(f"- {ch}, {v}: {len(ps)} posts, {g['n']} read" + (f", {g['reach']:.0f} reached, median watch {f(g['watch'], 1)} s, " + ', '.join(f"{f(T[m])} {m}" for m in ('likes', 'comments', 'shares', 'saves')) + f", {f(RD.per100(sum(every), g['reach']) if every else None, 1)} responses per 100 reached" if g['n'] else '') + (' (too few to compare)' if g['n'] < 8 else ''))
+        L.append('')
     L += ['', '## Not available from here', '', '- TikTok saves and follows, retention curves, completion, replays, profile visits, bio-link taps, Pinterest outbound clicks. Missing is not zero.', '- Website visits: Cloudflare Web Analytics, the owner only. Waitlist signups by page: the twice-monthly health check.']
     return '\n'.join(L) + '\n'
 

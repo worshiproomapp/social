@@ -63,7 +63,23 @@ class Live(unittest.TestCase):
                     json.dump([post('b1', flags[0]), post('b2', flags[1])], open(f, 'w')); self.assertEqual(D.check([f], True, 'now'), code)
                 json.dump([post('b1', False)], open(f, 'w')); D.check([f], True, 'later')
                 rows = open(os.path.join(d, 'disclosures.csv')).read().splitlines(); self.assertEqual(len(rows), 1 + 2 + 1 + 1, rows)   # an unchanged post adds nothing
+                now = D.rows_now(); self.assertEqual((now['b1']['intended'], now['b1']['submitted'], now['b1']['visible']), ('no label', 'no label', 'unknown')); self.assertEqual(now['b2']['submitted'], 'unknown')
+                D.seen('it', 'yes', 'platform'); D.check([f], True, 'again'); now = D.rows_now()   # the platform may label what we did not; a later record keeps what was seen
+                self.assertEqual((now['b1']['submitted'], now['b1']['visible'], now['b1']['visible_from']), ('no label', 'yes', 'platform'))
+                self.assertRaises(SystemExit, D.seen, 'it', 'probably', 'x'); self.assertRaises(SystemExit, D.seen, 'nobody', 'no', 'x')
+                json.dump([post('b1', False, status='scheduled')], open(f, 'w')); D.check([f], True, 'sched'); self.assertEqual(D.rows_now()['b1']['submitted'], 'not sent yet')
             finally: ledger.schedule_index, private.home = idx, home
+
+
+class Report(unittest.TestCase):
+    def test_the_three_facts_are_grouped_apart_and_unknown_stays_unknown(self):
+        import datetime as dt, weekly as W
+        row = lambda i, r: dict(sent_at='2027-01-05T18:00:00Z', buffer_id=i, age_days='3', post_id=i, channel='instagram', impressions='', reach=str(r), views='', averageTimeWatched='', reactions='1', comments='0', shares='0', saves='0', follows='', hook='')
+        keep, W.schedule_index = W.schedule_index, lambda: ({i: dict(id=i, art_id='Boat') for i in 'abc'}, {})
+        try: out = W.facts([], dt.datetime(2027, 1, 9, 12, tzinfo=W.TZ), [dict(row(i, 100), measured_at='2027-01-08T18:00:00Z') for i in 'abc'], {'a': dict(intended='no label', submitted='no label', visible='yes'), 'b': dict(intended='no label', submitted='no label', visible='unknown')})
+        finally: W.schedule_index = keep
+        vis, sub, inten = [out.split(f'**{t}**')[1].split('**')[0] for t in ('Visible on the platform', 'Submitted by Buffer', 'Intended by us')]
+        self.assertIn('instagram, yes: 1 posts', vis); self.assertIn('instagram, unknown: 2 posts', vis); self.assertNotIn('instagram, no:', vis); self.assertIn('instagram, no label: 2 posts', sub); self.assertIn('instagram, unknown: 1 posts', inten)
 
 
 class Repo(unittest.TestCase):

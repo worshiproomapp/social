@@ -2,6 +2,7 @@
 
     python3 tools/disclosure.py check <get_post answers.json> [...]     compare Buffer with what each post needs (never edits anything)
     python3 tools/disclosure.py record <get_post answers.json> [...]    the same, and log it in <store>/analytics/disclosures.csv
+    python3 tools/disclosure.py seen <post id> yes|no|unknown "<who and how>"   what the LIVE post showed, only after looking at it
 
 Exit 4 = a post that NEEDS a disclosure lacks it (act on it). Exit 6 = the answer did not say (list_posts never does: use get_post).
 A painted post that is unlabeled on purpose is fine and never an alarm. Anything unknown counts as needing the disclosure.
@@ -90,24 +91,49 @@ def check(paths, record=False, at=None):
     return worst
 
 
-def log(rows, at):
-    """One line per post and state in the private store. platform_label is written by hand when someone looked at the live post."""
+HEAD = ['at', 'post_id', 'buffer_id', 'channel', 'status', 'intended', 'submitted', 'written_line', 'visible', 'visible_from', 'visible_checked', 'why']
+
+
+def rows_now(path=None):
+    """{buffer_id: the newest line of the private log}. Three separate facts, never derived from one another:
+    intended (our rule), submitted (what Buffer says it sent), visible (what someone saw on the live post; unknown until looked at)."""
     import private
-    f = private.home('disclosures.csv'); head = ['at', 'post_id', 'buffer_id', 'channel', 'status', 'native_label', 'written_line', 'platform_label', 'needed', 'why']; old = {}
-    if os.path.exists(f):
-        with open(f, newline='') as h:
-            for r in csv.DictReader(h): old[r['buffer_id']] = r
-    new = not os.path.exists(f)
+    f = path or private.home('disclosures.csv')
+    if not os.path.exists(f): return {}
+    with open(f, newline='') as h: return {r['buffer_id']: r for r in csv.DictReader(h)}
+
+
+def add(new):
+    import private
+    f = private.home('disclosures.csv'); first = not os.path.exists(f)
     with open(f, 'a', newline='') as h:
-        w = csv.DictWriter(h, head)
-        if new: w.writeheader()
-        for n, item, state, _ in rows:
-            flag = (n.get('metadata') or {}).get('isAiGenerated'); ch = n.get('channelService'); prev = old.get(n['id'], {})
-            r = dict(at=at, post_id=item.get('id', ''), buffer_id=n['id'], channel=ch, status=n.get('status'), native_label='n/a' if ch not in NATIVE else 'not read' if not isinstance(flag, bool) else 'yes' if flag else 'no',
-                     written_line='yes' if 'made with ai' in (n.get('text') or '').lower() else 'no', platform_label=prev.get('platform_label') or 'not looked at', needed='before the rule' if not isinstance(item.get('ai_label'), bool) else 'yes' if item['ai_label'] else 'no', why='; '.join(item.get('ai_label_why') or []))
-            if any(str(prev.get(k)) != str(r[k]) for k in head[1:]): w.writerow(r)
+        w = csv.DictWriter(h, HEAD)
+        if first: w.writeheader()
+        w.writerows(new)
+
+
+def log(rows, at):
+    """One line per post, and one more when anything about it changes."""
+    old, new = rows_now(), []
+    for n, item, state, _ in rows:
+        flag = (n.get('metadata') or {}).get('isAiGenerated'); ch = n.get('channelService'); prev = old.get(n['id'], {})
+        r = dict(at=at, post_id=item.get('id', ''), buffer_id=n['id'], channel=ch, status=n.get('status'), intended='before the rule' if not isinstance(item.get('ai_label'), bool) else 'label' if item['ai_label'] else 'no label',
+                 submitted='n/a' if ch not in NATIVE else 'not sent yet' if n.get('status') != 'sent' else 'unknown' if not isinstance(flag, bool) else 'label' if flag else 'no label',
+                 written_line='yes' if 'made with ai' in (n.get('text') or '').lower() else 'no', visible=prev.get('visible') or 'unknown', visible_from=prev.get('visible_from', ''), visible_checked=prev.get('visible_checked', ''), why='; '.join(item.get('ai_label_why') or []))
+        if any(str(prev.get(k)) != str(r[k]) for k in HEAD[1:]): new.append(r)
+    if new: add(new)
+
+
+def seen(post_id, visible, source, at=None):
+    """Record what the live post itself showed. visible: yes, no or unknown. source: creator (ours), platform (added by them), or a short note."""
+    if visible not in ('yes', 'no', 'unknown'): raise SystemExit('visible is yes, no or unknown')
+    r = next((r for r in rows_now().values() if r['post_id'] == post_id), None)
+    if not r: raise SystemExit(f'{post_id} is not in the log yet: run record first')
+    if r['status'] != 'sent': raise SystemExit(f'{post_id} has not been recorded as published: run record first')
+    at = at or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); add([dict(r, at=at, visible=visible, visible_from=source, visible_checked=at)])
 
 
 if __name__ == '__main__':
+    if len(sys.argv) == 5 and sys.argv[1] == 'seen': seen(*sys.argv[2:]); sys.exit(0)
     if len(sys.argv) < 3 or sys.argv[1] not in ('check', 'record'): raise SystemExit(__doc__)
     sys.exit(check(sys.argv[2:], sys.argv[1] == 'record'))

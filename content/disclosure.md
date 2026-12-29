@@ -39,11 +39,10 @@ The twice-monthly health check reads the three pages again. If the wording chang
 
 ## Watching the effect
 
-`python3 tools/disclosure.py record <get_post answers>` logs what each post carried in `analytics/disclosures.csv` (private). `tools/weekly.py` shows labeled and
-unlabeled posts side by side with their counts. They differ in painting, sound and day: never call a gap an effect of the label.
+The private log `analytics/disclosures.csv` keeps three facts apart, because they can differ:
 
-## Brand-level explanation (a proposal; the owner publishes it, not a run)
+- **intended**: what our rule decided. **submitted**: what Buffer says it sent. Both come from `python3 tools/disclosure.py record <get_post answers>`.
+- **visible**: what a viewer could see on the live post, whoever put it there. Only `python3 tools/disclosure.py seen <post id> yes|no|unknown "<who added it, how it was viewed>"`
+  sets it, after looking. If the page can't be opened, or hides labels from a signed-out visitor, it stays `unknown`. Never infer it from the other two.
 
-> Our illustrations are created with AI and art-directed for Worship Room. Scripture is quoted from the World English Bible.
-
-It never replaces a label a post needs.
+`tools/weekly.py` reports results by each of the three. The groups differ in painting, sound and day: never call a gap an effect of the label.

@@ -128,7 +128,8 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
    report nothing. Any other error: stop and report it.
 3. Buffer: `get_account`; `list_channels`; `list_posts` scheduled AND sent in the last 9 days → `ops/buffer-<date>.json` (not committed).
    `list_posts` with `includeMetrics` (sent, last 8 weeks) → `/tmp/metrics.json`; `python3 tools/collect.py /tmp/metrics.json --run weekly`;
-   `python3 tools/weekly.py ops/buffer-<date>.json --out $WR_ART_STORE/analytics/reports/<date>-facts.md` (published, next, this week against before);
+   `get_post` for each post published since the last run → `python3 tools/disclosure.py record <files>`, then open each live post signed out if a browser is available and record what it
+   shows with `disclosure.py seen` (`content/disclosure.md`; otherwise it stays unknown); then `python3 tools/weekly.py ops/buffer-<date>.json --out $WR_ART_STORE/analytics/reports/<date>-facts.md` (published, next, this week against before);
    `python3 tools/analyze.py /tmp/metrics.json --out $WR_ART_STORE/analytics/reports/<date>.md`. The report opens with the Wednesday report
    (`content/improvement.md`), written once the pack is built, and its "Creative read" is your own: look at each new post at phone size next
    to its numbers. **What we saw** (counts), **What we think** (lines start "Hypothesis:" and name the posts), **What we'll try next** (goes into
@@ -175,8 +176,8 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
 10. Commit, push, `python3 tools/lock.py release weekly-<pack>`.
 11. Final message, plain words, about 200: the schedule line (preview link, counts, first post), then the Wednesday report's ten points
     (`content/improvement.md`), one line each. ACTION NEEDED
-    first when something does (a shortage, a damaged painting, a held or failed post, access). Name any published post with comments. Posts published
-    since the last run: `get_post` each, `python3 tools/disclosure.py record <files>`. Exit 4 (a label that was NEEDED is missing) goes first, as ACTION NEEDED;
+    first when something does (a shortage, a damaged painting, a held or failed post, access). Name any published post with comments. If step 3's `disclosure.py record`
+    gave exit 4 (a label that was NEEDED is missing), that goes first, as ACTION NEEDED;
     a post unlabeled on purpose is normal and is not mentioned. Append one line to `ops/implementation-log.md`.
 
 ## Thursday recovery (the second scheduled task)
@@ -201,7 +202,7 @@ Thursday 1:17 PM CT. Read-only unless something is wrong:
 - `get_post` for every scheduled post and every post published since the last check → `python3 tools/disclosure.py record <files>`. Exit 4: add a missing required label with `edit_post`
   (metadata only) if the post is still scheduled; if it has published, that is ACTION NEEDED. Unlabeled on purpose is normal and never reported.
 - Read the three official pages in `content/disclosure.md` again. Wording that changed for our kind of post: say so in the ACTION NEEDED line, change no rule.
-- Where a live post can be opened signed out, write what the platform itself shows into `platform_label` in `analytics/disclosures.csv`. Never sign in for it.
+- Where a live post can be opened signed out, record what it shows with `python3 tools/disclosure.py seen`; otherwise leave it unknown. Never sign in for it.
 
 ## Daily readings (its own scheduled task; reads numbers, never publishes)
 
