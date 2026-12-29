@@ -43,7 +43,9 @@
   "tone": "mid",
   "color": "warm",
   "family": "Time",
-  "music": "harp"
+  "music": "harp",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "backup-ig-02",
@@ -89,7 +91,9 @@
   "tone": "mid",
   "color": "warm",
   "family": "melody-6",
-  "music": "piano"
+  "music": "piano",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "backup-ig-03",
@@ -122,7 +126,9 @@
   "tone": "bright",
   "color": "warm",
   "family": "melody-13",
-  "music": "piano and plucked strings"
+  "music": "piano and plucked strings",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "backup-tt-01",
@@ -167,7 +173,9 @@
   "tone": "dark",
   "color": "warm",
   "family": "melody-15",
-  "music": "piano and rain"
+  "music": "piano and rain",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "backup-tt-02",
@@ -212,7 +220,9 @@
   "tone": "mid",
   "color": "warm",
   "family": "melody-13",
-  "music": "piano and rain"
+  "music": "piano and rain",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "backup-tt-03",
@@ -257,7 +267,9 @@
   "tone": "mid",
   "color": "warm",
   "family": "Reply",
-  "music": "harp"
+  "music": "harp",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "backup-pin-01",
@@ -268,7 +280,7 @@
   "purpose": "save",
   "desired_response": "save",
   "link": "https://worshiproom.com/guides/bible-verses-about-peace",
-  "caption": "What does the Bible say about peace? Two verses for a mind that won’t slow down, with what each one means. More Bible verses about peace, from Worship Room. Illustration made with AI.",
+  "caption": "What does the Bible say about peace? Two verses for a mind that won’t slow down, with what each one means. More Bible verses about peace, from Worship Room.",
   "alt": "A painting: sunlight glitters on the sea beyond a clock, a closed book and a yellow coffee cup. Text: Bible verses about peace. Two verses for a mind that won’t slow down. “Peace I leave with you. My peace I give to you; not as the world gives, I give to you.” Jesus said this the night before the cross. His peace held even then. John 14:27. “You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you.” Perfect peace, literally “peace, peace” in Hebrew, for a mind that stays on God. Isaiah 26:3. Worship Room, worshiproom.com.",
   "title": "Bible Verses About Peace for an Anxious Mind",
   "board": "Bible Verses for Hard Days",
@@ -299,7 +311,9 @@
   ],
   "setting": "sill",
   "tone": "mid",
-  "color": "warm"
+  "color": "warm",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "backup-pin-02",
@@ -310,7 +324,7 @@
   "purpose": "save",
   "desired_response": "save",
   "link": "https://worshiproom.com/guides/prayer-for-anxiety",
-  "caption": "A short prayer for anxiety you can pray right now, and one for the night. More prayers for specific anxious moments, and verses to pray, from Worship Room. Illustration made with AI.",
+  "caption": "A short prayer for anxiety you can pray right now, and one for the night. More prayers for specific anxious moments, and verses to pray, from Worship Room.",
   "alt": "A painting: two yellow raincoats hang side by side in a lamplit hall. Text: Prayers for anxiety. Short prayers for anxious moments. When anxiety hits suddenly. Jesus, I’m overwhelmed. Be close. Slow my breathing, slow my thoughts, and remind me You’re here. When anxiety comes at night. Father, I can’t solve anything tonight, and You never sleep. Watch over everything I’m worried about, and let me rest. Worship Room, worshiproom.com.",
   "title": "Short Prayers for Anxiety You Can Pray Right Now",
   "board": "Prayers",
@@ -328,7 +342,9 @@
   "verses": [],
   "setting": "room",
   "tone": "mid",
-  "color": "warm"
+  "color": "warm",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "backup-pin-03",
@@ -339,7 +355,7 @@
   "purpose": "save",
   "desired_response": "save",
   "link": "https://worshiproom.com/guides/how-to-start-a-prayer-journal",
-  "caption": "Not sure what to write in a prayer journal? The ACTS method gives you four simple parts: praise, confession, thanks and asking. How to start a prayer journal, step by step, from Worship Room. Illustration made with AI.",
+  "caption": "Not sure what to write in a prayer journal? The ACTS method gives you four simple parts: praise, confession, thanks and asking. How to start a prayer journal, step by step, from Worship Room.",
   "alt": "A painting: a winding path leads over the hills beyond an open Bible and coffee cup. Text: Prayer journal. The ACTS method, on one page. Adoration: praise God for who He is. Confession: name what you need forgiveness for. Thanksgiving: thank Him for specific things from today. Supplication: bring your requests, for yourself and for others. Start with one honest sentence tonight. Worship Room, worshiproom.com.",
   "title": "The ACTS Prayer Method for Your Prayer Journal",
   "board": "Prayers",
@@ -357,6 +373,8 @@
   "verses": [],
   "setting": "sill",
   "tone": "mid",
-  "color": "warm"
+  "color": "warm",
+  "ai_label": false,
+  "ai_label_why": []
  }
 ]

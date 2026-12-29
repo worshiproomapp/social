@@ -39,13 +39,6 @@ def ref_to_verify(ref):
     return [BOOK[m.group(1)], int(m.group(2)), int(m.group(3)), int(m.group(4) or m.group(3))]
 
 
-def disclosure_line():
-    """The words used where no native AI label can be sent (content/illustrated.json disclosure.fallback_line)."""
-    import json, os
-    cfg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'content', 'illustrated.json')))
-    return (cfg.get('disclosure') or {}).get('fallback_line')
-
-
 def caption_refs(text):
     """Every Scripture reference written in a caption or title (e.g. "Psalm 27:14", "1 John 4:9", "Psalm 23:1-3"), as verify
     lists. Quoting a verse in a caption is a use of it, so these count for the 42-day rule and the WEB quote check."""
@@ -220,8 +213,8 @@ def spec_errors(store, spec, *, history=(), when=None, draft=False):
             if not post.get('title') or len(post['title']) > 100: errs.append(f'{t}: Pinterest title missing or over 100 characters')
             if not cap or len(cap) > 500: errs.append(f'{t}: Pinterest description missing or over 500 characters')
             if post.get('board') not in BOARDS: errs.append(f'{t}: board must be one of {sorted(BOARDS)}')
-            line = disclosure_line()   # Pinterest has no Buffer AI flag: an honest line in the description, always
-            if line and line not in cap: errs.append(f'{t}: Pinterest description must carry the disclosure line "{line}"')
+            import disclosure as DC   # no written line on Pins (content/disclosure.md)
+            errs += DC.pin_errors(t, cap, bool(DC.reasons(DC.register(store), spec_arts(spec, p), None, 'pinterest')))
     if 'tt' in places and 'ig' in places:
         a, b = (fields_of(spec[k])[0] for k in ('tt', 'ig'))
         if normal(a.get('hook')) == normal(b.get('hook')): errs.append(f'{tag}: Instagram needs its own opening line (same hook as TikTok)')

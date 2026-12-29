@@ -247,13 +247,23 @@ class Mover:
         return np.clip(fr,0,255).astype(np.uint8)
 
 
+XMP = ('<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+       '<rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/">'
+       f'<Iptc4xmpExt:DigitalSourceType>{IPTC_AI}</Iptc4xmpExt:DigitalSourceType></rdf:Description></rdf:RDF></x:xmpmeta>')
+def tag_source(path):
+    """The same truthful AI-source note our Pins carry, as the standard XMP box at the end of the file (rendering drops the painting's own
+    credentials). Picture and sound are untouched. If a platform reads it and adds a label, that label stands."""
+    body=bytes.fromhex('be7acfcb97a942e89c71999491e3afac')+XMP.encode()
+    with open(path,'ab') as f: f.write((len(body)+8).to_bytes(4,'big')+b'uuid'+body)
+
+
 def _write(out,audio,sec,frames,size=(1080,1920)):
     """Encode. The soundtrack is a loop cut to this length, so nothing fades: the end meets the beginning."""
     cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{size[0]}x{size[1]}','-r','30','-i','-','-i',audio,'-t',str(sec),'-vf','scale=out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-crf','18','-g',str(int(sec*30)),'-sc_threshold','0','-c:a','aac','-b:a','192k','-ar','48000','-af',f'volume={gain(audio):.2f}dB','-movflags','+faststart',out]
     p=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     for f in frames: p.stdin.write(f.tobytes())
     p.stdin.close(); assert p.wait()==0
-    return dict(seconds=sec)
+    tag_source(out); return dict(seconds=sec)
 
 
 def _film(sp,out,audio):
@@ -340,8 +350,6 @@ def film(store, spec, place, path, track=None):
 
 def pin(store, spec, path):
     im, _, _ = still(store, spec, 'pin'); m = PngInfo()
-    m.add_itxt('XML:com.adobe.xmp', '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
-               '<rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/">'
-               f'<Iptc4xmpExt:DigitalSourceType>{IPTC_AI}</Iptc4xmpExt:DigitalSourceType></rdf:Description></rdf:RDF></x:xmpmeta>')
+    m.add_itxt('XML:com.adobe.xmp', XMP)
     im.save(path, pnginfo=m)
     return dict(size=[1000, 1500], layout='pin')

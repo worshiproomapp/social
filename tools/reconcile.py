@@ -307,6 +307,8 @@ if __name__ == '__main__':
     gone = looks_empty(nodes, t(now) if now else None)
     if gone: raise SystemExit(f"the listing holds none of the posts we know are scheduled on {', '.join(gone)}: list every channel again. Nothing was planned or recorded.")
     res = reconcile(items, nodes, writes, now, need_window=bool(wp) and 'reserve-used' not in wp)
+    import disclosure
+    res['ai_label'] = {it['id']: disclosure.fields(it) for it in items if it['id'] in res['to_create'] and disclosure.fields(it)}   # send exactly this
     if sp: record(sp, res)
     if wp: note_absence(wp, res, now)
     print(json.dumps(res, indent=1))

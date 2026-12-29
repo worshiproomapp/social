@@ -282,6 +282,13 @@ def look_errors(pack):
             for p in pack['posts'] if p.get('id') not in pulled and retired_look(dict(when=p.get('when'), art_id=art.get(p['media']), ai_generated=True))]
 
 
+def label_rows(pack, specs):
+    """What disclosure.decide needs to know about each painted post."""
+    from illustrated.timeline import spec_arts
+    return [dict(id=p.get('id') or p['media'], channel=p['channel'], arts=spec_arts(specs[p['media']], PLACE[p['channel']]), track=specs[p['media']].get('track'),
+                 pair=p.get('pair') if p.get('experiment') else None) for p in pack['posts'] if p['media'] in specs]
+
+
 def illustrated_errors(pack, exps_running):
     """Painted posts need content/illustrated.json enabled, WR_ART_STORE pointing at the private store, unaltered files for every
     painting and track used, both approvals, a layout, and spacing. In a running layout experiment the arm IS the layout."""
@@ -331,6 +338,11 @@ def illustrated_errors(pack, exps_running):
             errs += [f'{tag}: {e}' for e in IE.copy_date_errors(words, p['when'])]
         elif x.get('name') in arms and x.get('arm') in arms[x['name']]:
             errs.append(f"{tag}: arm {x['arm']} of {x['name']} needs a painted spec")
+    import disclosure as DC   # which posts need the AI label is decided by the art store, never written by hand
+    need = DC.decide(DC.register(st), label_rows(pack, by))
+    for p in pack['posts']:
+        if p['media'] in by and p.get('ai_label') is not None and p['ai_label'] is not need[p.get('id') or p['media']]['needs']:
+            errs.append(f"{p.get('id', p['media'])}: ai_label is computed ({'; '.join(need[p.get('id') or p['media']]['why']) or 'not needed'}); remove it from the pack")
     import engagement
     care = {s['id'] for s in specs if s.get('care_reviewed')}
     errs += engagement.errors(pack, {s['id']: ' '.join(IC.screen_text(s[pl]) for pl in ('tt', 'ig') if s.get(pl)) for s in specs}, {p.get('id') or p['media'] for p in pack['posts'] if p['media'] in care})
@@ -582,6 +594,11 @@ def schedule_and_preview(pack, month):
     cars = {c['id']: c for c in pack.get('carousels', [])}
     pays = {v['id']: v for v in pack.get('payoff', []) + pack.get('lab', [])}
     sched = []
+    label = {}
+    if pack.get('illustrated'):
+        import disclosure as DC
+        from illustrated import store as _IS
+        label = DC.decide(DC.register(_IS.open_store()), label_rows(pack, {x['id']: x for x in pack['illustrated']}))
     for p in sorted(pack['posts'], key=lambda p: p['when']):
         base = MEDIA_BASE + month + '/'
         item = dict(p, guide=guide_slug(p['link']))
@@ -604,6 +621,7 @@ def schedule_and_preview(pack, month):
             if any(r_.get('weekdays') or r_.get('season') or r_.get('season_by_channel') for r_ in _rot): item['days_ruled'] = True   # never moved to another day without the store
             item.update(creative_version=IL.VERSION, ai_generated=True, art_id=arts[0], layout=sp[pl]['layout'], hook=fields_of(sp[pl])[0].get('hook') or sp[pl].get('title'), verses=spec_verses(sp, pl))
             if len(arts) > 1: item['arts'] = arts
+            item.update(ai_label=label[p.get('id') or p['media']]['needs'], ai_label_why=label[p.get('id') or p['media']]['why'])   # Pinterest: whether the description needs the line
             # what the viewer saw, in plain words, so results can be read by it later (tools/ledger.py)
             item.update(setting='/'.join(dict.fromkeys(c.get('place') or '?' for c in lk)), tone='/'.join(dict.fromkeys((c.get('look') or {}).get('tone') or '?' for c in lk)), color='/'.join(dict.fromkeys((c.get('look') or {}).get('hue') or '?' for c in lk)))
             if pl != 'pin': item.update(family=st.family(sp['track']), music=(st.tracks.get(sp['track']) or {}).get('music'))
@@ -653,6 +671,7 @@ def schedule_and_preview(pack, month):
         rows = ''.join(f'<div class=f><b>{k}</b><div>{e(v).replace(chr(10), "<br>")}</div></div>' for k, v in
                        [('purpose', p.get('purpose')), ('experiment', x and f"{x['name']} · arm {x['arm']}"), ('title', p.get('title')),
                         ('caption', p.get('caption')), ('alt', p.get('alt')), ('board', p.get('board')),
+                        ('AI disclosure', None if p.get('ai_label') is None else ('yes: ' + '; '.join(p['ai_label_why'])) if p['ai_label'] else 'not needed: reads as a painting' + ('' if p['channel'] == 'pinterest' else ', recorded instruments')),
                         ('tracked link' if p['channel'] == 'pinterest' else 'guide', p['tracked_link'] if p['channel'] == 'pinterest' else p['link'])] if v)
         cards.append(f'<article class=card><div class=m>{media}</div><div><div class=meta><span class=ch>{p["channel"]}</span>'
                      f'<span>#{n} · {e(p["id"])}</span><span class=when>{e(p["when_label"])}</span></div>{rows}</div></article>')

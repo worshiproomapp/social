@@ -4,13 +4,10 @@
   "creative_version": "painted-2",
   "note": "The permanent look on every channel (owner's decision 2026-12-25): approved original paintings (made with ChatGPT for Worship Room) in four layouts (Room, Immersive, Daily, Pinterest editorial) with Worship Room's own words, light and music. Needs the private art store (WR_ART_STORE). See content/illustrated.md.",
   "disclosure": {
-    "tiktok": "metadata.tiktok.isAiGenerated = true (TikTok shows its AI-generated label; video posts only)",
-    "instagram": "metadata.instagram.isAiGenerated = true (Instagram shows its AI info label; mobile only)",
-    "pinterest": "no Buffer flag: the description carries fallback_line; the PNG also carries IPTC DigitalSourceType (Pinterest reads IPTC and runs its own classifier, so it may add an 'AI modified' label)",
-    "future_networks": "YouTube Shorts and X: their Buffer isAiGenerated flag. Facebook, Threads, Bluesky: no flag, so fallback_line in the text.",
-    "fallback_line": "Illustration made with AI.",
-    "verified": "Buffer create_post schema (isAiGenerated on tiktok, instagram, youtube, twitter; none on pinterest, facebook, threads, bluesky) and Buffer's help article, 2026-12-15. NOT verified live: whether Buffer's re-hosting keeps the Pin PNG's XMP, and how each label looks. The first painted Reel is checked after it publishes (get_post shows isAiGenerated; the label is visible on mobile).",
-    "caption": "no line on TikTok or Instagram while their native labels apply"
+    "rule": "content/disclosure.md: decided per post by tools/disclosure.py (owner, 2026-12-29)",
+    "line": "Illustration made with AI.",
+    "native_flag": "Buffer isAiGenerated on TikTok videos, Instagram, YouTube Shorts and X; none on Pinterest, Facebook, Threads, Bluesky",
+    "file_note": "IPTC DigitalSourceType in every Pin and video, always"
   },
   "spacing_days": {
     "same_painting_same_channel": 35,

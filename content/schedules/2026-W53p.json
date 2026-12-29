@@ -275,7 +275,9 @@
   "tone": "mid",
   "color": "warm",
   "music": "piano and rain",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-tt-04",
@@ -318,7 +320,9 @@
   "tone": "mid",
   "color": "violet",
   "music": "piano",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-pin-03",
@@ -328,7 +332,7 @@
   "when_label": "Wed Dec 30, 8:00 PM CT",
   "link": "https://worshiproom.com/guides/morning-prayer",
   "purpose": "save",
-  "caption": "A morning prayer you can pray as it is, before the day gets loud. Short prayers for busy days, hard days and work days, with a simple five-minute routine, from Worship Room. Illustration made with AI.",
+  "caption": "A morning prayer you can pray as it is, before the day gets loud. Short prayers for busy days, hard days and work days, with a simple five-minute routine, from Worship Room.",
   "guide": "morning-prayer",
   "alt": "A painting of a small seaside chapel at sunrise, with a wooden cross, daisies and a candle on the table. Text: Morning prayer. A morning prayer before the noise starts. Before the noise starts, I give You this day: my plans, my work, my conversations, and the things I’m worried about. Guide my steps. Save it for the first quiet minute tomorrow. Worship Room, worshiproom.com.",
   "tracked_link": "https://worshiproom.com/guides/morning-prayer?utm_source=pinterest&utm_medium=social&utm_campaign=2026-W53-pack&utm_content=2026-W53p-pin-03&utm_term=morning-prayer",
@@ -353,7 +357,9 @@
   "tone": "bright",
   "color": "warm",
   "music": "",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-ig-03",
@@ -396,7 +402,9 @@
   "tone": "mid",
   "color": "warm",
   "music": "piano and plucked strings",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-pin-04",
@@ -406,7 +414,7 @@
   "when_label": "Thu Dec 31, 8:00 PM CT",
   "link": "https://worshiproom.com/guides/printable-bible-reading-plan",
   "purpose": "save",
-  "caption": "A free printable 365-day Bible reading plan (PDF). Each day pairs an Old Testament reading with a New Testament chapter or a psalm. It covers all 1,189 chapters once, most days take about 15 minutes, and you can start any day. The PDF download is at the top of the guide, from Worship Room. Illustration made with AI.",
+  "caption": "A free printable 365-day Bible reading plan (PDF). Each day pairs an Old Testament reading with a New Testament chapter or a psalm. It covers all 1,189 chapters once, most days take about 15 minutes, and you can start any day. The PDF download is at the top of the guide, from Worship Room.",
   "guide": "printable-bible-reading-plan",
   "alt": "A painting of a window seat with an open Bible and a mug, and a path winding over green hills beyond. Text: Free printable, 365 days. A Bible reading plan you can print. Day 1, Genesis 1–2, Matthew 1. Day 2, Genesis 3–4, Psalm 1. Day 3, Genesis 5–6, Matthew 2. Day 4, Genesis 7–9, Matthew 3. About 15 minutes most days. Start any day of the year. Free PDF at worshiproom.com. Worship Room.",
   "tracked_link": "https://worshiproom.com/guides/printable-bible-reading-plan?utm_source=pinterest&utm_medium=social&utm_campaign=2026-W53-pack&utm_content=2026-W53p-pin-04&utm_term=printable-bible-reading-plan",
@@ -431,7 +439,9 @@
   "tone": "mid",
   "color": "warm",
   "music": "",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-tt-05",
@@ -474,7 +484,9 @@
   "tone": "dark",
   "color": "violet",
   "music": "harp",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-ig-04",
@@ -510,7 +522,9 @@
   "tone": "bright",
   "color": "warm",
   "music": "piano and plucked strings",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-tt-06",
@@ -553,7 +567,9 @@
   "tone": "dark",
   "color": "warm",
   "music": "piano and plucked strings",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-pin-05",
@@ -563,7 +579,7 @@
   "when_label": "Fri Jan 1, 8:00 PM CT",
   "link": "https://worshiproom.com/guides/prayer-for-guidance",
   "purpose": "save",
-  "caption": "For the decision you keep turning over: the move, the job, the yes or the no. Pray it as it is, or slowly, one line at a time. A longer prayer, verses to pray, and practical steps for discernment, from Worship Room. Illustration made with AI.",
+  "caption": "For the decision you keep turning over: the move, the job, the yes or the no. Pray it as it is, or slowly, one line at a time. A longer prayer, verses to pray, and practical steps for discernment, from Worship Room.",
   "guide": "prayer-for-guidance",
   "alt": "A painting of a sunny new apartment with moving boxes, a folded quilt and a fern, and a city skyline outside. Text: A prayer for guidance. When you don’t know what to decide. Father, I’m facing a decision and I don’t know what to do. You see the whole road; I only see the next few feet. I’m asking for Your wisdom, like You promised. Pray it slowly, then read James 1:5. Worship Room, worshiproom.com.",
   "tracked_link": "https://worshiproom.com/guides/prayer-for-guidance?utm_source=pinterest&utm_medium=social&utm_campaign=2026-W53-pack&utm_content=2026-W53p-pin-05&utm_term=prayer-for-guidance",
@@ -588,7 +604,9 @@
   "tone": "bright",
   "color": "warm",
   "music": "",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-ig-05",
@@ -626,7 +644,11 @@
   "tone": "mid",
   "color": "violet",
   "music": "piano and strings",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": true,
+  "ai_label_why": [
+   "soundtrack Crossing is AI-generated audio"
+  ]
  },
  {
   "id": "2026-W53p-tt-07",
@@ -662,7 +684,9 @@
   "tone": "mid",
   "color": "warm",
   "music": "piano",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  },
  {
   "id": "2026-W53p-pin-06",
@@ -672,7 +696,7 @@
   "when_label": "Sun Jan 3, 8:00 PM CT",
   "link": "https://worshiproom.com/guides/psalm-23-meaning",
   "purpose": "save",
-  "caption": "Notice the shift in verse 4: David stops talking about God (“he”) and starts talking to Him (“you are with me”). In the darkest place, the relationship becomes closest. Psalm 23 meaning, verse by verse, with a simple way to pray it, from Worship Room. Illustration made with AI.",
+  "caption": "Notice the shift in verse 4: David stops talking about God (“he”) and starts talking to Him (“you are with me”). In the darkest place, the relationship becomes closest. Psalm 23 meaning, verse by verse, with a simple way to pray it, from Worship Room.",
   "guide": "psalm-23-meaning",
   "alt": "A painting of a picnic by a still lake, with bread, grapes and two cups on a red checked cloth. Text: Psalm 23 meaning. Psalm 23, one line at a time. “He leads me beside still waters.” Sheep won’t lie down when they’re hungry or afraid, and they drink best from calm water. “I will fear no evil, for you are with me.” The psalm doesn’t promise there will be no dark valleys. It promises you won’t walk them alone. “My cup runs over.” An overflowing cup means more than enough. Worship Room, worshiproom.com.",
   "tracked_link": "https://worshiproom.com/guides/psalm-23-meaning?utm_source=pinterest&utm_medium=social&utm_campaign=2026-W53-pack&utm_content=2026-W53p-pin-06&utm_term=psalm-23-meaning",
@@ -704,6 +728,8 @@
   "tone": "bright",
   "color": "warm",
   "music": "",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": false,
+  "ai_label_why": []
  }
 ]

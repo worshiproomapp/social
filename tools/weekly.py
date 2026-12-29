@@ -75,6 +75,12 @@ def facts(nodes, now, rows=None):
         for (ch, v), xs in sorted(g.items()):
             if len(xs) >= 8: any_ = True; r = sum(x['reach'] or 0 for x in xs); L.append(f"- {ch}, {k} = {v}: {len(xs)} posts, {r:.0f} reached, {f(RD.per100(sum(x['shares'] or 0 for x in xs), r), 1)} shares per 100, median {f(med([x['watch'] for x in xs if x['watch']]), 1)} s")
     if not any_: L.append('- nothing yet: a group is shown from 8 posts')
+    import disclosure
+    L += ['', '## With and without the AI label (painted posts since Dec 26, day 3)', '', 'A description only. The two groups differ in painting, sound and day, so a gap is never proof that the label caused it. Recommendation eligibility is not available from Buffer.', '']
+    for ch in CH[:2]:
+        for on in (True, False):
+            g = group([p for p in R.values() if p['channel'] == ch and p['sent'][:10] >= '2026-12-26' and by.get(p['meta']['buffer_id'], {}).get('art_id') and disclosure.needs(by[p['meta']['buffer_id']]) is on]); T = g['tot']; every = [v for m, v in T.items() if m != 'follows' and v is not None]
+            L.append(f"- {ch}, {'labeled' if on else 'unlabeled'}: {g['n']} read" + (f", {g['reach']:.0f} reached, median watch {f(g['watch'], 1)} s, " + ', '.join(f"{f(T[m])} {m}" for m in ('likes', 'comments', 'shares', 'saves')) + f", {f(RD.per100(sum(every), g['reach']) if every else None, 1)} responses per 100 reached" if g['n'] else '') + (' (too few to compare)' if g['n'] < 8 else ''))
     L += ['', '## Not available from here', '', '- TikTok saves and follows, retention curves, completion, replays, profile visits, bio-link taps, Pinterest outbound clicks. Missing is not zero.', '- Website visits: Cloudflare Web Analytics, the owner only. Waitlist signups by page: the twice-monthly health check.']
     return '\n'.join(L) + '\n'
 

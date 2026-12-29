@@ -13,7 +13,7 @@
       "enabled": false,
       "reuse": "ig",
       "aspect": "9:16 Reels or 4:5",
-      "ai_label": "No Buffer AI flag for Facebook: use the disclosure fallback line in the text.",
+      "ai_label": "No Buffer AI flag for Facebook: use the disclosure line in the text when content/disclosure.md asks for one.",
       "notes": "Reels from the ig render"
     },
     "threads": {

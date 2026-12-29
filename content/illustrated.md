@@ -15,8 +15,8 @@ fit fail before anything renders. `tools/illustrated/compose.py` (illustrated-1)
 
 ## Disclosure and rights
 
-TikTok and Instagram: the native AI label (`isAiGenerated`), always. Pinterest: the description line plus IPTC metadata in the PNG. The words are
-ours; never call the art or music human-made. Rights basis for paintings and Collection 2.0 music: OpenAI's Terms of Use (effective
+Which posts carry an AI label: `content/disclosure.md` (decided per post). Pins and videos always carry the IPTC source note. The words are
+ours; never call the art hand-painted or AI-generated music recorded. Rights basis for paintings and Collection 2.0 music: OpenAI's Terms of Use (effective
 2026-01-01, read 2026-12-25) assign output to the account owner and don't restrict commercial use; output may not be unique. Recorded per item in
 the register. Not legal advice; re-check before any paid promotion.
 
@@ -24,7 +24,7 @@ the register. Not legal advice; re-check before any paid promotion.
 
 An isolated objection to AI art is logged in `ops/ai-feedback.md` (date, post id, a paraphrase; never a handle, name or quote). Tell the
 owner at once, and hold new painted posts for his answer, on: recurring objections (3+ in 7 days), an objection that draws clear
-agreement, a platform restriction, a label that didn't show, or a credible trust concern. Don't replace held posts with an older look.
+agreement, a platform restriction, a REQUIRED label that didn't show, or a credible trust concern. Don't replace held posts with an older look.
 
 ## Where the art lives
 
@@ -88,8 +88,7 @@ Per placement (`tt`, `ig`, `pin`):
 - **No repeats:** hooks, bodies, captions and media are compared against history.
 - **Live gate:** the switch is on, the files used match their hashes, the painting is eligible, the layout exists for that channel, and in a
   running layout test the arm is the layout.
-- **Pinterest disclosure:** a Pin description must carry the line in `content/illustrated.json` `disclosure.fallback_line`,
-  because Buffer has no AI flag for Pinterest.
+- **Disclosure:** a Pin description carries no AI line; the file keeps its IPTC note (`content/disclosure.md`).
 
 ## When a slot can't be filled
 
@@ -121,15 +120,13 @@ any output path inside the repository.
 
 ## Scheduling
 
-The same duplicate-safe loop (CLAUDE.md step 8). Illustrated items carry `ai_generated: true`: set TikTok
-`metadata.tiktok.isAiGenerated` and Instagram `metadata.instagram.isAiGenerated`. Pinterest has no Buffer flag, so the description
-carries the disclosure line. After the first painted Reel publishes, confirm that `get_post` shows the flag and the label shows on
-mobile. If either is missing, stop and tell the owner.
+The same duplicate-safe loop (CLAUDE.md step 8). `ai_generated: true` on an item records how the art was made; it is not the label. The label
+is `ai_label`: send that value as TikTok `metadata.tiktok.isAiGenerated` or Instagram `metadata.instagram.isAiGenerated`, `true` or `false`.
 
 ## Pausing
 
 To stop: set `content/illustrated.json` `"enabled": false` in one commit and tell the owner. The next build then refuses every new post (nothing older
-takes the slots). Posts already in Buffer keep their recorded ids; pull them only for a missing AI label, a platform restriction or a credible
+takes the slots). Posts already in Buffer keep their recorded ids; pull them only for a missing REQUIRED AI label that cannot be added, a platform restriction or a credible
 trust concern, and reconcile never recreates a pulled post.
 
 

@@ -71,7 +71,8 @@ Naming: pack id = ISO week, e.g. `2027-W02`: `content/packs/2027-W02.json` (`"pa
 
 ## Strategy and measurement (read before writing a pack)
 
-- `content/playbook.md`: the writing standard and QA. `content/illustrated.md`: spec fields, eligibility, disclosure, rights.
+- `content/playbook.md`: the writing standard and QA. `content/illustrated.md`: spec fields, eligibility, rights.
+- `content/disclosure.md`: which posts carry an AI label. Decided per post by the build, never by hand, never for all.
 - `content/engagement.md`: one objective and at most one ask per post. `content/measurement.md`: what is available, day-3 and day-14 readings.
 - `content/improvement.md`: the weekly loop (look, learn, search, try, recommend) and what the run decides alone.
 - `content/strategy.md`: purposes, funnel, UTM, pillars. `$WR_ART_STORE/analytics/insights.md`: dated observations with denominators.
@@ -103,8 +104,8 @@ applies); say why in the log if you do. Write the words for that painting: the p
   `opening`, `emotion`, `link` (one guide from `content/guides.json`), `series`; in `ig-layout` also `experiment` {name, arm} with arm = layout, `pair`, `theme`, `job`.
 - Words follow `content/playbook.md`: one person in one moment, something whole to keep, a varied opening, at most one ask, no guilt, no
   bait, no filler, few hashtags (3-4), and no closing formula repeated from the last two weeks on that channel.
-- Captions: open inside the moment; "from Worship Room:" plus the guide path. Pinterest: a keyword title, a description that ends
-  "Illustration made with AI.", literal alt text, and a board: "Prayers", "Bible Verses for Hard Days" or "Bible Study & Reading Plans".
+- Captions: open inside the moment; "from Worship Room:" plus the guide path. Pinterest: a keyword title, a description (no AI line:
+  `content/disclosure.md`), literal alt text, and a board: "Prayers", "Bible Verses for Hard Days" or "Bible Study & Reading Plans".
 - Topics rotate across anxiety and peace, loneliness, hope and strength, God's love, prayer how-tos, Bible reading, Psalms 23 and 91,
   Jeremiah 29:11, and the season. Grief and healing need a care review and are never chosen automatically.
 - **Music:** the planner varies the lead instrument and rests each melody family 10 days. A track is usable only when `store.track_blocked()`
@@ -160,9 +161,11 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
    d. Stop when `to_create` is empty. Never create anything under `ambiguous`, `held`, `window` or `retired`; report them.
    Media: `upload_asset` with the item's public URL, wait for `ready`, check that its `size` equals the file's, then attach the id: `assets: [{"video": {"id": ...,
    "metadata": {"thumbnailOffset": 0}}}]` or `[{"image": {"id": ..., "metadata": {"altText": ...}}}]` (proven 2026-12-25). If the upload is refused, attach by
-   `"url"` instead of `"id"`. Create ONE post first and read it back (media, time, AI label) before the rest. Never ask for a reconnect.
+   `"url"` instead of `"id"`. Create ONE post first and read it back (media, time, AI label) before the rest.
+   After the last create: `get_post` for every new post, each answer saved to a file, then `python3 tools/disclosure.py record <files>`. Exit 4 = a required label is missing: `edit_post` it now. Never ask for a reconnect.
    A post marked `leaves_test` in `moved` gets no test tag. Reconcile exit 6 = `preview_live_at` is missing: set it, never go around it.
-   Metadata: TikTok `{"tiktok": {"isAiGenerated": true}}`; Instagram `{"instagram": {"type": "reel", "shouldShareToFeed": true, "isAiGenerated": true}}`;
+   Metadata: `isAiGenerated` is the item's own `ai_label` (reconcile prints it under `ai_label`), sent as `true` or `false`, never left out. TikTok `{"tiktok": {"isAiGenerated": <ai_label>}}`;
+   Instagram `{"instagram": {"type": "reel", "shouldShareToFeed": true, "isAiGenerated": <ai_label>}}`;
    Pinterest `{"pinterest": {boardServiceId, title, url: tracked_link}}`. Tags: `content/buffer-tags.json` when the arm has one.
    If Buffer can't fetch the media, wait two minutes and loop (max 3 times), then leave it and report it.
 9. Gap guard: `python3 tools/coverage.py ops/buffer-now.json --plan`. A slot the owner emptied by pulling a post may be filled by a painted backup, never by the pulled post. Append every item in `plan` to `content/schedules/reserve-used.json`, commit,
@@ -172,8 +175,9 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
 10. Commit, push, `python3 tools/lock.py release weekly-<pack>`.
 11. Final message, plain words, about 200: the schedule line (preview link, counts, first post), then the Wednesday report's ten points
     (`content/improvement.md`), one line each. ACTION NEEDED
-    first when something does (a shortage, a damaged painting, a held or failed post, access). Name any published post with comments. If a
-    painted post published without its AI label (`get_post` `isAiGenerated`), start with that. Append one line to `ops/implementation-log.md`.
+    first when something does (a shortage, a damaged painting, a held or failed post, access). Name any published post with comments. Posts published
+    since the last run: `get_post` each, `python3 tools/disclosure.py record <files>`. Exit 4 (a label that was NEEDED is missing) goes first, as ACTION NEEDED;
+    a post unlabeled on purpose is normal and is not mentioned. Append one line to `ops/implementation-log.md`.
 
 ## Thursday recovery (the second scheduled task)
 
@@ -188,7 +192,16 @@ Thursday 1:17 PM CT. Read-only unless something is wrong:
    would move what falls inside the window, but the check already refuses it, so change the pack first: the Monday pin goes to Tuesday 8 PM; the Tuesday Reel
    goes to Friday noon (change `when` and `when_label` together, for both), with its `experiment` removed, its `pair` kept and a `fallback` reason (its other half then passes alone and is not read). `short` is not needed.
 5. Then step 9: painted backups, then flagged open slots. Nothing else may fill a slot.
-6. Release the lock. Notify only if it repaired something, or could not.
+6. `get_post` for every scheduled post → `python3 tools/disclosure.py check <files>`. Exit 4: add the missing label with `edit_post` (metadata only: no media, text or time) and
+   report it as a repair. "unlabeled on purpose" and "extra" are not problems: change nothing.
+7. Release the lock. Notify only if it repaired something, or could not.
+
+## Disclosure in the twice-monthly health check
+
+- `get_post` for every scheduled post and every post published since the last check → `python3 tools/disclosure.py record <files>`. Exit 4: add a missing required label with `edit_post`
+  (metadata only) if the post is still scheduled; if it has published, that is ACTION NEEDED. Unlabeled on purpose is normal and never reported.
+- Read the three official pages in `content/disclosure.md` again. Wording that changed for our kind of post: say so in the ACTION NEEDED line, change no rule.
+- Where a live post can be opened signed out, write what the platform itself shows into `platform_label` in `analytics/disclosures.csv`. Never sign in for it.
 
 ## Daily readings (its own scheduled task; reads numbers, never publishes)
 

@@ -38,7 +38,12 @@
   "tone": "mid",
   "color": "green",
   "music": "guitar and strings",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": true,
+  "ai_label_why": [
+   "painting Kingfisher could pass for a photo",
+   "soundtrack Kingfisher is AI-generated audio"
+  ]
  },
  {
   "id": "2027-W01-tt-r2",
@@ -79,6 +84,11 @@
   "tone": "bright",
   "color": "warm",
   "music": "guitar and strings",
-  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed."
+  "traits_note": "Described afterward (2026-12-26) for reading results; the post was not changed.",
+  "ai_label": true,
+  "ai_label_why": [
+   "painting PlaceKept could pass for a photo",
+   "soundtrack PlaceKept is AI-generated audio"
+  ]
  }
 ]

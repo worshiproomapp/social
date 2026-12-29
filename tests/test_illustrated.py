@@ -54,7 +54,7 @@ def spec(**kw):
              posts=dict(tt=dict(caption=cap, alt='A lamp by a window. Words: Can’t sleep tonight? Worship Room.'),
                         ig=dict(caption='Rest is allowed tonight. A short prayer, from Worship Room: ' f'worshiproom.com/guides/{GUIDE} #prayer',
                                 alt='A lamp by a window, framed. Words: Rest is allowed tonight. Worship Room.'),
-                        pin=dict(caption='A short prayer for nights when sleep will not come. Illustration made with AI.', alt='A lamp by a window. A prayer. Worship Room.',
+                        pin=dict(caption='A short prayer for nights when sleep will not come.', alt='A lamp by a window. A prayer. Worship Room.',
                                  title='A prayer for when you can’t sleep', board='Prayers')))
     s.update(kw); return s
 
@@ -163,9 +163,9 @@ class Copy(Base):
         for p in ('tt', 'ig'): s['posts'][p]['caption'] += '\n\n' + CREDIT
         self.assertEqual(self.e(s), [])
 
-    def test_pinterest_carries_the_disclosure_line(self):
-        s = spec(); s['posts']['pin']['caption'] = 'A short prayer for nights when sleep will not come.'
-        self.assertTrue(any('disclosure line' in x for x in self.e(s)))
+    def test_pinterest_no_longer_carries_the_written_line(self):
+        s = spec(); self.assertEqual(self.e(s), []); s['posts']['pin']['caption'] += ' Illustration made with AI.'
+        self.assertTrue(any('no longer used' in x for x in self.e(s)))
 
     def test_caption_verses_count(self):
         s = spec(); s['posts']['ig']['caption'] += ' “Wait for Yahweh.” Psalm 27:14'

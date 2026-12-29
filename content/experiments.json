@@ -353,13 +353,13 @@
    "after": "Owner's decision 2026-12-21: from W05 the two systems keep alternating as ig-rotation, a separate record. The run that builds W05 (2027-01-27) sets this experiment to 'reading' (all posts made, evaluation pending; it accepts no more posts), starts ig-rotation, and changes nothing here. The 2027-02-03 read uses only this experiment's own 16 Reels; then status 'closed' with the verdict in 'why'. If the start slipped, both dates move with start_week.",
    "start_week": null,
    "monitoring": {
-    "signals": "each weekly run and health check: comment counts on painted Reels (Buffer metrics; Buffer cannot show comment text), post status and errors, isAiGenerated on the published post (get_post), and anything the owner reports",
+    "signals": "each weekly run and health check: comment counts on painted Reels (Buffer metrics; Buffer cannot show comment text), post status and errors, the AI label on published posts that need one (tools/disclosure.py), and anything the owner reports",
     "isolated": "one person's objection to AI imagery: log it in ops/ai-feedback.md (date, post id, a paraphrase; never a handle, name or quote), check the label was visible and the post fit the rules, and continue",
     "pause_when": [
      "objections to AI imagery from 2 or more different people during the test, or 3 or more in any 7 days",
      "one objection that draws clear agreement from others (several replies or likes agreeing)",
      "any platform restriction, removal, warning or reach limit on a painted Reel",
-     "a disclosure failure: isAiGenerated missing on a published painted Reel, or the AI label not shown on the first one",
+     "a disclosure failure: a published painted Reel that NEEDS the AI label (content/disclosure.md) lacks it. A Reel unlabeled on purpose is not a failure",
      "a credible trust concern (an accusation of deception, or a church or partner raising concern)"
     ],
     "pause_means": "stop scheduling painted Reels (enabled false), fill their slots with fallback posts, keep the Room Reels, and tell the owner in the run's final message (ACTION NEEDED). Already-scheduled painted Reels are pulled only for a disclosure failure, a platform restriction or a credible trust concern.",
@@ -447,13 +447,13 @@
    "review": "the first Wednesday run after each block's last Reel is 3+ days old",
    "start_week": null,
    "monitoring": {
-    "signals": "each weekly run and health check: comment counts on painted Reels (Buffer metrics; Buffer cannot show comment text), post status and errors, isAiGenerated on the published post (get_post), and anything the owner reports",
+    "signals": "each weekly run and health check: comment counts on painted Reels (Buffer metrics; Buffer cannot show comment text), post status and errors, the AI label on published posts that need one (tools/disclosure.py), and anything the owner reports",
     "isolated": "one person's objection to AI imagery: log it in ops/ai-feedback.md (date, post id, a paraphrase; never a handle, name or quote), check the label was visible and the post fit the rules, and continue",
     "pause_when": [
      "objections to AI imagery from 2 or more different people during the test, or 3 or more in any 7 days",
      "one objection that draws clear agreement from others (several replies or likes agreeing)",
      "any platform restriction, removal, warning or reach limit on a painted Reel",
-     "a disclosure failure: isAiGenerated missing on a published painted Reel, or the AI label not shown on the first one",
+     "a disclosure failure: a published painted Reel that NEEDS the AI label (content/disclosure.md) lacks it. A Reel unlabeled on purpose is not a failure",
      "a credible trust concern (an accusation of deception, or a church or partner raising concern)"
     ],
     "pause_means": "stop scheduling painted Reels (enabled false), fill their slots with fallback posts, keep the Room Reels, and tell the owner in the run's final message (ACTION NEEDED). Already-scheduled painted Reels are pulled only for a disclosure failure, a platform restriction or a credible trust concern.",
