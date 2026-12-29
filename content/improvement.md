@@ -112,3 +112,8 @@ ordinary life (work, children, friendship), and joy. Next requests: a spring set
 Run `python3 tools/illustrated/plan_week.py --outlook <next pack> 12` and put one line in the report: how many weeks the approved paintings
 cover, which kinds of place or season are thin, and what the creative director should paint next (at most three requests, each with the
 moment it serves). The same for music. Never ask for more posts, channels or spending.
+
+## What to ask for in creative briefs (owner, 2026-12-29)
+
+Unmistakably artistic illustration, recorded instruments, genuine field recordings, emotionally meaningful stories and more human connection. Never trade the quality of
+a painting for the absence of an AI label (`content/disclosure.md`).
