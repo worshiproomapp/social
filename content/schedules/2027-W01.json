@@ -185,7 +185,8 @@
   "tone": "bright",
   "color": "warm",
   "family": "melody-3",
-  "music": "piano and plucked strings"
+  "music": "piano and plucked strings",
+  "buffer_id": "6b3563881ce30ac4b7170cdd"
  },
  {
   "id": "2027-W01-pin-02",
