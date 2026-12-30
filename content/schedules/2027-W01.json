@@ -430,7 +430,8 @@
   "ai_label_why": [],
   "setting": "street",
   "tone": "dark",
-  "color": "blue"
+  "color": "blue",
+  "buffer_id": "6b3563bbbb0f54f22d7c048c"
  },
  {
   "id": "2027-W01-ig-04",
