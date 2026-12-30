@@ -93,7 +93,7 @@
    "channel": "tiktok",
    "status": "planned",
    "registered": "2026-12-25 (owner's approval, with refinements)",
-   "starts_after": "ALL of: (1) the owner has approved at least the eight 18 s soundtracks the written films use (catalog/tracks.json in the art store); (2) the whole W03 pack passes tools/build.py --check; (3) plan_week.py shows no shortage for W03 to W10. The run that builds W03 (2027-01-13) sets status running and since = that date. If (1) is missing on Jan 13, build W03 as five regular posts, move start_week and every written date by one week, and tell the owner.",
+   "starts_after": "ALL of: (1) the owner has approved at least the eight 18 s soundtracks the written films use (catalog/tracks.json in the art store); (2) the whole W03 pack passes tools/build.py --check; (3) plan_week.py shows no shortage for W03 to W10. (4) added 2026-12-30: the owner has answered the January 6 report on whether a retention test runs first. The run that builds W03 (2027-01-13) sets status running and since = that date. If (1) is missing on Jan 13, build W03 as five regular posts, move start_week and every written date by one week, and tell the owner.",
    "start_week": "2027-W03",
    "seconds": 18,
    "kind": "format comparison: one painting against a two- or three-painting story, same length",

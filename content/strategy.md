@@ -13,7 +13,8 @@ and the private redesign report are history, not instructions.
 2. **Original paintings are the standard on every channel, permanently** (owner's decision 2026-12-25), in the Room, Immersive, Daily and
    Pinterest editorial layouts. The galaxy look and the drawn window scenes are retired with no exception; the build and the scheduler refuse
    them. A missing painting means another painting, then a painted backup, then an open slot flagged for the owner.
-3. TikTok: `tt-story` (a story in two or three paintings against one painting, both 18 s) is planned for Jan 18 to Feb 14, two and two a week plus a
+3. TikTok: `tt-story` (a story in two or three paintings against one painting, both 18 s) is planned for Jan 18 to Feb 14
+   (a retention test may go first; the owner decides after the January 6 report, see `content/improvement.md`), two and two a week plus a
    regular Sunday post; the new music was approved 2026-12-25. Purpose and asks: `content/engagement.md`. Measurement: `content/measurement.md`.
    Running test: `ig-layout` on Instagram from Jan 5 (Room vs Immersive, both painted, 2 + 2 a week in matched pairs, repeating four-week
    blocks, no forced winner). Pinterest has no running test; layouts outside tests rotate and are described, not judged. Closed or never

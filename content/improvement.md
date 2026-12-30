@@ -65,9 +65,11 @@ every running experiment intact, and for the next controlled test to be about re
 - **Not in live posts yet:** words that arrive in turn, and a slow push into the painting. They break "Words never move" (`content/playbook.md`),
   so they enter only as an arm of a test the owner approves. Samples, script and draft test: `$WR_ART_STORE/analytics/retention/`.
 - **Never:** a false question, a teaser that hides the verse, fast cuts, a shaking or flashing picture. The verse is always on screen long enough to read twice.
-- **Jan 6 report, recommendation 1:** the seven painted TikToks of Dec 26 to Jan 3 will have day-3 readings. Give their median watch seconds, then
-  recommend the retention test (`tt-opening`) and whether it should run before `tt-story`, which has not started. The owner must answer before the Jan 13 build;
-  without an answer `tt-story` starts as registered. `ig-layout` is not touched.
+- **Jan 6 report, recommendation 1 (owner, 2026-12-30: he prefers the retention test before `tt-story` if the results support it).** Follow
+  `$WR_ART_STORE/analytics/retention/PLAN.md`: apply its fixed threshold to the painted TikToks' day-3 watch seconds, then recommend. Still words against
+  words that arrive in turn; no camera movement, which gets its own later test. Nothing is registered or activated before he says yes.
+- **Jan 13 build.** Yes: do the plan's last section. No to retention: `tt-story` starts as registered. No answer yet: start neither, build W03 as five
+  regular posts, move both by a week and ask again. `ig-layout` and the posting schedule never change for this.
 
 Search list: Christian Reels and short prayers that travelled this month; illustrated, quiet or faceless formats; what people
 send to someone they love; sound and original music for calm video; platform changes; the church calendar and seasons six to

@@ -136,7 +136,8 @@ Everything is idempotent. Never call `create_post` outside step 8's loop.
    both arms). Never say a layout is winning unless the verdict line does. First Wednesday of a month: also `<YYYY-MM>-review.md` there.
 4. `python3 tools/illustrated/plan_week.py <pack>` BEFORE writing the pack file. Copy posts marked `written` from the store's `specs/` (`ig-layout.json`, `written.json`,
    `tt-story.json`: both the specs and the posts, exactly; W02 may be improved in both halves of a pair). W01 is complete there. On Jan 13 (W03)
-   check `tt-story`'s `starts_after`; if it holds, set it `running` with `since`, else follow its fallback. Write the rest. Instagram: two matched pairs, each one Room and one Immersive
+   first follow "Openings and retention" in `content/improvement.md` (a retention test may go before `tt-story`; the owner's answer decides). Only if `tt-story` is next: check its
+   `starts_after`; if it holds, set it `running` with `since`, else follow its fallback. Write the rest. Instagram: two matched pairs, each one Room and one Immersive
    Reel with the same theme, job, purpose and desired response on different guides, on the plan's weekdays; briefs for W03 and W04 are in the
    same file, later pairs are yours. Write `content/packs/<pack>.json`; `python3 tools/build.py content/packs/<pack>.json --check` until it passes.
    A slot the plan marks `backup`: leave it for step 9. A slot marked `shortage`: leave it open, name it in `"short"`, report it.
