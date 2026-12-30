@@ -1,0 +1,632 @@
+{
+ "pack": "2027-W01",
+ "template": 4,
+ "note": "Week of Jan 4-10, 2027, the first full week in paintings. Twelve new posts: 3 TikTok, 4 Instagram, 5 Pinterest; with the two reserved TikToks (Jan 5 and Jan 8, already in Buffer) the week is 14. All twelve were written ahead and copied unchanged from the private store. Instagram starts ig-layout: two matched pairs, each one Room and one Immersive Reel (coming back; a mind that won't settle at night), week plan A. TikTok: Room, Immersive and Daily. Pinterest: five complete pages, five guides. Changes in play: C3 (one objective and at most one ask per post, tied to the day it will help) and C4 (still words, sound that loops without a fade). AI labels are decided per post by the build.",
+ "videos": [],
+ "images": [],
+ "illustrated": [
+  {
+   "id": "p-w01-behind",
+   "art_id": "Library",
+   "guide": "how-to-read-the-bible-in-a-year",
+   "purpose": "save",
+   "desired_response": "save",
+   "track": "Library",
+   "ig": {
+    "layout": "room",
+    "label": "Back to the page",
+    "hook": "Already behind on|your Bible plan?",
+    "hook_em": "Already behind",
+    "body": "Skip ahead to today’s reading. You don’t have to catch up to come back.",
+    "body_kind": "reflection",
+    "close": "One chapter tonight is enough."
+   },
+   "posts": {
+    "ig": {
+     "caption": "You missed a few days, and now the plan feels like homework.\n\nLeave the gap. Don’t try to cram a week of chapters into one sitting; that’s how plans get abandoned. Open to today’s reading and keep going. If a year turns into fourteen months, you’ve still read the whole Bible.\n\nMore on how to read the Bible in a year, from Worship Room: worshiproom.com/guides/how-to-read-the-bible-in-a-year\n\n#bibleinayear #biblereadingplan #newyear",
+     "alt": "A painting: a closed book rests on a cushion below an arched library window. Text: Back to the page. Already behind on your Bible plan? Skip ahead to today’s reading. You don’t have to catch up to come back. One chapter tonight is enough. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "p-w01-beenawhile",
+   "art_id": "Doors",
+   "guide": "how-to-pray",
+   "purpose": "save",
+   "desired_response": "save",
+   "track": "Doors",
+   "ig": {
+    "layout": "immersive",
+    "at": [
+     0.645,
+     0.5
+    ],
+    "label": "Back to the page",
+    "hook": "Been a while|since you prayed?",
+    "hook_em": "a while",
+    "body": "You don’t have to explain where you’ve been.",
+    "body_kind": "reflection",
+    "close": "God, it’s me. I’m here again."
+   },
+   "posts": {
+    "ig": {
+     "caption": "Maybe it’s been a week. Maybe it’s been years. You don’t have to explain where you’ve been before you’re allowed to talk to him.\n\n“Yahweh is near to all those who call on him, to all who call on him in truth.” Psalm 145:18\n\nStart with six plain words and stay a minute.\n\nHow to pray when you don’t know where to start, from Worship Room: worshiproom.com/guides/how-to-pray\n\n#prayer #howtopray #comeback",
+     "alt": "A painting: through open doors, a shaft of morning light falls on a yellow scarf at the end of a church pew. Text: Back to the page. Been a while since you prayed? You don’t have to explain where you’ve been. God, it’s me. I’m here again. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "p-w01-nightbefore",
+   "art_id": "Wait",
+   "guide": "what-to-pray-when-you-cant-sleep",
+   "purpose": "save",
+   "desired_response": "save",
+   "track": "Wait",
+   "ig": {
+    "layout": "room",
+    "label": "A prayer for tonight",
+    "hook": "For the night before|the appointment.",
+    "hook_em": "the night before",
+    "body": "Lord, you already know how tomorrow goes. Let me sleep like it’s in your hands.",
+    "body_kind": "prayer",
+    "close": "Walk in with me in the morning."
+   },
+   "posts": {
+    "ig": {
+     "caption": "The bag is packed, the alarm is set, and your mind is already in the waiting room.\n\nLord, you already know how tomorrow goes. Let me sleep like it’s in your hands. Walk in with me in the morning.\n\n“Wait for Yahweh. Be strong, and let your heart take courage.” Psalm 27:14\n\nMore to pray when you can’t sleep, from Worship Room: worshiproom.com/guides/what-to-pray-when-you-cant-sleep\n\nSave this prayer for the next night before something big.\n\n#nightprayer #prayer #psalm27",
+     "alt": "A painting: a closed book and a lamp frame a farmhouse in the snow. Text: A prayer for tonight. For the night before the appointment. Lord, you already know how tomorrow goes. Let me sleep like it’s in your hands. Walk in with me in the morning. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "p-w01-replaying",
+   "art_id": "Phone",
+   "guide": "prayer-for-anxiety",
+   "purpose": "save",
+   "desired_response": "save",
+   "track": "Phone",
+   "ig": {
+    "layout": "immersive",
+    "label": "A prayer for tonight",
+    "hook": "The call is over.|You’re still replaying it.",
+    "hook_em": "still replaying it.",
+    "body": "Lord, help me see|if I owe an apology.",
+    "body_kind": "prayer",
+    "close": "Let the rest|wait until morning."
+   },
+   "posts": {
+    "ig": {
+     "caption": "The call ended hours ago, and you’re still rewriting what you said.\n\nLord, help me see if I owe an apology. Let the rest wait until morning.\n\n“Search your own heart on your bed, and be still.” Psalm 4:4\n\nIf you do owe one, morning is soon enough.\n\nPrayers for anxious moments, from Worship Room: worshiproom.com/guides/prayer-for-anxiety\n\nSave this for the next time you replay a whole conversation.\n\n#nightprayer #overthinking #prayer",
+     "alt": "A painting: a red telephone sits beside garden roses. Afternoon sun falls on an armchair in the next room. Text: A prayer for tonight. The call is over. You’re still replaying it. Lord, help me see if I owe an apology. Let the rest wait until morning. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "w01-empty",
+   "art_id": "OneLoad",
+   "guide": "bible-verses-about-strength",
+   "purpose": "save",
+   "desired_response": "save",
+   "pin": {
+    "layout": "pin",
+    "label": "Bible verses about strength",
+    "title": "For when you’re running on empty",
+    "title_em": "running on empty",
+    "rows": [
+     [
+      "v",
+      "“God is our refuge and strength, a very present help in trouble.”",
+      "Refuge and strength: a place to hide and the power to stand."
+     ],
+     [
+      "ref",
+      "Psalm 46:1"
+     ],
+     [
+      "v",
+      "“the joy of Yahweh is your strength.”",
+      "God’s joy, not your performance, is what holds you up."
+     ],
+     [
+      "ref",
+      "Nehemiah 8:10"
+     ]
+    ]
+   },
+   "posts": {
+    "pin": {
+     "caption": "Long shift, late laundry, nothing left. Two Bible verses about strength for the days you’re running on empty, with what each one means. More Bible verses about strength, from Worship Room.",
+     "alt": "A painting: a wire cart with folded yellow towels waits in front of three washers at night. Text: Bible verses about strength. For when you’re running on empty. “God is our refuge and strength, a very present help in trouble.” Refuge and strength: a place to hide and the power to stand. Psalm 46:1. “the joy of Yahweh is your strength.” God’s joy, not your performance, is what holds you up. Nehemiah 8:10. Worship Room, worshiproom.com.",
+     "title": "Bible Verses About Strength When You’re Running on Empty",
+     "board": "Bible Verses for Hard Days"
+    }
+   }
+  },
+  {
+   "id": "w01-supper",
+   "art_id": "Loaf",
+   "guide": "the-lords-prayer",
+   "purpose": "discover",
+   "desired_response": "replay",
+   "track": "Loaf",
+   "tt": {
+    "layout": "room",
+    "label": "A prayer for a late supper",
+    "hook": "Eating dinner|standing up again?",
+    "hook_em": "standing up",
+    "body": "Thank you, God, for this bread, and for one quiet minute to eat it.",
+    "body_kind": "prayer",
+    "close": "Sit down. It’ll keep."
+   },
+   "posts": {
+    "tt": {
+     "caption": "It was a day of keys, traffic and other people’s emergencies, and now it’s toast over the sink.\n\nIt still counts as a table. Say thank you, and sit for a minute.\n\nThe Lord’s Prayer, line by line, from Worship Room: worshiproom.com/guides/the-lords-prayer\n\n#dinnerprayer #gratitude #prayer",
+     "alt": "A painting: a scored loaf cools on a floury counter near a glowing bread oven. Text: A prayer for a late supper. Eating dinner standing up again? Thank you, God, for this bread, and for one quiet minute to eat it. Sit down. It’ll keep. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "w01-walkin",
+   "art_id": "GoIn",
+   "guide": "bible-verses-about-fear",
+   "purpose": "save",
+   "desired_response": "save",
+   "pin": {
+    "layout": "pin",
+    "label": "Bible verses about fear",
+    "title": "For the minute before you walk in",
+    "title_em": "before you walk in",
+    "rows": [
+     [
+      "v",
+      "“When I am afraid, I will put my trust in you.”",
+      "Fear came first; trust answered it."
+     ],
+     [
+      "ref",
+      "Psalm 56:3"
+     ],
+     [
+      "v",
+      "“I sought Yahweh, and he answered me, and delivered me from all my fears.”",
+      "God doesn’t just calm fears. He delivers from them."
+     ],
+     [
+      "ref",
+      "Psalm 34:4"
+     ]
+    ]
+   },
+   "posts": {
+    "pin": {
+     "caption": "The appointment, the interview, the hard visit. Two short Bible verses about fear to read before you open the car door. More Bible verses about fear and courage, from Worship Room.",
+     "alt": "A painting: through a rainy windshield, a brick building with one lit entrance. Text: Bible verses about fear. For the minute before you walk in. “When I am afraid, I will put my trust in you.” Fear came first; trust answered it. Psalm 56:3. “I sought Yahweh, and he answered me, and delivered me from all my fears.” God doesn’t just calm fears. He delivers from them. Psalm 34:4. Worship Room, worshiproom.com.",
+     "title": "Bible Verses About Fear to Read Before You Walk In",
+     "board": "Bible Verses for Hard Days"
+    }
+   }
+  },
+  {
+   "id": "w01-shade",
+   "art_id": "Breathe",
+   "guide": "psalm-91-meaning",
+   "purpose": "save",
+   "desired_response": "save",
+   "track": "Time",
+   "tt": {
+    "layout": "immersive",
+    "label": "On a full day",
+    "hook": "There’s a seat|in the shade.",
+    "hook_em": "in the shade.",
+    "body": "He who dwells in the secret place of the Most High will rest in the shadow of the Almighty.",
+    "body_kind": "scripture",
+    "body_ref": "Psalm 91:1",
+    "close": "Stay a minute."
+   },
+   "posts": {
+    "tt": {
+     "caption": "You don’t have to finish the list to sit down.\n\n“He who dwells in the secret place of the Most High will rest in the shadow of the Almighty.” Psalm 91:1\n\nPsalm 91, verse by verse, from Worship Room: worshiproom.com/guides/psalm-91-meaning\n\nSave this verse for a day that won’t slow down.\n\n#psalm91 #rest #bibleverse",
+     "alt": "A painting: an empty wooden bench stands on a hilltop under a wide pine branch, with mountains beyond. Text: On a full day. There’s a seat in the shade. He who dwells in the secret place of the Most High will rest in the shadow of the Almighty. Psalm 91:1. Stay a minute. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "w01-prompts",
+   "art_id": "Studio",
+   "guide": "how-to-start-a-prayer-journal",
+   "purpose": "save",
+   "desired_response": "save",
+   "pin": {
+    "layout": "pin",
+    "label": "Prayer journal",
+    "title": "Five prompts for when you’re stuck",
+    "title_em": "when you’re stuck",
+    "rows": [
+     [
+      "p",
+      "What’s weighing on me most right now?",
+      15.5
+     ],
+     [
+      "p",
+      "Where did I notice God today?",
+      15.5
+     ],
+     [
+      "p",
+      "What am I grateful for, even in a hard season?",
+      15.5
+     ],
+     [
+      "p",
+      "Who needs prayer from me this week?",
+      15.5
+     ],
+     [
+      "p",
+      "What verse has stuck with me lately, and why?",
+      15.5
+     ]
+    ]
+   },
+   "posts": {
+    "pin": {
+     "caption": "Blank page, full heart? Five simple prayer journal prompts for the days you don’t know what to write. How to start a prayer journal, step by step, from Worship Room.",
+     "alt": "A painting: a watercolor of blue flowers lies beside brushes in afternoon light. Text: Prayer journal. Five prompts for when you’re stuck. What’s weighing on me most right now? Where did I notice God today? What am I grateful for, even in a hard season? Who needs prayer from me this week? What verse has stuck with me lately, and why? Worship Room, worshiproom.com.",
+     "title": "Prayer Journal Prompts for When You’re Stuck",
+     "board": "Prayers"
+    }
+   }
+  },
+  {
+   "id": "w01-alone",
+   "art_id": "LastShop",
+   "guide": "bible-verses-about-loneliness",
+   "purpose": "save",
+   "desired_response": "save",
+   "pin": {
+    "layout": "pin",
+    "label": "Bible verses about loneliness",
+    "title": "For the walk home by yourself",
+    "title_em": "by yourself",
+    "rows": [
+     [
+      "v",
+      "“Turn to me, and have mercy on me, for I am desolate and afflicted.”",
+      "An honest prayer from a lonely heart. You can pray it too."
+     ],
+     [
+      "ref",
+      "Psalm 25:16"
+     ],
+     [
+      "v",
+      "“Behold, I am with you always, even to the end of the age.”",
+      "Jesus’ last words in Matthew are a promise of presence."
+     ],
+     [
+      "ref",
+      "Matthew 28:20"
+     ]
+    ]
+   },
+   "posts": {
+    "pin": {
+     "caption": "Feeling alone tonight? Two Bible verses about loneliness: one honest prayer and one promise. More Bible verses about loneliness, from Worship Room.",
+     "alt": "A painting: a small bakery is the one lit window on a snowy street at dusk. Text: Bible verses about loneliness. For the walk home by yourself. “Turn to me, and have mercy on me, for I am desolate and afflicted.” An honest prayer from a lonely heart. You can pray it too. Psalm 25:16. “Behold, I am with you always, even to the end of the age.” Jesus’ last words in Matthew are a promise of presence. Matthew 28:20. Worship Room, worshiproom.com.",
+     "title": "Bible Verses About Loneliness for When You Feel Alone",
+     "board": "Bible Verses for Hard Days"
+    }
+   }
+  },
+  {
+   "id": "w01-tomorrow",
+   "art_id": "Garden",
+   "guide": "bible-verses-about-peace",
+   "purpose": "discover",
+   "desired_response": "replay",
+   "track": "Tide",
+   "tt": {
+    "layout": "daily",
+    "label": "Before a new week",
+    "hook": "You’ve already lived|tomorrow twice.",
+    "hook_em": "tomorrow twice.",
+    "body": "God, bring me back to tonight. I’ll need you there, too, but not yet.",
+    "body_kind": "prayer",
+    "close": "One evening at a time."
+   },
+   "posts": {
+    "tt": {
+     "caption": "Once in the shower, once over dinner. The meeting hasn’t happened, and you’ve already lost it.\n\nTonight is still here. Go sit in it.\n\nMore Bible verses about peace, from Worship Room: worshiproom.com/guides/bible-verses-about-peace\n\n#sundaynight #peace #prayer",
+     "alt": "A painting: an arch of leaves frames a stone bench among beds of lavender. Text: Before a new week. You’ve already lived tomorrow twice. God, bring me back to tonight. I’ll need you there, too, but not yet. One evening at a time. Worship Room."
+    }
+   }
+  },
+  {
+   "id": "w01-start",
+   "art_id": "LongWay",
+   "guide": "how-to-pray",
+   "purpose": "save",
+   "desired_response": "save",
+   "pin": {
+    "layout": "pin",
+    "label": "How to pray",
+    "title": "Praying again after a long time",
+    "title_em": "after a long time",
+    "rows": [
+     [
+      "p",
+      "God, I don’t really know how to do this, but I want to know You. Help me.",
+      16.5
+     ],
+     [
+      "tip",
+      "Three ways to begin"
+     ],
+     [
+      "p",
+      "Start small. Two minutes a day is better than an hour once a month.",
+      14
+     ],
+     [
+      "p",
+      "Pick a time and place. Morning coffee, your commute, or before bed.",
+      14
+     ],
+     [
+      "p",
+      "Pray Scripture. The Psalms are a prayer book.",
+      14
+     ]
+    ]
+   },
+   "posts": {
+    "pin": {
+     "caption": "Been a while? A short prayer to start with, and three simple ways to begin praying again. How to pray, in plain steps, from Worship Room.",
+     "alt": "A painting: a pale road winds across a wide dry plain under a dark sky with light at the horizon. Text: How to pray. Praying again after a long time. God, I don’t really know how to do this, but I want to know You. Help me. Three ways to begin. Start small. Two minutes a day is better than an hour once a month. Pick a time and place. Morning coffee, your commute, or before bed. Pray Scripture. The Psalms are a prayer book. Worship Room, worshiproom.com.",
+     "title": "How to Pray Again After a Long Time",
+     "board": "Prayers"
+    }
+   }
+  }
+ ],
+ "posts": [
+  {
+   "id": "2027-W01-pin-01",
+   "channel": "pinterest",
+   "when": "2027-01-04T20:00:00-06:00",
+   "when_label": "Mon Jan 4, 8:00 PM CT",
+   "media": "w01-empty",
+   "link": "https://worshiproom.com/guides/bible-verses-about-strength",
+   "caption": "Long shift, late laundry, nothing left. Two Bible verses about strength for the days you’re running on empty, with what each one means. More Bible verses about strength, from Worship Room.",
+   "alt": "A painting: a wire cart with folded yellow towels waits in front of three washers at night. Text: Bible verses about strength. For when you’re running on empty. “God is our refuge and strength, a very present help in trouble.” Refuge and strength: a place to hide and the power to stand. Psalm 46:1. “the joy of Yahweh is your strength.” God’s joy, not your performance, is what holds you up. Nehemiah 8:10. Worship Room, worshiproom.com.",
+   "title": "Bible Verses About Strength When You’re Running on Empty",
+   "board": "Bible Verses for Hard Days",
+   "purpose": "save",
+   "desired_response": "save",
+   "objective": "save",
+   "emotion": "tired",
+   "opening": "search",
+   "cta": "none"
+  },
+  {
+   "id": "2027-W01-ig-01",
+   "channel": "instagram",
+   "when": "2027-01-05T12:00:00-06:00",
+   "when_label": "Tue Jan 5, 12:00 PM CT",
+   "media": "p-w01-behind",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/how-to-read-the-bible-in-a-year",
+   "caption": "You missed a few days, and now the plan feels like homework.\n\nLeave the gap. Don’t try to cram a week of chapters into one sitting; that’s how plans get abandoned. Open to today’s reading and keep going. If a year turns into fourteen months, you’ve still read the whole Bible.\n\nMore on how to read the Bible in a year, from Worship Room: worshiproom.com/guides/how-to-read-the-bible-in-a-year\n\n#bibleinayear #biblereadingplan #newyear",
+   "alt": "A painting: a closed book rests on a cushion below an arched library window. Text: Back to the page. Already behind on your Bible plan? Skip ahead to today’s reading. You don’t have to catch up to come back. One chapter tonight is enough. Worship Room.",
+   "pair": "W01-1",
+   "theme": "coming back",
+   "job": "reconnect",
+   "series": "Back to the page",
+   "experiment": {
+    "name": "ig-layout",
+    "arm": "room"
+   },
+   "objective": "save",
+   "emotion": "relief",
+   "opening": "question",
+   "cta": "none"
+  },
+  {
+   "id": "2027-W01-ig-02",
+   "channel": "instagram",
+   "when": "2027-01-06T12:00:00-06:00",
+   "when_label": "Wed Jan 6, 12:00 PM CT",
+   "media": "p-w01-beenawhile",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/how-to-pray",
+   "caption": "Maybe it’s been a week. Maybe it’s been years. You don’t have to explain where you’ve been before you’re allowed to talk to him.\n\n“Yahweh is near to all those who call on him, to all who call on him in truth.” Psalm 145:18\n\nStart with six plain words and stay a minute.\n\nHow to pray when you don’t know where to start, from Worship Room: worshiproom.com/guides/how-to-pray\n\n#prayer #howtopray #comeback",
+   "alt": "A painting: through open doors, a shaft of morning light falls on a yellow scarf at the end of a church pew. Text: Back to the page. Been a while since you prayed? You don’t have to explain where you’ve been. God, it’s me. I’m here again. Worship Room.",
+   "pair": "W01-1",
+   "theme": "coming back",
+   "job": "reconnect",
+   "series": "Back to the page",
+   "experiment": {
+    "name": "ig-layout",
+    "arm": "immersive"
+   },
+   "objective": "save",
+   "emotion": "homesickness",
+   "opening": "question",
+   "cta": "none"
+  },
+  {
+   "id": "2027-W01-tt-01",
+   "channel": "tiktok",
+   "when": "2027-01-06T19:30:00-06:00",
+   "when_label": "Wed Jan 6, 7:30 PM CT",
+   "media": "w01-supper",
+   "link": "https://worshiproom.com/guides/the-lords-prayer",
+   "caption": "It was a day of keys, traffic and other people’s emergencies, and now it’s toast over the sink.\n\nIt still counts as a table. Say thank you, and sit for a minute.\n\nThe Lord’s Prayer, line by line, from Worship Room: worshiproom.com/guides/the-lords-prayer\n\n#dinnerprayer #gratitude #prayer",
+   "alt": "A painting: a scored loaf cools on a floury counter near a glowing bread oven. Text: A prayer for a late supper. Eating dinner standing up again? Thank you, God, for this bread, and for one quiet minute to eat it. Sit down. It’ll keep. Worship Room.",
+   "purpose": "discover",
+   "desired_response": "replay",
+   "objective": "connect",
+   "emotion": "weariness",
+   "opening": "question",
+   "cta": "none"
+  },
+  {
+   "id": "2027-W01-pin-02",
+   "channel": "pinterest",
+   "when": "2027-01-06T20:00:00-06:00",
+   "when_label": "Wed Jan 6, 8:00 PM CT",
+   "media": "w01-walkin",
+   "link": "https://worshiproom.com/guides/bible-verses-about-fear",
+   "caption": "The appointment, the interview, the hard visit. Two short Bible verses about fear to read before you open the car door. More Bible verses about fear and courage, from Worship Room.",
+   "alt": "A painting: through a rainy windshield, a brick building with one lit entrance. Text: Bible verses about fear. For the minute before you walk in. “When I am afraid, I will put my trust in you.” Fear came first; trust answered it. Psalm 56:3. “I sought Yahweh, and he answered me, and delivered me from all my fears.” God doesn’t just calm fears. He delivers from them. Psalm 34:4. Worship Room, worshiproom.com.",
+   "title": "Bible Verses About Fear to Read Before You Walk In",
+   "board": "Bible Verses for Hard Days",
+   "purpose": "save",
+   "desired_response": "save",
+   "objective": "save",
+   "emotion": "fear",
+   "opening": "search",
+   "cta": "none"
+  },
+  {
+   "id": "2027-W01-ig-03",
+   "channel": "instagram",
+   "when": "2027-01-07T12:00:00-06:00",
+   "when_label": "Thu Jan 7, 12:00 PM CT",
+   "media": "p-w01-nightbefore",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/what-to-pray-when-you-cant-sleep",
+   "caption": "The bag is packed, the alarm is set, and your mind is already in the waiting room.\n\nLord, you already know how tomorrow goes. Let me sleep like it’s in your hands. Walk in with me in the morning.\n\n“Wait for Yahweh. Be strong, and let your heart take courage.” Psalm 27:14\n\nMore to pray when you can’t sleep, from Worship Room: worshiproom.com/guides/what-to-pray-when-you-cant-sleep\n\nSave this prayer for the next night before something big.\n\n#nightprayer #prayer #psalm27",
+   "alt": "A painting: a closed book and a lamp frame a farmhouse in the snow. Text: A prayer for tonight. For the night before the appointment. Lord, you already know how tomorrow goes. Let me sleep like it’s in your hands. Walk in with me in the morning. Worship Room.",
+   "pair": "W01-2",
+   "theme": "a mind that won’t settle at night",
+   "job": "prayer",
+   "series": "A prayer for tonight",
+   "experiment": {
+    "name": "ig-layout",
+    "arm": "room"
+   },
+   "objective": "save",
+   "emotion": "nerves",
+   "opening": "situation",
+   "cta": "save",
+   "cta_text": "Save this prayer for the next night before something big."
+  },
+  {
+   "id": "2027-W01-tt-02",
+   "channel": "tiktok",
+   "when": "2027-01-07T19:30:00-06:00",
+   "when_label": "Thu Jan 7, 7:30 PM CT",
+   "media": "w01-shade",
+   "link": "https://worshiproom.com/guides/psalm-91-meaning",
+   "caption": "You don’t have to finish the list to sit down.\n\n“He who dwells in the secret place of the Most High will rest in the shadow of the Almighty.” Psalm 91:1\n\nPsalm 91, verse by verse, from Worship Room: worshiproom.com/guides/psalm-91-meaning\n\nSave this verse for a day that won’t slow down.\n\n#psalm91 #rest #bibleverse",
+   "alt": "A painting: an empty wooden bench stands on a hilltop under a wide pine branch, with mountains beyond. Text: On a full day. There’s a seat in the shade. He who dwells in the secret place of the Most High will rest in the shadow of the Almighty. Psalm 91:1. Stay a minute. Worship Room.",
+   "purpose": "save",
+   "desired_response": "save",
+   "objective": "save",
+   "emotion": "rest",
+   "opening": "statement",
+   "cta": "save",
+   "cta_text": "Save this verse for a day that won’t slow down."
+  },
+  {
+   "id": "2027-W01-pin-03",
+   "channel": "pinterest",
+   "when": "2027-01-07T20:00:00-06:00",
+   "when_label": "Thu Jan 7, 8:00 PM CT",
+   "media": "w01-prompts",
+   "link": "https://worshiproom.com/guides/how-to-start-a-prayer-journal",
+   "caption": "Blank page, full heart? Five simple prayer journal prompts for the days you don’t know what to write. How to start a prayer journal, step by step, from Worship Room.",
+   "alt": "A painting: a watercolor of blue flowers lies beside brushes in afternoon light. Text: Prayer journal. Five prompts for when you’re stuck. What’s weighing on me most right now? Where did I notice God today? What am I grateful for, even in a hard season? Who needs prayer from me this week? What verse has stuck with me lately, and why? Worship Room, worshiproom.com.",
+   "title": "Prayer Journal Prompts for When You’re Stuck",
+   "board": "Prayers",
+   "purpose": "save",
+   "desired_response": "save",
+   "objective": "save",
+   "emotion": "quiet",
+   "opening": "search",
+   "cta": "none"
+  },
+  {
+   "id": "2027-W01-pin-04",
+   "channel": "pinterest",
+   "when": "2027-01-08T20:00:00-06:00",
+   "when_label": "Fri Jan 8, 8:00 PM CT",
+   "media": "w01-alone",
+   "link": "https://worshiproom.com/guides/bible-verses-about-loneliness",
+   "caption": "Feeling alone tonight? Two Bible verses about loneliness: one honest prayer and one promise. More Bible verses about loneliness, from Worship Room.",
+   "alt": "A painting: a small bakery is the one lit window on a snowy street at dusk. Text: Bible verses about loneliness. For the walk home by yourself. “Turn to me, and have mercy on me, for I am desolate and afflicted.” An honest prayer from a lonely heart. You can pray it too. Psalm 25:16. “Behold, I am with you always, even to the end of the age.” Jesus’ last words in Matthew are a promise of presence. Matthew 28:20. Worship Room, worshiproom.com.",
+   "title": "Bible Verses About Loneliness for When You Feel Alone",
+   "board": "Bible Verses for Hard Days",
+   "purpose": "save",
+   "desired_response": "save",
+   "objective": "save",
+   "emotion": "loneliness",
+   "opening": "search",
+   "cta": "none"
+  },
+  {
+   "id": "2027-W01-ig-04",
+   "channel": "instagram",
+   "when": "2027-01-09T12:00:00-06:00",
+   "when_label": "Sat Jan 9, 12:00 PM CT",
+   "media": "p-w01-replaying",
+   "purpose": "save",
+   "desired_response": "save",
+   "link": "https://worshiproom.com/guides/prayer-for-anxiety",
+   "caption": "The call ended hours ago, and you’re still rewriting what you said.\n\nLord, help me see if I owe an apology. Let the rest wait until morning.\n\n“Search your own heart on your bed, and be still.” Psalm 4:4\n\nIf you do owe one, morning is soon enough.\n\nPrayers for anxious moments, from Worship Room: worshiproom.com/guides/prayer-for-anxiety\n\nSave this for the next time you replay a whole conversation.\n\n#nightprayer #overthinking #prayer",
+   "alt": "A painting: a red telephone sits beside garden roses. Afternoon sun falls on an armchair in the next room. Text: A prayer for tonight. The call is over. You’re still replaying it. Lord, help me see if I owe an apology. Let the rest wait until morning. Worship Room.",
+   "pair": "W01-2",
+   "theme": "a mind that won’t settle at night",
+   "job": "prayer",
+   "series": "A prayer for tonight",
+   "experiment": {
+    "name": "ig-layout",
+    "arm": "immersive"
+   },
+   "objective": "save",
+   "emotion": "regret",
+   "opening": "scene",
+   "cta": "save",
+   "cta_text": "Save this for the next time you replay a whole conversation."
+  },
+  {
+   "id": "2027-W01-tt-03",
+   "channel": "tiktok",
+   "when": "2027-01-10T19:30:00-06:00",
+   "when_label": "Sun Jan 10, 7:30 PM CT",
+   "media": "w01-tomorrow",
+   "link": "https://worshiproom.com/guides/bible-verses-about-peace",
+   "caption": "Once in the shower, once over dinner. The meeting hasn’t happened, and you’ve already lost it.\n\nTonight is still here. Go sit in it.\n\nMore Bible verses about peace, from Worship Room: worshiproom.com/guides/bible-verses-about-peace\n\n#sundaynight #peace #prayer",
+   "alt": "A painting: an arch of leaves frames a stone bench among beds of lavender. Text: Before a new week. You’ve already lived tomorrow twice. God, bring me back to tonight. I’ll need you there, too, but not yet. One evening at a time. Worship Room.",
+   "purpose": "discover",
+   "desired_response": "replay",
+   "objective": "connect",
+   "emotion": "worry",
+   "opening": "statement",
+   "cta": "none"
+  },
+  {
+   "id": "2027-W01-pin-05",
+   "channel": "pinterest",
+   "when": "2027-01-10T20:00:00-06:00",
+   "when_label": "Sun Jan 10, 8:00 PM CT",
+   "media": "w01-start",
+   "link": "https://worshiproom.com/guides/how-to-pray",
+   "caption": "Been a while? A short prayer to start with, and three simple ways to begin praying again. How to pray, in plain steps, from Worship Room.",
+   "alt": "A painting: a pale road winds across a wide dry plain under a dark sky with light at the horizon. Text: How to pray. Praying again after a long time. God, I don’t really know how to do this, but I want to know You. Help me. Three ways to begin. Start small. Two minutes a day is better than an hour once a month. Pick a time and place. Morning coffee, your commute, or before bed. Pray Scripture. The Psalms are a prayer book. Worship Room, worshiproom.com.",
+   "title": "How to Pray Again After a Long Time",
+   "board": "Prayers",
+   "purpose": "save",
+   "desired_response": "save",
+   "objective": "save",
+   "emotion": "coming back",
+   "opening": "search",
+   "cta": "none"
+  }
+ ]
+}
