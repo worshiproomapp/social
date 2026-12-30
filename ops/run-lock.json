@@ -1,7 +1,8 @@
 {
- "held": true,
+ "held": false,
  "holder": "weekly-2027-W01",
  "token": "c714f99abff64a25bd9deb0cee8a2602",
  "since": "2026-12-30T19:48:19+00:00",
- "took_over_stale_lock_from": null
+ "took_over_stale_lock_from": null,
+ "released": "2026-12-30T20:07:14+00:00"
 }
