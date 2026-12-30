@@ -52,7 +52,22 @@ Nothing waits for the first formal read (Feb 3).
 | C2 | Dec 26 on | all channels | Original paintings replace the old looks; one complete thought on frame 0; closings vary | watch seconds; saves and shares per 100 reached (against the Dec 25 baselines in `content/strategy.md`; context, not proof) | 2027-01-20 | |
 | C3 | W01 (Dec 30 build) | all | One objective and at most one ask per post, tied to the day it will help; one in three asks nothing | shares and saves per 100 reached, day 3 | 2027-01-27 | |
 | C5 | W02 (Jan 6 build) | Pinterest | Three of five pins a week do one specific job someone searches for (a plan, a list, prompts, a first step), each with a clearly different picture and layout; the description repeats the title's idea once in other words | median impressions at day 14 and day 30, against the December pins | 2027-02-17 | |
+| C6 | W02 (Jan 6 build) | all video, every arm | The opening line makes sense with its small label covered and names one moment; no more than four pieces of text on screen, counting the label and reference but not the signature | average watch seconds, day 3 | 2027-02-03 | |
 | C4 | W01 | all video | Still words, sound that loops without a fade, brighter pictures where the words stay readable | average watch seconds, day 3 | 2027-01-27 | |
+
+### Openings and retention (owner's priority, 2026-12-30)
+
+He asked for stronger emotional openings, immediate visual interest, meaningful motion, pacing and music, keeping the peaceful identity and
+every running experiment intact, and for the next controlled test to be about retention once the data allows.
+
+- **Working explanation, not a finding.** Our films show every word on the first frame and barely move, so nothing is left to stay for.
+- **Now:** C6, writing only, in both halves of every pair. In each report give watch seconds for every new film and what its first second shows.
+- **Not in live posts yet:** words that arrive in turn, and a slow push into the painting. They break "Words never move" (`content/playbook.md`),
+  so they enter only as an arm of a test the owner approves. Samples, script and draft test: `$WR_ART_STORE/analytics/retention/`.
+- **Never:** a false question, a teaser that hides the verse, fast cuts, a shaking or flashing picture. The verse is always on screen long enough to read twice.
+- **Jan 6 report, recommendation 1:** the seven painted TikToks of Dec 26 to Jan 3 will have day-3 readings. Give their median watch seconds, then
+  recommend the retention test (`tt-opening`) and whether it should run before `tt-story`, which has not started. The owner must answer before the Jan 13 build;
+  without an answer `tt-story` starts as registered. `ig-layout` is not touched.
 
 Search list: Christian Reels and short prayers that travelled this month; illustrated, quiet or faceless formats; what people
 send to someone they love; sound and original music for calm video; platform changes; the church calendar and seasons six to
