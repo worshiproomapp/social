@@ -1,7 +1,8 @@
 {
- "held": true,
+ "held": false,
  "holder": "recovery-2026-12-31",
  "token": "73d56aaf86314e1289e2b1ed8a78bbb9",
  "since": "2026-12-31T19:22:29+00:00",
- "took_over_stale_lock_from": null
+ "took_over_stale_lock_from": null,
+ "released": "2026-12-31T19:23:01+00:00"
 }
