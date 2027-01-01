@@ -38,7 +38,7 @@ test met its rule. 4. **Adopted**: a second round agreed, or the owner decided. 
 1. **One question per step**: reached → responded → visited the guide → joined → first meaningful act (first journal line, prayer or plan day) →
    back in week two. The last three belong to the product.
 2. **Labels already in place**: every pin link carries `utm_source, utm_medium, utm_campaign, utm_content=<post id>, utm_term=<guide>`. They are
-   recorded nowhere until the owner deploys `proposals/site-attribution/` (cookieless, first touch, kept for the visit only, no personal data).
+   recorded since 2027-01-01 (`proposals/site-attribution/`, deployed; leave out `utm_source = 'test'`; cookieless, first touch, kept for the visit only, no personal data).
 3. **What can honestly be attributed**: Pinterest, the pin. TikTok and Instagram, the platform only, through a bio link. Never a single video.
 4. **Bio link**: only once the page behind it is ready. One page with a tile per topic would show which topic brought someone.
 5. **Privacy**: counts, never people. No pixels, no cross-site cookies, no email in a report, nothing from journals or prayers. Groups under 20

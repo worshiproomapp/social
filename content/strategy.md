@@ -69,7 +69,7 @@ utm_source=<tiktok|instagram|pinterest>&utm_medium=social&utm_campaign=<YYYY-MM>
   - Instagram: `https://worshiproom.com/?utm_source=instagram&utm_medium=social&utm_campaign=profile&utm_content=bio`
   - TikTok (if the profile link field is available): `https://worshiproom.com/?utm_source=tiktok&utm_medium=social&utm_campaign=profile&utm_content=bio`
   - Pinterest profile website: `https://worshiproom.com/?utm_source=pinterest&utm_medium=social&utm_campaign=profile&utm_content=bio`
-- Until the website attribution patch ships, UTMs are recorded nowhere; they are harmless, and they start counting the day it ships.
+- The website records UTMs since 2027-01-01 (attribution deployed). Visits and signups before that day have no labels: unavailable, not zero.
 
 ### What can actually be attributed
 
@@ -85,15 +85,16 @@ Possible upgrade (needs the owner's approval; a one-time website change): a `wor
 tile per guide topic, each carrying `utm_content=bio-<guide slug>`, and captions that end "Link in bio: <guide name>". That
 measures which topic sent the person (self-selected by the tile they tap), not which post.
 
-## Website attribution (approved in principle 2026-12-07; waiting on the owner's deploy)
+## Website attribution (live since 2027-01-01)
 
 `proposals/site-attribution/` (a copy also sits in `~/worshiproom-coming-soon/proposals/attribution/`, byte-identical):
 cookieless first-touch capture of the UTM fields in sessionStorage, stored with the signup in new nullable D1 columns, an
 aggregate daily landing count, and the privacy-policy sentence that ships with it. Revalidated 2026-12-07 against the live
 Worker (same code as `~/worshiproom-coming-soon/src/worker.js`), the live D1 schema (only migration 0001 applied, 3 rows)
 and the current site files: the patch applies cleanly, the migration is additive and backward compatible (old code still
-inserts), and the end-to-end test passed 12/12. Deploy steps: `proposals/site-attribution/DEPLOY.md`. Until it is live,
-platform-level traffic comes from Cloudflare's referrer report and guide-level signups from D1 `source`.
+inserts), and the end-to-end test passed 12/12. Deployed by the owner
+2027-01-01 and confirmed on the live database: the new `subscribers` columns and the `landings` table exist. Leave out the owner's
+test visit (`utm_source = 'test'`) in every report. Steps and undo: `proposals/site-attribution/DEPLOY.md`.
 
 ## Cadence and formats (approved 2026-12-07; numbers in `content/cadence.json`)
 
